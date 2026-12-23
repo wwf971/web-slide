@@ -75,10 +75,19 @@ function ERChartExample() {
       <div className="er-chart-example-root">
         <div className="er-chart-example-control">
           <SegmentedControl
-            data={edgeMode}
-            onChange={setEdgeMode}
-            options={edgeModeOptions}
-            widthMode="auto"
+            data={{
+              valueSelected: edgeMode,
+              segList: edgeModeOptions.map((option) => ({
+                value: option.value,
+                labelText: option.label,
+              })),
+            }}
+            config={{ widthModeSegment: 'auto' }}
+            onEvent={(eventType, eventData) => {
+              if (eventType === 'valueSelectedChange') {
+                setEdgeMode(String(eventData.valueSelected || 'edge-rec'))
+              }
+            }}
           />
         </div>
         <ERChart

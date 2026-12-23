@@ -203,14 +203,14 @@ export function useEditableRecEdgeInteractions({
     const items = [];
     if (menuState.menuTargetType === 'segment') {
       items.push({
-        type: 'item',
-        name: 'create control point',
+        id: 'create-control-point',
+        label: 'create control point',
         action: 'create-control-point',
-        disabled: !isCreateEnabled,
+        isDisabled: !isCreateEnabled,
       });
     }
     if (typeof menuState.controlPointIndex === 'number') {
-      items.push({ type: 'item', name: 'remove control point', action: 'remove-control-point' });
+      items.push({ id: 'remove-control-point', label: 'remove control point', action: 'remove-control-point' });
     }
     const canSetStartSide =
       menuState.menuTargetType === 'control-point' ||
@@ -236,70 +236,70 @@ export function useEditableRecEdgeInteractions({
           : null;
 
     const startSideChildren = directionOptions.map((option) => ({
-      type: 'item',
-      name: option.label,
+      id: `start-side-${option.value}`,
+      label: option.label,
       action: 'set-side-direction',
       data: {
         sideRole: 'start',
         direction: option.value,
       },
-      component: MenuOptionLabel,
-      componentProps: {
+      comp: MenuOptionLabel,
+      compProps: {
         label: option.label,
         isChecked: startSideCurrentValue === option.value,
       },
     }));
 
     const endSideChildren = directionOptions.map((option) => ({
-      type: 'item',
-      name: option.label,
+      id: `end-side-${option.value}`,
+      label: option.label,
       action: 'set-side-direction',
       data: {
         sideRole: 'end',
         direction: option.value,
       },
-      component: MenuOptionLabel,
-      componentProps: {
+      comp: MenuOptionLabel,
+      compProps: {
         label: option.label,
         isChecked: endSideCurrentValue === option.value,
       },
     }));
 
     items.push({
-      type: 'menu',
-      name: 'set start-side direction',
-      disabled: !canSetStartSide,
+      id: 'set-start-side-direction',
+      label: 'set start-side direction',
+      isDisabled: !canSetStartSide,
       children: startSideChildren,
     });
     items.push({
-      type: 'menu',
-      name: 'set end-side direction',
-      disabled: !canSetEndSide,
+      id: 'set-end-side-direction',
+      label: 'set end-side direction',
+      isDisabled: !canSetEndSide,
       children: endSideChildren,
     });
     const switchOptions = getEdgeSwitcherMenuOptions(selectedEdgeExtraData);
     if (switchOptions.length > 0) {
       items.push({
-        type: 'menu',
-        name: 'switch edge type',
+        id: 'switch-edge-type',
+        label: 'switch edge type',
         children: switchOptions.map((option) => ({
-          type: 'item',
-          name: option.label,
+          id: `switch-edge-type-${option.value}`,
+          label: option.label,
           action: 'switch-edge-type',
           data: { nextEdgeType: option.value },
         })),
       });
     }
     items.push({
-      type: 'menu',
-      name: 'debug info visibility',
+      id: 'debug-info-visibility',
+      label: 'debug info visibility',
       children: debugInfoVisibilityOptions.map((option) => ({
-        type: 'item',
-        name: option.label,
+        id: `debug-info-visibility-${option.value}`,
+        label: option.label,
         action: 'set-debug-info-visibility',
         data: { debugInfoVisibilityMode: option.value },
-        component: MenuOptionLabel,
-        componentProps: {
+        comp: MenuOptionLabel,
+        compProps: {
           label: option.label,
           isChecked: debugInfoVisibilityMode === option.value,
         },
@@ -492,13 +492,24 @@ export function useEditableRecEdgeInteractions({
 
   const menuOverlay = isMenuOpen
     ? createElement(MenuComp, {
-        items: menuItems,
-        position: menuState.position,
-        onClose: closeMenu,
-        onItemClick: handleMenuItemClick,
-        onContextMenu: (event) => {
-          event.preventDefault();
-          closeMenu();
+        data: { items: menuItems },
+        config: {
+          isOpen: true,
+          posOpen: menuState.position,
+        },
+        onEvent: (eventType, eventData) => {
+          if (eventType === 'closeRequest') {
+            closeMenu();
+            return;
+          }
+          if (eventType === 'itemClick') {
+            handleMenuItemClick(eventData.item);
+            return;
+          }
+          if (eventType === 'backdropContextMenu') {
+            eventData.event.preventDefault();
+            closeMenu();
+          }
         },
       })
     : null;

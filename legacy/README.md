@@ -1,3 +1,27 @@
+# legacy
+
+What this repository held before it became the react-doc package `slide` (`../doc/README.md`): **react-flow learning examples and components**. It is kept as it was and is no longer developed.
+
+| folder | holds |
+| --- | --- |
+| `src/examples/` | the react-flow examples, numbered: a basic flow, custom handles, a node resized by dragging, a node with editable text, interaction, layouting |
+| `src/er-chart/` | `ERChart`, an entity relationship chart of table nodes |
+| `src/edges/` | edge components: a rectangular edge with segments dragged (`edge-rec`), a bezier edge, a switcher between them |
+| `src/nodes/`, `src/test-page/` | a wrapper of node components; the page the examples are listed on |
+| `doc/doc-ai.md` | the notes the examples were written by |
+
+**Running it**: it is a Vite app, and a project of the global pnpm workspace as `2026/web-slide/legacy` (it imports `@wwf971/react-comp-misc` from the workspace).
+
+```sh
+cd legacy
+pnpm install      # once, from the workspace
+pnpm run dev
+```
+
+The text below is the README the folder had: the one of the Vite template it was started from.
+
+---
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

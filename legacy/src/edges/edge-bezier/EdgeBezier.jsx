@@ -297,18 +297,18 @@ export function useEditableBezierEdgeInteractions({ edges, setEdges, getExtraDat
   const menuItems = useMemo(() => {
     if (!menuState) return [];
     const selectedEdgeExtraData = getExtraData?.('edge', menuState.edgeId);
-    const items = [{ type: 'item', name: 'create control point', action: 'create-control-point' }];
+    const items = [{ id: 'create-control-point', label: 'create control point', action: 'create-control-point' }];
     if (typeof menuState.controlPointIndex === 'number') {
-      items.push({ type: 'item', name: 'remove control point', action: 'remove-control-point' });
+      items.push({ id: 'remove-control-point', label: 'remove control point', action: 'remove-control-point' });
     }
     const switchOptions = getEdgeSwitcherMenuOptions(selectedEdgeExtraData);
     if (switchOptions.length > 0) {
       items.push({
-        type: 'menu',
-        name: 'switch edge type',
+        id: 'switch-edge-type',
+        label: 'switch edge type',
         children: switchOptions.map((option) => ({
-          type: 'item',
-          name: option.label,
+          id: `switch-edge-type-${option.value}`,
+          label: option.label,
           action: 'switch-edge-type',
           data: { nextEdgeType: option.value },
         })),
@@ -427,13 +427,24 @@ export function useEditableBezierEdgeInteractions({ edges, setEdges, getExtraDat
 
   const menuOverlay = isMenuOpen ? (
     <Menu
-      items={menuItems}
-      position={menuState.position}
-      onClose={closeMenu}
-      onItemClick={handleMenuItemClick}
-      onContextMenu={(event) => {
-        event.preventDefault();
-        closeMenu();
+      data={{ items: menuItems }}
+      config={{
+        isOpen: true,
+        posOpen: menuState.position,
+      }}
+      onEvent={(eventType, eventData) => {
+        if (eventType === 'closeRequest') {
+          closeMenu();
+          return;
+        }
+        if (eventType === 'itemClick') {
+          handleMenuItemClick(eventData.item);
+          return;
+        }
+        if (eventType === 'backdropContextMenu') {
+          eventData.event.preventDefault();
+          closeMenu();
+        }
       }}
     />
   ) : null;

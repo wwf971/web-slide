@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { PanelDual } from '@wwf971/react-comp-misc';
+import { useState } from 'react';
+import { ItemList, PanelDual } from '@wwf971/react-comp-misc';
 import '../App.css';
 import '../examples/examples.css';
 import BasicFlow from '../examples/0-basic';
@@ -65,52 +65,21 @@ const exampleItems = [
 
 const DevPage = () => {
   const [selectedExampleKey, setSelectedExampleKey] = useState('basic');
-  const [searchText, setSearchText] = useState('');
   const selectedExample =
     exampleItems.find((item) => item.key === selectedExampleKey) ?? exampleItems[0];
-
-  const filteredItems = useMemo(() => {
-    const keyword = searchText.trim().toLowerCase();
-    if (!keyword) return exampleItems;
-    return exampleItems.filter((item) => {
-      return (
-        item.label.toLowerCase().includes(keyword) ||
-        item.description.toLowerCase().includes(keyword)
-      );
-    });
-  }, [searchText]);
   const SelectedComponent = selectedExample.component;
 
   return (
     <div className="dev-page">
       <PanelDual orientation="vertical" initialWidth={280}>
         <div className="dev-sidebar">
-          <div className="dev-sidebar-header">
-            <div className="dev-title">React Flow Examples</div>
-          </div>
-          <div className="dev-search-wrap">
-            <input
-              className="dev-search-input"
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-              placeholder="Search examples..."
-            />
-          </div>
-          <div className="dev-item-list">
-            {filteredItems.map((item) => {
-              const isSelected = item.key === selectedExample.key;
-              return (
-                <button
-                  key={item.key}
-                  className={`dev-item-btn ${isSelected ? 'is-selected' : ''}`}
-                  onClick={() => setSelectedExampleKey(item.key)}
-                >
-                  <div className="dev-item-label">{item.label}</div>
-                  <div className="dev-item-desc">{item.description}</div>
-                </button>
-              );
-            })}
-          </div>
+          <ItemList
+            items={exampleItems}
+            selectedItemKey={selectedExample.key}
+            titleText="React Flow Examples"
+            searchPlaceholder="Search examples..."
+            onItemSelect={(itemData) => setSelectedExampleKey(itemData.key)}
+          />
         </div>
         <div className="dev-content">
           <div className="dev-content-header">

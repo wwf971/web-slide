@@ -196,14 +196,19 @@ export const ERTable = memo(function ERTable({ id, data }) {
       <div className="er-table-node-title">{nodeExtraData.tableName}</div>
       <div className="er-table-node-view-wrap">
         <FolderView
-          columns={erTableColumns}
-          columnsOrder={erTableColumnsOrder}
-          columnsSizeInit={erTableColumnsSize}
-          rows={rows}
-          isLastColumnFilled={true}
-          showStatusBar={false}
-          selectionMode="none"
-          listOnly
+          data={{
+            columns: erTableColumns,
+            colsOrder: erTableColumnsOrder,
+            rows,
+          }}
+          config={{
+            colSizeById: erTableColumnsSize,
+            isLastColFilled: true,
+            isStatusBarVisible: false,
+            isStatusItemCountVisible: false,
+            selectionMode: 'none',
+            isListOnly: true,
+          }}
         />
       </div>
       {tableRows.map((row, index) => {
