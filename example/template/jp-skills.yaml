@@ -1,0 +1,630 @@
+{
+  "formatVersion": 2,
+  "label": "技能",
+  "description": "",
+  "folder": "self-jp",
+  "aspect": "16:9",
+  "pageWidth": 1280,
+  "pageList": [
+    {
+      "path": "/self-jp/skills",
+      "label": "技能",
+      "isTitleHidden": true,
+      "slide": {
+        "note": "架空の自己紹介例です。ご自身の経歴や体験に合わせて書き換えてください。"
+      },
+      "diagram": {
+        "nodes": [
+          {
+            "id": "page",
+            "renderer": {
+              "type": "scene-box"
+            },
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "width": 1280,
+              "height": 720
+            },
+            "isPositionLocked": true,
+            "data": {
+              "name": "Page",
+              "ratio": "16:9"
+            },
+            "handles": []
+          },
+          {
+            "id": "start",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 71,
+              "y": 53
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "category",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 104,
+              "y": 52
+            },
+            "size": {
+              "width": 690,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "自己紹介　 /　 技能",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 65,
+              "y": 108
+            },
+            "size": {
+              "width": 1170,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "調査から地図づくりまで",
+              "textPx": 48,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "folio",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 998,
+              "y": 52
+            },
+            "size": {
+              "width": 201,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "02   /   07",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "right",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "heading",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "見出し"
+            },
+            "group": {
+              "nodeIdList": [
+                "start",
+                "category",
+                "title",
+                "folio"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "panel-0",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 65,
+              "y": 251
+            },
+            "size": {
+              "width": 386,
+              "height": 383
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  86.788,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "tool-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 98,
+              "y": 281
+            },
+            "size": {
+              "width": 285,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Python  /  SQL",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "skill-name-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 98,
+              "y": 335
+            },
+            "size": {
+              "width": 305,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "集める",
+              "textPx": 41,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "detail-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 98,
+              "y": 429
+            },
+            "size": {
+              "width": 326,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "複数の統計表から\n必要な項目を抽出。",
+              "textPx": 23,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "output-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 98,
+              "y": 557
+            },
+            "size": {
+              "width": 331,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "成果物　調査用の地点一覧",
+              "textPx": 19,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "skill-0",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "集める"
+            },
+            "group": {
+              "nodeIdList": [
+                "panel-0",
+                "tool-0",
+                "skill-name-0",
+                "detail-0",
+                "output-0"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "panel-1",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 413,
+              "y": 251
+            },
+            "size": {
+              "width": 425,
+              "height": 383
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CBE9DEB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  12,
+                  0
+                ],
+                [
+                  86.824,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "tool-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 481,
+              "y": 281
+            },
+            "size": {
+              "width": 285,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "QGIS",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "skill-name-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 481,
+              "y": 335
+            },
+            "size": {
+              "width": 305,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "分析する",
+              "textPx": 41,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "detail-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 481,
+              "y": 429
+            },
+            "size": {
+              "width": 326,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "駅から歩ける範囲を\n道路網から計算。",
+              "textPx": 23,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "output-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 481,
+              "y": 557
+            },
+            "size": {
+              "width": 331,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "成果物　徒歩圏の比較図",
+              "textPx": 19,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "skill-1",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "分析する"
+            },
+            "group": {
+              "nodeIdList": [
+                "panel-1",
+                "tool-1",
+                "skill-name-1",
+                "detail-1",
+                "output-1"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "panel-2",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 795,
+              "y": 251
+            },
+            "size": {
+              "width": 416,
+              "height": 383
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#FAE9BDB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  13.462,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "tool-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 868,
+              "y": 281
+            },
+            "size": {
+              "width": 285,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Figma  /  SVG",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "skill-name-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 868,
+              "y": 335
+            },
+            "size": {
+              "width": 305,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "伝える",
+              "textPx": 41,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "detail-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 868,
+              "y": 429
+            },
+            "size": {
+              "width": 326,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "色と記号を使い分け、\n紙と画面の両方に対応。",
+              "textPx": 23,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "output-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 868,
+              "y": 557
+            },
+            "size": {
+              "width": 331,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "成果物　案内図と配布用 PDF",
+              "textPx": 19,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "skill-2",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "伝える"
+            },
+            "group": {
+              "nodeIdList": [
+                "panel-2",
+                "tool-2",
+                "skill-name-2",
+                "detail-2",
+                "output-2"
+              ]
+            },
+            "handles": []
+          }
+        ]
+      }
+    }
+  ]
+}

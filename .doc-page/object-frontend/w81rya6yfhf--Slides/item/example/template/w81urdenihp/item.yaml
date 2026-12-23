@@ -1,0 +1,27 @@
+itemId: w81urdenihp
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w81urdennel
+isDeleted: false
+isLocked: false
+timeCreated: 20261220_05081712+09
+versionList:
+  - versionId: w81urdennel
+    versionIdPrevList: []
+    time: 20261220_05081712+09
+    note: the example template quote written again (example-write.mjs)
+    size: 1760
+    hash: a5e6fae44e1a3acc31c8be34337dc838449216fe
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261220_05081712+09
+    versionId: w81urdennel
+  - eventType: updateInPlace
+    time: 20261221_22345097+09
+    versionId: w81urdennel

@@ -1,28 +1,32 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
 node_modules/
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+__pycache__/
+*.log
 
-config.0.js
+# what running a doc page writes (react-doc: main/doc_page_impl_dir.md)
+*.bak
+*.tmp
+*.playground.md
+*.playground.mdx
+**/.doc-page/service-kernel.yaml
+**/.doc-page/service-backup/
+**/.doc-page/service-infra/
 
+# the partitions of the frontend objects kept out of git (doc/slide-deck.md#partitions): a person's own
+# decks, and what is tried out; each folder holds its items and their item list
+**/.doc-page/object-frontend/*/item/real/
+**/.doc-page/object-frontend/*/item/playground/
+
+# what of the product Slide is of one deployment (product.yaml beside it is the package's)
+/product.0.yaml
+# what a script of script-page/ makes for the time it is needed: never kept
+generated/
+config.page-script.yaml
+
+# the project this repository held before (legacy/): what it builds and installs
+legacy/node_modules/
+legacy/dist/
+legacy/dist-ssr/
+legacy/*.local
+legacy/config.0.js
 *.sqlite

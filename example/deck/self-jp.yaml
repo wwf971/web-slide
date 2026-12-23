@@ -1,0 +1,5045 @@
+{
+  "version": 1,
+  "title": "自己紹介の例",
+  "featureList": [
+    "parametric-canvas"
+  ],
+  "slide": {
+    "formatVersion": 1,
+    "aspect": "16:9",
+    "pageWidth": 1280,
+    "sectionList": [
+      {
+        "path": "/self-jp",
+        "label": "self-jp"
+      }
+    ]
+  },
+  "sceneList": [
+    {
+      "path": "/self-jp/education",
+      "label": "学歴",
+      "isTitleHidden": true,
+      "slide": {
+        "note": "架空の自己紹介例です。ご自身の経歴や体験に合わせて書き換えてください。"
+      },
+      "diagram": {
+        "nodes": [
+          {
+            "id": "page",
+            "renderer": {
+              "type": "scene-box"
+            },
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "width": 1280,
+              "height": 720
+            },
+            "isPositionLocked": true,
+            "data": {
+              "name": "Page",
+              "ratio": "16:9"
+            },
+            "handles": []
+          },
+          {
+            "id": "start",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 71,
+              "y": 53
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "category",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 104,
+              "y": 52
+            },
+            "size": {
+              "width": 690,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "自己紹介　 /　 学歴",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 65,
+              "y": 108
+            },
+            "size": {
+              "width": 1170,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "地理学から、情報デザインへ",
+              "textPx": 48,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "folio",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 998,
+              "y": 52
+            },
+            "size": {
+              "width": 201,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "01   /   07",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "right",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "heading",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "見出し"
+            },
+            "group": {
+              "nodeIdList": [
+                "start",
+                "category",
+                "title",
+                "folio"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "rule",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 100,
+              "y": 339
+            },
+            "size": {
+              "width": 1076,
+              "height": 12
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#C8C8DA",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "point-0",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 92,
+              "y": 309
+            },
+            "size": {
+              "width": 44,
+              "height": 72
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  1.111
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98.889
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "year-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 92,
+              "y": 235
+            },
+            "size": {
+              "width": 250,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "2017",
+              "textPx": 40,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "name-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 92,
+              "y": 394
+            },
+            "size": {
+              "width": 355,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "高校卒業",
+              "textPx": 32,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "body-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 92,
+              "y": 460
+            },
+            "size": {
+              "width": 365,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "地理の授業で、古い地図と\n今の街を見比べる。",
+              "textPx": 25,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "step-0",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "高校卒業"
+            },
+            "group": {
+              "nodeIdList": [
+                "point-0",
+                "year-0",
+                "name-0",
+                "body-0"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "point-1",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 473,
+              "y": 309
+            },
+            "size": {
+              "width": 44,
+              "height": 72
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  1.111
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98.889
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "year-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 473,
+              "y": 235
+            },
+            "size": {
+              "width": 250,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "2021",
+              "textPx": 40,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "name-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 473,
+              "y": 394
+            },
+            "size": {
+              "width": 355,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "地理学科を卒業",
+              "textPx": 32,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "body-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 473,
+              "y": 460
+            },
+            "size": {
+              "width": 365,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "商店街を歩いて調査し、\n人の流れを地図にする。",
+              "textPx": 25,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "step-1",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "地理学科を卒業"
+            },
+            "group": {
+              "nodeIdList": [
+                "point-1",
+                "year-1",
+                "name-1",
+                "body-1"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "point-2",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 854,
+              "y": 309
+            },
+            "size": {
+              "width": 44,
+              "height": 72
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CBE9DEB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  1.111
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98.889
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "year-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 854,
+              "y": 235
+            },
+            "size": {
+              "width": 250,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "2023",
+              "textPx": 40,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "name-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 854,
+              "y": 394
+            },
+            "size": {
+              "width": 355,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "修士課程を修了",
+              "textPx": 32,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "body-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 854,
+              "y": 460
+            },
+            "size": {
+              "width": 365,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "情報デザインを専攻し、\n読みやすい地図を研究。",
+              "textPx": 25,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "step-2",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "修士課程を修了"
+            },
+            "group": {
+              "nodeIdList": [
+                "point-2",
+                "year-2",
+                "name-2",
+                "body-2"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "timeline",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "学びの歩み"
+            },
+            "group": {
+              "nodeIdList": [
+                "rule",
+                "step-0",
+                "step-1",
+                "step-2"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "interests-title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 91,
+              "y": 587
+            },
+            "size": {
+              "width": 233,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "関心のある分野",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "interests-list",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 330,
+              "y": 587
+            },
+            "size": {
+              "width": 881,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "歩行者の経路選択　 /　 地理情報システム（GIS）　 /　 視覚伝達デザイン",
+              "textPx": 21,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "interests",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "研究の軸"
+            },
+            "group": {
+              "nodeIdList": [
+                "interests-title",
+                "interests-list"
+              ]
+            },
+            "handles": []
+          }
+        ]
+      }
+    },
+    {
+      "path": "/self-jp/skills",
+      "label": "技能",
+      "isTitleHidden": true,
+      "slide": {
+        "note": "架空の自己紹介例です。ご自身の経歴や体験に合わせて書き換えてください。"
+      },
+      "diagram": {
+        "nodes": [
+          {
+            "id": "page",
+            "renderer": {
+              "type": "scene-box"
+            },
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "width": 1280,
+              "height": 720
+            },
+            "isPositionLocked": true,
+            "data": {
+              "name": "Page",
+              "ratio": "16:9"
+            },
+            "handles": []
+          },
+          {
+            "id": "start",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 71,
+              "y": 53
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "category",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 104,
+              "y": 52
+            },
+            "size": {
+              "width": 690,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "自己紹介　 /　 技能",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 65,
+              "y": 108
+            },
+            "size": {
+              "width": 1170,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "調査から地図づくりまで",
+              "textPx": 48,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "folio",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 998,
+              "y": 52
+            },
+            "size": {
+              "width": 201,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "02   /   07",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "right",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "heading",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "見出し"
+            },
+            "group": {
+              "nodeIdList": [
+                "start",
+                "category",
+                "title",
+                "folio"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "panel-0",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 65,
+              "y": 251
+            },
+            "size": {
+              "width": 386,
+              "height": 383
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  86.788,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "tool-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 98,
+              "y": 281
+            },
+            "size": {
+              "width": 285,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Python  /  SQL",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "skill-name-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 98,
+              "y": 335
+            },
+            "size": {
+              "width": 305,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "集める",
+              "textPx": 41,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "detail-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 98,
+              "y": 429
+            },
+            "size": {
+              "width": 326,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "複数の統計表から\n必要な項目を抽出。",
+              "textPx": 23,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "output-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 98,
+              "y": 557
+            },
+            "size": {
+              "width": 331,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "成果物　調査用の地点一覧",
+              "textPx": 19,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "skill-0",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "集める"
+            },
+            "group": {
+              "nodeIdList": [
+                "panel-0",
+                "tool-0",
+                "skill-name-0",
+                "detail-0",
+                "output-0"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "panel-1",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 413,
+              "y": 251
+            },
+            "size": {
+              "width": 425,
+              "height": 383
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CBE9DEB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  12,
+                  0
+                ],
+                [
+                  86.824,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "tool-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 481,
+              "y": 281
+            },
+            "size": {
+              "width": 285,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "QGIS",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "skill-name-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 481,
+              "y": 335
+            },
+            "size": {
+              "width": 305,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "分析する",
+              "textPx": 41,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "detail-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 481,
+              "y": 429
+            },
+            "size": {
+              "width": 326,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "駅から歩ける範囲を\n道路網から計算。",
+              "textPx": 23,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "output-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 481,
+              "y": 557
+            },
+            "size": {
+              "width": 331,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "成果物　徒歩圏の比較図",
+              "textPx": 19,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "skill-1",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "分析する"
+            },
+            "group": {
+              "nodeIdList": [
+                "panel-1",
+                "tool-1",
+                "skill-name-1",
+                "detail-1",
+                "output-1"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "panel-2",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 795,
+              "y": 251
+            },
+            "size": {
+              "width": 416,
+              "height": 383
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#FAE9BDB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  13.462,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "tool-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 868,
+              "y": 281
+            },
+            "size": {
+              "width": 285,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Figma  /  SVG",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "skill-name-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 868,
+              "y": 335
+            },
+            "size": {
+              "width": 305,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "伝える",
+              "textPx": 41,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "detail-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 868,
+              "y": 429
+            },
+            "size": {
+              "width": 326,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "色と記号を使い分け、\n紙と画面の両方に対応。",
+              "textPx": 23,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "output-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 868,
+              "y": 557
+            },
+            "size": {
+              "width": 331,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "成果物　案内図と配布用 PDF",
+              "textPx": 19,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "skill-2",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "伝える"
+            },
+            "group": {
+              "nodeIdList": [
+                "panel-2",
+                "tool-2",
+                "skill-name-2",
+                "detail-2",
+                "output-2"
+              ]
+            },
+            "handles": []
+          }
+        ]
+      }
+    },
+    {
+      "path": "/self-jp/research",
+      "label": "研究概要",
+      "isTitleHidden": true,
+      "slide": {
+        "note": "架空の自己紹介例です。ご自身の経歴や体験に合わせて書き換えてください。"
+      },
+      "diagram": {
+        "nodes": [
+          {
+            "id": "page",
+            "renderer": {
+              "type": "scene-box"
+            },
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "width": 1280,
+              "height": 720
+            },
+            "isPositionLocked": true,
+            "data": {
+              "name": "Page",
+              "ratio": "16:9"
+            },
+            "handles": []
+          },
+          {
+            "id": "start",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 71,
+              "y": 53
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "category",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 104,
+              "y": 52
+            },
+            "size": {
+              "width": 690,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "自己紹介　 /　 研究概要",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 65,
+              "y": 108
+            },
+            "size": {
+              "width": 1170,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "人はどこで道に迷うのか",
+              "textPx": 48,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "folio",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 998,
+              "y": 52
+            },
+            "size": {
+              "width": 201,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "03   /   07",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "right",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "heading",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "見出し"
+            },
+            "group": {
+              "nodeIdList": [
+                "start",
+                "category",
+                "title",
+                "folio"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "survey",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 65,
+              "y": 242
+            },
+            "size": {
+              "width": 547,
+              "height": 394
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  89.031,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "phase-a",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 101,
+              "y": 285
+            },
+            "size": {
+              "width": 445,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "大学　 /　 フィールド調査",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "question-a",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 100,
+              "y": 365
+            },
+            "size": {
+              "width": 446,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "迷った場所を記録",
+              "textPx": 37,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "answer-a",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 101,
+              "y": 458
+            },
+            "size": {
+              "width": 440,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "駅から商店街までの道で、\n歩く人が立ち止まった場所と\n周囲の目印を記録しました。",
+              "textPx": 25,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "undergraduate",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "大学の研究"
+            },
+            "group": {
+              "nodeIdList": [
+                "survey",
+                "phase-a",
+                "question-a",
+                "answer-a"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "experiment",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 565,
+              "y": 242
+            },
+            "size": {
+              "width": 645,
+              "height": 394
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  9.302,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "phase-b",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 677,
+              "y": 285
+            },
+            "size": {
+              "width": 466,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "大学院　 /　 比較実験",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "question-b",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 676,
+              "y": 365
+            },
+            "size": {
+              "width": 476,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "目印の効果を検証",
+              "textPx": 37,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "answer-b",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 677,
+              "y": 458
+            },
+            "size": {
+              "width": 484,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "交差点の写真を添えた地図と、\n道だけを示した地図を使い、\n道を間違えた回数を比べました。",
+              "textPx": 25,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "graduate",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "大学院の研究"
+            },
+            "group": {
+              "nodeIdList": [
+                "experiment",
+                "phase-b",
+                "question-b",
+                "answer-b"
+              ]
+            },
+            "handles": []
+          }
+        ]
+      }
+    },
+    {
+      "path": "/self-jp/undergraduate",
+      "label": "大学の研究",
+      "isTitleHidden": true,
+      "slide": {
+        "note": "架空の自己紹介例です。ご自身の経歴や体験に合わせて書き換えてください。"
+      },
+      "diagram": {
+        "nodes": [
+          {
+            "id": "page",
+            "renderer": {
+              "type": "scene-box"
+            },
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "width": 1280,
+              "height": 720
+            },
+            "isPositionLocked": true,
+            "data": {
+              "name": "Page",
+              "ratio": "16:9"
+            },
+            "handles": []
+          },
+          {
+            "id": "start",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 71,
+              "y": 31
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "category",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 104,
+              "y": 30
+            },
+            "size": {
+              "width": 690,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "自己紹介　 /　 大学の研究",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 65,
+              "y": 79
+            },
+            "size": {
+              "width": 1170,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "駅から商店街へ、どこで立ち止まるか",
+              "textPx": 42,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "folio",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 998,
+              "y": 30
+            },
+            "size": {
+              "width": 201,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "04   /   07",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "right",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "heading",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "見出し"
+            },
+            "group": {
+              "nodeIdList": [
+                "start",
+                "category",
+                "title",
+                "folio"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "marker-0",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 69,
+              "y": 168
+            },
+            "size": {
+              "width": 16,
+              "height": 26
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  0.769
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  99.231
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "label-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 99,
+              "y": 165
+            },
+            "size": {
+              "width": 498,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "調査の目的",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "description-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 66,
+              "y": 204
+            },
+            "size": {
+              "width": 567,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "初めて歩く人が進む方向を決めにくい場所を\n特定し、道案内に必要な目印を探す。",
+              "textPx": 21,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "block-0",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "調査の目的"
+            },
+            "group": {
+              "nodeIdList": [
+                "marker-0",
+                "label-0",
+                "description-0"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "marker-1",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 69,
+              "y": 288
+            },
+            "size": {
+              "width": 16,
+              "height": 26
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  0.769
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  99.231
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "label-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 99,
+              "y": 285
+            },
+            "size": {
+              "width": 498,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "観察方法",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "description-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 66,
+              "y": 324
+            },
+            "size": {
+              "width": 567,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "駅から商店街までの約800 mを12人が歩いた。\n交差点ごとに、3秒以上立ち止まった人を記録。\n到着後、どの目印を探したかを聞いた。",
+              "textPx": 21,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "block-1",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "観察方法"
+            },
+            "group": {
+              "nodeIdList": [
+                "marker-1",
+                "label-1",
+                "description-1"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "marker-2",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 69,
+              "y": 446
+            },
+            "size": {
+              "width": 16,
+              "height": 26
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CBE9DEB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  0.769
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  99.231
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "label-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 99,
+              "y": 443
+            },
+            "size": {
+              "width": 498,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "結果と考察",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "description-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 66,
+              "y": 482
+            },
+            "size": {
+              "width": 567,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "角の看板が見えにくい交差点Bで8人が停止。\n手前から見える時計を案内に使うことにした。",
+              "textPx": 21,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "block-2",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "結果と考察"
+            },
+            "group": {
+              "nodeIdList": [
+                "marker-2",
+                "label-2",
+                "description-2"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "image",
+            "renderer": {
+              "type": "card-image"
+            },
+            "position": {
+              "x": 681,
+              "y": 166
+            },
+            "size": {
+              "width": 520,
+              "height": 204
+            },
+            "handles": [],
+            "data": {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MjAiIGhlaWdodD0iMjA0IiB2aWV3Qm94PSIwIDAgNTIwIDIwNCI+PHJlY3Qgd2lkdGg9IjUyMCIgaGVpZ2h0PSIyMDQiIGZpbGw9IiNmM2YxZmEiLz4KPHBhdGggZmlsbD0iI2U1ZGZmNSIgZD0iTTAgMEgxMzZWMTA5SDBaTTAgMTQwSDEzNVYyMDRIMFpNMTY2IDE0MEgyOTJWMjA0SDE2NlpNMzMzIDBINTIwVjQ4SDMzM1pNMzMzIDgwSDQzN1YyMDRIMzMzWiIvPgo8cGF0aCBmaWxsPSIjZDRlYmUzIiBkPSJNMTY3IDBIMjYyTDIwMCAxMDlIMTY3Wk00NzEgODJINTIwVjIwNEg0NzFaIi8+CjxwYXRoIGZpbGw9IiNmOWVhYzAiIGQ9Ik0zMDQgMEwyNDEgMTA5SDI5NFYwWk0zMzIgODNINDM0VjE0MEgzMzJaIi8+CjxwYXRoIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMjQiIGZpbGw9Im5vbmUiIGQ9Ik0wIDEyNEgzMTRWME0xNTAgMFYyMDRNMjE0IDEyNEwyODYgME0zMTMgNjRINTIwTTQ1NCA2NFYyMDRNMzEzIDEyNFYyMDQiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTU1MTc5IiBzdHJva2Utd2lkdGg9IjUiIGQ9Ik01MCAxMjRIMzE0VjY0SDQ1NCIvPgo8cGF0aCBmaWxsPSIjNTU1MTc5IiBkPSJNOTIgMTE2TDEwNCAxMjRMOTIgMTMyWk0zMTQgODNMMzIyIDk1SDMwNlpNMzk2IDU2TDQwOCA2NEwzOTYgNzJaIi8+CjxnIGZpbGw9IiMzOTM2NTEiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+CjxjaXJjbGUgY3g9IjUwIiBjeT0iMTI0IiByPSI3Ii8+PGNpcmNsZSBjeD0iNDU0IiBjeT0iNjQiIHI9IjciLz4KPHRleHQgeD0iNTAiIHk9IjEwMCI+6aeFPC90ZXh0Pjx0ZXh0IHg9IjQ1NCIgeT0iMzUiPuWVhuW6l+ihlzwvdGV4dD4KPHRleHQgeD0iMTUwIiB5PSIxNzEiPkE8L3RleHQ+PHRleHQgeD0iMzE0IiB5PSIxNzEiPkI8L3RleHQ+PHRleHQgeD0iMzQ4IiB5PSIzNyI+QzwvdGV4dD4KPC9nPgo8ZyBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjEyNCIgcj0iOCIgZmlsbD0iIzgxNzZiMCIvPjxjaXJjbGUgY3g9IjMxNCIgY3k9IjEyNCIgcj0iMTciIGZpbGw9IiNlZDljOTkiLz48Y2lyY2xlIGN4PSIzMTQiIGN5PSI2NCIgcj0iMTAiIGZpbGw9IiM4MTc2YjAiLz48L2c+PC9zdmc+",
+              "alt": "駅から商店街への経路と観察地点"
+            }
+          },
+          {
+            "id": "caption",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 676,
+              "y": 381
+            },
+            "size": {
+              "width": 541,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "図 1　観察した3地点。円の大きさは停止した人数を示す。",
+              "textPx": 16,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "figure",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "図版とキャプション"
+            },
+            "group": {
+              "nodeIdList": [
+                "image",
+                "caption"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "measure",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 675,
+              "y": 424
+            },
+            "size": {
+              "width": 528,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "立ち止まった人（各地点12人）",
+              "textPx": 18,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "condition-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 675,
+              "y": 459
+            },
+            "size": {
+              "width": 102,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "A",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "value-0",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 789,
+              "y": 464
+            },
+            "size": {
+              "width": 70,
+              "height": 17
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "count-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 864,
+              "y": 458
+            },
+            "size": {
+              "width": 74,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "2人",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "bar-0",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "A"
+            },
+            "group": {
+              "nodeIdList": [
+                "condition-0",
+                "value-0",
+                "count-0"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "condition-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 675,
+              "y": 491
+            },
+            "size": {
+              "width": 102,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "B",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "value-1",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 789,
+              "y": 496
+            },
+            "size": {
+              "width": 280,
+              "height": 17
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#F6B4B0",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "count-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 1074,
+              "y": 490
+            },
+            "size": {
+              "width": 74,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "8人",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "bar-1",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "B"
+            },
+            "group": {
+              "nodeIdList": [
+                "condition-1",
+                "value-1",
+                "count-1"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "condition-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 675,
+              "y": 523
+            },
+            "size": {
+              "width": 102,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "C",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "value-2",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 789,
+              "y": 528
+            },
+            "size": {
+              "width": 105,
+              "height": 17
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "count-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 899,
+              "y": 522
+            },
+            "size": {
+              "width": 74,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "3人",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "bar-2",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "C"
+            },
+            "group": {
+              "nodeIdList": [
+                "condition-2",
+                "value-2",
+                "count-2"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "chart",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "結果の比較"
+            },
+            "group": {
+              "nodeIdList": [
+                "measure",
+                "bar-0",
+                "bar-1",
+                "bar-2"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "heading-source",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 66,
+              "y": 586
+            },
+            "size": {
+              "width": 170,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "参考文献",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "sample",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 694,
+              "y": 586
+            },
+            "size": {
+              "width": 509,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "自己紹介の作例です。調査・実験の数値は架空です。",
+              "textPx": 16,
+              "weight": "normal",
+              "align": "right",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "citations",
+            "renderer": {
+              "type": "slide-citations"
+            },
+            "position": {
+              "x": 73,
+              "y": 627
+            },
+            "size": {
+              "width": 1136,
+              "height": 65
+            },
+            "handles": [],
+            "data": {
+              "textPx": 15,
+              "fit": true,
+              "mode": "numbers",
+              "entries": [
+                {
+                  "kind": "paper",
+                  "text": "Rousell, A. & Zipf, A. (2017). Towards a Landmark-Based Pedestrian Navigation Service Using OSM Data. ISPRS IJGI, 6(3), 64.",
+                  "url": "10.3390/ijgi6030064"
+                },
+                {
+                  "kind": "web",
+                  "text": "OpenStreetMap　www.openstreetmap.org",
+                  "url": "https://www.openstreetmap.org/"
+                }
+              ]
+            }
+          },
+          {
+            "id": "sources",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "参考文献と注記"
+            },
+            "group": {
+              "nodeIdList": [
+                "heading-source",
+                "sample",
+                "citations"
+              ]
+            },
+            "handles": []
+          }
+        ]
+      }
+    },
+    {
+      "path": "/self-jp/graduate",
+      "label": "大学院の研究",
+      "isTitleHidden": true,
+      "slide": {
+        "note": "架空の自己紹介例です。ご自身の経歴や体験に合わせて書き換えてください。"
+      },
+      "diagram": {
+        "nodes": [
+          {
+            "id": "page",
+            "renderer": {
+              "type": "scene-box"
+            },
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "width": 1280,
+              "height": 720
+            },
+            "isPositionLocked": true,
+            "data": {
+              "name": "Page",
+              "ratio": "16:9"
+            },
+            "handles": []
+          },
+          {
+            "id": "start",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 71,
+              "y": 31
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "category",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 104,
+              "y": 30
+            },
+            "size": {
+              "width": 690,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "自己紹介　 /　 大学院の研究",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 65,
+              "y": 79
+            },
+            "size": {
+              "width": 1170,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "交差点の写真で、曲がり間違いは減るか",
+              "textPx": 42,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "folio",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 998,
+              "y": 30
+            },
+            "size": {
+              "width": 201,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "05   /   07",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "right",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "heading",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "見出し"
+            },
+            "group": {
+              "nodeIdList": [
+                "start",
+                "category",
+                "title",
+                "folio"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "marker-0",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 69,
+              "y": 168
+            },
+            "size": {
+              "width": 16,
+              "height": 26
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  0.769
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  99.231
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "label-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 99,
+              "y": 165
+            },
+            "size": {
+              "width": 498,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "仮説",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "description-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 66,
+              "y": 204
+            },
+            "size": {
+              "width": 567,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "曲がる直前に見える目印を写真で示せば、\n地図と目の前の景色を照合しやすくなる。",
+              "textPx": 21,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "block-0",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "仮説"
+            },
+            "group": {
+              "nodeIdList": [
+                "marker-0",
+                "label-0",
+                "description-0"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "marker-1",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 69,
+              "y": 288
+            },
+            "size": {
+              "width": 16,
+              "height": 26
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  0.769
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  99.231
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "label-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 99,
+              "y": 285
+            },
+            "size": {
+              "width": 498,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "実験方法",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "description-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 66,
+              "y": 324
+            },
+            "size": {
+              "width": 567,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "初めて訪れる24人が、異なる2経路を歩いた。\n地図だけの条件と写真を添えた条件を設け、\n経路と提示順を入れ替えて比較した。",
+              "textPx": 21,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "block-1",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "実験方法"
+            },
+            "group": {
+              "nodeIdList": [
+                "marker-1",
+                "label-1",
+                "description-1"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "marker-2",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 69,
+              "y": 446
+            },
+            "size": {
+              "width": 16,
+              "height": 26
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CBE9DEB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  0.769
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  99.231
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "label-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 99,
+              "y": 443
+            },
+            "size": {
+              "width": 498,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "結果と次の課題",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "description-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 66,
+              "y": 482
+            },
+            "size": {
+              "width": 567,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "写真を添えると、間違えた人は9人から4人に\n減った。次は、夜間でも目印が見えるかを調べる。",
+              "textPx": 21,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "block-2",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "結果と次の課題"
+            },
+            "group": {
+              "nodeIdList": [
+                "marker-2",
+                "label-2",
+                "description-2"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "image",
+            "renderer": {
+              "type": "card-image"
+            },
+            "position": {
+              "x": 681,
+              "y": 166
+            },
+            "size": {
+              "width": 520,
+              "height": 204
+            },
+            "handles": [],
+            "data": {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MjAiIGhlaWdodD0iMjA0IiB2aWV3Qm94PSIwIDAgNTIwIDIwNCI+PHJlY3Qgd2lkdGg9IjUyMCIgaGVpZ2h0PSIyMDQiIGZpbGw9IiNkZmVkZjkiLz4KPHBhdGggZmlsbD0iI2M1ZGRkNyIgZD0iTTAgOTdMMTEwIDI3TDIyMCA5N0wzNjAgNDlMNTIwIDkwVjE1MEgwWiIvPgo8cGF0aCBmaWxsPSIjZTJkZWVlIiBkPSJNMCAxMjZINTIwVjIwNEgwWiIvPgo8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAxNjVMMjQyIDEzNUw1MjAgMTQ4VjE1NkwwIDE3OFpNMjE0IDEzMEgyNDRMMzcyIDIwNEgyNjZaIi8+CjxwYXRoIGZpbGw9IiNiOGFmZDciIGQ9Ik0wIDYwTDEyMiA4NlYxMzVMMCAxNDlaTTEzMSA5MEwxNzcgMTAwVjEyOUwxMzEgMTM0WiIvPgo8cGF0aCBmaWxsPSIjZmZmMWNkIiBkPSJNMjQ2IDY0TDM5NiAyNVYxNDJMMjQ2IDEyN1oiLz4KPHBhdGggZmlsbD0iI2U5ZDhhZiIgZD0iTTM5NiAyNUw1MjAgNTBWMTM0TDM5NiAxNDJaIi8+CjxwYXRoIGZpbGw9IiM5MjhiYWUiIGQ9Ik0yNjEgOTlMMzEyIDk1VjEzMUwyNjEgMTI3Wk0zMjIgOTRMMzgwIDg5VjEzN0wzMjIgMTMyWk00MTEgOTJMNTEwIDk2VjEzMEw0MTEgMTM2WiIvPgo8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjQ4IDgyTDM5NiA2MUw0MjcgODZMMjM0IDEwMloiLz4KPHBhdGggZmlsbD0iI2M3NzI3NyIgZD0iTTI0OCA4MkwyNjggNzlMMjU2IDEwMEwyMzQgMTAyWk0yODkgNzZMMzEzIDczTDMwOCA5NkwyODEgOThaTTMzNCA3MEwzNTYgNjdMMzY3IDkxTDMzOCA5NFpNMzc4IDY0TDM5NiA2MUw0MjcgODZMMzk3IDg5WiIvPgo8cGF0aCBmaWxsPSIjNTE0YjZkIiBkPSJNMjA0IDMzSDIwOVYxMzdIMjA0WiIvPgo8ZyBzdHJva2U9IiM1MTRiNmQiIHN0cm9rZS13aWR0aD0iNCI+PGNpcmNsZSBjeD0iMjA2IiBjeT0iNTIiIHI9IjIxIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik0yMDYgMzlWNTJMMjE2IDU1IiBmaWxsPSJub25lIi8+PC9nPgo8ZyBmaWxsPSIjZmZmIj48cGF0aCBkPSJNNDMgMTg0TDg0IDE4Mkw2OSAyMDRIMjJaTTEwMyAxODFMMTM0IDE4MEwxMzAgMjA0SDkyWk0xNTEgMTc5TDE4MCAxNzdMMTg3IDIwNEgxNTJaTTE5NSAxNzZMMjIwIDE3NUwyNDAgMjA0SDIwOVoiLz48L2c+PC9zdmc+",
+              "alt": "時計と日よけがある交差点のイラスト"
+            }
+          },
+          {
+            "id": "caption",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 676,
+              "y": 381
+            },
+            "size": {
+              "width": 541,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "図 2　実験用の写真に代わる模式図。時計の角を左折。",
+              "textPx": 16,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "figure",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "図版とキャプション"
+            },
+            "group": {
+              "nodeIdList": [
+                "image",
+                "caption"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "measure",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 675,
+              "y": 424
+            },
+            "size": {
+              "width": 528,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "1回以上間違えた人（各条件24人）",
+              "textPx": 18,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "condition-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 675,
+              "y": 459
+            },
+            "size": {
+              "width": 102,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "地図のみ",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "value-0",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 789,
+              "y": 464
+            },
+            "size": {
+              "width": 315,
+              "height": 17
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "count-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 1109,
+              "y": 458
+            },
+            "size": {
+              "width": 74,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "9人",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "bar-0",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "地図のみ"
+            },
+            "group": {
+              "nodeIdList": [
+                "condition-0",
+                "value-0",
+                "count-0"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "condition-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 675,
+              "y": 507
+            },
+            "size": {
+              "width": 102,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "写真あり",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "value-1",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 789,
+              "y": 512
+            },
+            "size": {
+              "width": 140,
+              "height": 17
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CBE9DEB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "count-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 934,
+              "y": 506
+            },
+            "size": {
+              "width": 74,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "4人",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "bar-1",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "写真あり"
+            },
+            "group": {
+              "nodeIdList": [
+                "condition-1",
+                "value-1",
+                "count-1"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "chart",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "結果の比較"
+            },
+            "group": {
+              "nodeIdList": [
+                "measure",
+                "bar-0",
+                "bar-1"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "heading-source",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 66,
+              "y": 586
+            },
+            "size": {
+              "width": 170,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "参考文献",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "sample",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 694,
+              "y": 586
+            },
+            "size": {
+              "width": 509,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "自己紹介の作例です。調査・実験の数値は架空です。",
+              "textPx": 16,
+              "weight": "normal",
+              "align": "right",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "citations",
+            "renderer": {
+              "type": "slide-citations"
+            },
+            "position": {
+              "x": 73,
+              "y": 627
+            },
+            "size": {
+              "width": 1136,
+              "height": 65
+            },
+            "handles": [],
+            "data": {
+              "textPx": 15,
+              "fit": true,
+              "mode": "numbers",
+              "entries": [
+                {
+                  "kind": "paper",
+                  "text": "Kuys, B., Haig, A. & Mridha, M. (2024). Exploring the Use of Landmarks to Aid Pedestrian Wayfinding. Applied Sciences, 14(17), 7814.",
+                  "url": "10.3390/app14177814"
+                },
+                {
+                  "kind": "paper",
+                  "text": "Rousell, A. & Zipf, A. (2017). Towards a Landmark-Based Pedestrian Navigation Service Using OSM Data. ISPRS IJGI, 6(3), 64.",
+                  "url": "10.3390/ijgi6030064"
+                }
+              ]
+            }
+          },
+          {
+            "id": "sources",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "参考文献と注記"
+            },
+            "group": {
+              "nodeIdList": [
+                "heading-source",
+                "sample",
+                "citations"
+              ]
+            },
+            "handles": []
+          }
+        ]
+      }
+    },
+    {
+      "path": "/self-jp/practice",
+      "label": "自己研鑽",
+      "isTitleHidden": true,
+      "slide": {
+        "note": "架空の自己紹介例です。ご自身の経歴や体験に合わせて書き換えてください。"
+      },
+      "diagram": {
+        "nodes": [
+          {
+            "id": "page",
+            "renderer": {
+              "type": "scene-box"
+            },
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "width": 1280,
+              "height": 720
+            },
+            "isPositionLocked": true,
+            "data": {
+              "name": "Page",
+              "ratio": "16:9"
+            },
+            "handles": []
+          },
+          {
+            "id": "start",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 71,
+              "y": 31
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "category",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 104,
+              "y": 30
+            },
+            "size": {
+              "width": 690,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "自己紹介　 /　 自己研鑽",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 65,
+              "y": 79
+            },
+            "size": {
+              "width": 1170,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "地図アプリの経路探索を自作してみた",
+              "textPx": 42,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "folio",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 998,
+              "y": 30
+            },
+            "size": {
+              "width": 201,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "06   /   07",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "right",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "heading",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "見出し"
+            },
+            "group": {
+              "nodeIdList": [
+                "start",
+                "category",
+                "title",
+                "folio"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "motivation",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 66,
+              "y": 155
+            },
+            "size": {
+              "width": 1145,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "ゴールまでの残り距離を見積もると、探索するマスはどれだけ減る？",
+              "textPx": 25,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "question",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "きっかけ"
+            },
+            "group": {
+              "nodeIdList": [
+                "motivation"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "dot-0",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 70,
+              "y": 231
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "what-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 101,
+              "y": 229
+            },
+            "size": {
+              "width": 411,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "地図をグラフに変換",
+              "textPx": 23,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "how-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 67,
+              "y": 269
+            },
+            "size": {
+              "width": 462,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "交差点を頂点、道路を辺として表現。\n上下左右に進める道を1歩ずつたどります。",
+              "textPx": 20,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "step-0",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "地図をグラフに変換"
+            },
+            "group": {
+              "nodeIdList": [
+                "dot-0",
+                "what-0",
+                "how-0"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "dot-1",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 70,
+              "y": 353
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "what-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 101,
+              "y": 351
+            },
+            "size": {
+              "width": 411,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "探索の優先順位を変更",
+              "textPx": 23,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "how-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 67,
+              "y": 391
+            },
+            "size": {
+              "width": 462,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "ダイクストラ法は出発点からの距離を使い、\nA* ではゴールまでの推定距離も加えます。",
+              "textPx": 20,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "step-1",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "探索の優先順位を変更"
+            },
+            "group": {
+              "nodeIdList": [
+                "dot-1",
+                "what-1",
+                "how-1"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "dot-2",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 70,
+              "y": 475
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CBE9DEB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "what-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 101,
+              "y": 473
+            },
+            "size": {
+              "width": 411,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "結果をテストで確認",
+              "textPx": 23,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "how-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 67,
+              "y": 513
+            },
+            "size": {
+              "width": 462,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "両方の経路の長さが一致するかを確認。\n探索したマスを地図に塗って比べます。",
+              "textPx": 20,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "step-2",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "結果をテストで確認"
+            },
+            "group": {
+              "nodeIdList": [
+                "dot-2",
+                "what-2",
+                "how-2"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "implementation",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "実装と検証"
+            },
+            "group": {
+              "nodeIdList": [
+                "step-0",
+                "step-1",
+                "step-2"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "algorithm-title-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 535,
+              "y": 227
+            },
+            "size": {
+              "width": 328,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "ダイクストラ法",
+              "textPx": 22,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "grid-0",
+            "renderer": {
+              "type": "card-image"
+            },
+            "position": {
+              "x": 541,
+              "y": 276
+            },
+            "size": {
+              "width": 312,
+              "height": 240
+            },
+            "handles": [],
+            "data": {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMTIiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMzEyIDI0MCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjUiIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjQ5IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI3MyIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iOTciIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjEyMSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMTQ1IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNjkiIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjE5MyIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjE3IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNDEiIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI2NSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjg5IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSIyNSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjUiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI0OSIgeT0iMjUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjczIiB5PSIyNSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iOTciIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxMjEiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNDUiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNjkiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxOTMiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyMTciIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyNDEiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNjUiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyODkiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSI0OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjUiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI0OSIgeT0iNDkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjczIiB5PSI0OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iOTciIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxMjEiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNjkiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxOTMiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyMTciIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNDEiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNjUiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyODkiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxIiB5PSI3MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjUiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSI0OSIgeT0iNzMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjczIiB5PSI3MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iOTciIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxMjEiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNjkiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxOTMiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyMTciIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNDEiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyNjUiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyODkiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxIiB5PSI5NyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjUiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI0OSIgeT0iOTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjczIiB5PSI5NyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iOTciIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxMjEiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNjkiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxOTMiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyMTciIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNDEiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNjUiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyODkiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxIiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjI1IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjQ5IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjczIiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9Ijk3IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjEyMSIgeT0iMTIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNDUiIHk9IjEyMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMTY5IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjE5MyIgeT0iMTIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyMTciIHk9IjEyMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjQxIiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjI2NSIgeT0iMTIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyODkiIHk9IjEyMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSI0OSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI3MyIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSI5NyIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxMjEiIHk9IjE0NSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMTQ1IiB5PSIxNDUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjE2OSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxOTMiIHk9IjE0NSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjE3IiB5PSIxNDUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjI0MSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyNjUiIHk9IjE0NSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjg5IiB5PSIxNDUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjEiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjUiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iNDkiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iNzMiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iOTciIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMTIxIiB5PSIxNjkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjE0NSIgeT0iMTY5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNjkiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMTkzIiB5PSIxNjkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjIxNyIgeT0iMTY5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNDEiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iMjY1IiB5PSIxNjkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjI4OSIgeT0iMTY5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxIiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjI1IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjQ5IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjczIiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9Ijk3IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjEyMSIgeT0iMTkzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9IjE5MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMTY5IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjE5MyIgeT0iMTkzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyMTciIHk9IjE5MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjQxIiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjI2NSIgeT0iMTkzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyODkiIHk9IjE5MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI0OSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI3MyIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI5NyIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxMjEiIHk9IjIxNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iMTQ1IiB5PSIyMTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjE2OSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxOTMiIHk9IjIxNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjE3IiB5PSIyMTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjI0MSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNjUiIHk9IjIxNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjg5IiB5PSIyMTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxwb2x5bGluZSBwb2ludHM9IjI3NiwzNiAyNzYsNjAgMjUyLDYwIDIyOCw2MCAyMjgsODQgMjI4LDEwOCAyMjgsMTMyIDIyOCwxNTYgMjI4LDE4MCAyMDQsMTgwIDE4MCwxODAgMTU2LDE4MCAxMzIsMTgwIDEwOCwxODAgMTA4LDIwNCA4NCwyMDQgNjAsMjA0IDM2LDIwNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzkzNjUxIiBzdHJva2Utd2lkdGg9IjQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNiAyMDQpIj48Y2lyY2xlIHI9IjExIiBmaWxsPSIjMzkzNjUxIi8+PHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeT0iNSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+UzwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjc2IDM2KSI+PGNpcmNsZSByPSIxMSIgZmlsbD0iIzM5MzY1MSIvPjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHk9IjUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkc8L3RleHQ+PC9nPjwvc3ZnPg==",
+              "alt": "ダイクストラ法で左下のSから右上のGまでの経路を探索"
+            }
+          },
+          {
+            "id": "count-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 535,
+              "y": 530
+            },
+            "size": {
+              "width": 324,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "探索 100 マス　 /　 経路 17 歩",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "center",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "algorithm-0",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "ダイクストラ法"
+            },
+            "group": {
+              "nodeIdList": [
+                "algorithm-title-0",
+                "grid-0",
+                "count-0"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "algorithm-title-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 888,
+              "y": 227
+            },
+            "size": {
+              "width": 328,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "A*（マンハッタン距離）",
+              "textPx": 22,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "grid-1",
+            "renderer": {
+              "type": "card-image"
+            },
+            "position": {
+              "x": 894,
+              "y": 276
+            },
+            "size": {
+              "width": 312,
+              "height": 240
+            },
+            "handles": [],
+            "data": {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMTIiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMzEyIDI0MCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjUiIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjQ5IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI3MyIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iOTciIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjEyMSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMTQ1IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxNjkiIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjE5MyIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjE3IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyNDEiIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI2NSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjg5IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSIyNSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjUiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI0OSIgeT0iMjUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjczIiB5PSIyNSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iOTciIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxMjEiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxNDUiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxNjkiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxOTMiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyMTciIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyNDEiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyNjUiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyODkiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSI0OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjUiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI0OSIgeT0iNDkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjczIiB5PSI0OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iOTciIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxMjEiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxNjkiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxOTMiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyMTciIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyNDEiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyNjUiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyODkiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSI3MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjUiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSI0OSIgeT0iNzMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjczIiB5PSI3MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iOTciIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxMjEiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxNjkiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxOTMiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyMTciIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyNDEiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyNjUiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyODkiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSI5NyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjUiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI0OSIgeT0iOTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjczIiB5PSI5NyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iOTciIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxMjEiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNjkiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxOTMiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyMTciIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyNDEiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyNjUiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyODkiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI1IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjQ5IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjczIiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9Ijk3IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjEyMSIgeT0iMTIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxNDUiIHk9IjEyMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMTY5IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjE5MyIgeT0iMTIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyMTciIHk9IjEyMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjYzRlOWRjIi8+PHJlY3QgeD0iMjQxIiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjI2NSIgeT0iMTIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyODkiIHk9IjEyMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyNSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSI0OSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI3MyIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSI5NyIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxMjEiIHk9IjE0NSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMTQ1IiB5PSIxNDUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjE2OSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxOTMiIHk9IjE0NSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjE3IiB5PSIxNDUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9IjI0MSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyNjUiIHk9IjE0NSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjg5IiB5PSIxNDUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjEiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjUiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iNDkiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iNzMiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iOTciIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjYzRlOWRjIi8+PHJlY3QgeD0iMTIxIiB5PSIxNjkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9IjE0NSIgeT0iMTY5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIxNjkiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjYzRlOWRjIi8+PHJlY3QgeD0iMTkzIiB5PSIxNjkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9IjIxNyIgeT0iMTY5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyNDEiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iMjY1IiB5PSIxNjkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI4OSIgeT0iMTY5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI1IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9IjQ5IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9IjczIiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9Ijk3IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9IjEyMSIgeT0iMTkzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9IjE5MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMTY5IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjE5MyIgeT0iMTkzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyMTciIHk9IjE5MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjQxIiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI2NSIgeT0iMTkzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyODkiIHk9IjE5MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyNSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI0OSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI3MyIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI5NyIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxMjEiIHk9IjIxNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iMTQ1IiB5PSIyMTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjE2OSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxOTMiIHk9IjIxNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjE3IiB5PSIyMTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI0MSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyNjUiIHk9IjIxNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjg5IiB5PSIyMTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxwb2x5bGluZSBwb2ludHM9IjI3NiwzNiAyNzYsNjAgMjUyLDYwIDIyOCw2MCAyMjgsODQgMjI4LDEwOCAyMjgsMTMyIDIyOCwxNTYgMjI4LDE4MCAyMDQsMTgwIDE4MCwxODAgMTU2LDE4MCAxMzIsMTgwIDEwOCwxODAgMTA4LDIwNCA4NCwyMDQgNjAsMjA0IDM2LDIwNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzkzNjUxIiBzdHJva2Utd2lkdGg9IjQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNiAyMDQpIj48Y2lyY2xlIHI9IjExIiBmaWxsPSIjMzkzNjUxIi8+PHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeT0iNSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+UzwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjc2IDM2KSI+PGNpcmNsZSByPSIxMSIgZmlsbD0iIzM5MzY1MSIvPjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHk9IjUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkc8L3RleHQ+PC9nPjwvc3ZnPg==",
+              "alt": "A*（マンハッタン距離）で左下のSから右上のGまでの経路を探索"
+            }
+          },
+          {
+            "id": "count-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 888,
+              "y": 530
+            },
+            "size": {
+              "width": 324,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "探索 20 マス　 /　 経路 17 歩",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "center",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "algorithm-1",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "A*（マンハッタン距離）"
+            },
+            "group": {
+              "nodeIdList": [
+                "algorithm-title-1",
+                "grid-1",
+                "count-1"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "legend",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 535,
+              "y": 574
+            },
+            "size": {
+              "width": 686,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "青・緑は探索したマス、灰色は障害物、実線は最短経路。",
+              "textPx": 18,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "comparison",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "同じ地図での探索範囲"
+            },
+            "group": {
+              "nodeIdList": [
+                "algorithm-0",
+                "algorithm-1",
+                "legend"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "strip",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 69,
+              "y": 623
+            },
+            "size": {
+              "width": 153,
+              "height": 51
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#FAE9BDB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  90.196,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "next-title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 84,
+              "y": 633
+            },
+            "size": {
+              "width": 119,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "次の実験",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "center",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "next-question",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 240,
+              "y": 632
+            },
+            "size": {
+              "width": 954,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "坂道にコストを加えたら、駅までの最短ルートはどう変わる？",
+              "textPx": 22,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "next",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "次の実験"
+            },
+            "group": {
+              "nodeIdList": [
+                "strip",
+                "next-title",
+                "next-question"
+              ]
+            },
+            "handles": []
+          }
+        ]
+      }
+    },
+    {
+      "path": "/self-jp/hobby",
+      "label": "趣味",
+      "isTitleHidden": true,
+      "slide": {
+        "note": "架空の自己紹介例です。ご自身の経歴や体験に合わせて書き換えてください。"
+      },
+      "diagram": {
+        "nodes": [
+          {
+            "id": "page",
+            "renderer": {
+              "type": "scene-box"
+            },
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "width": 1280,
+              "height": 720
+            },
+            "isPositionLocked": true,
+            "data": {
+              "name": "Page",
+              "ratio": "16:9"
+            },
+            "handles": []
+          },
+          {
+            "id": "start",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 71,
+              "y": 53
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "category",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 104,
+              "y": 52
+            },
+            "size": {
+              "width": 690,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "自己紹介　 /　 趣味",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 65,
+              "y": 108
+            },
+            "size": {
+              "width": 1170,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "街歩きとスケッチ",
+              "textPx": 48,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "folio",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 998,
+              "y": 52
+            },
+            "size": {
+              "width": 201,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "07   /   07",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "right",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "heading",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "見出し"
+            },
+            "group": {
+              "nodeIdList": [
+                "start",
+                "category",
+                "title",
+                "folio"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "lead",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 66,
+              "y": 249
+            },
+            "size": {
+              "width": 609,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "知らない駅で降りてみる。",
+              "textPx": 37,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "story-text",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 67,
+              "y": 340
+            },
+            "size": {
+              "width": 614,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "休日は、初めての街を歩きます。\n小さな橋や昔ながらの看板を見つけたら、\n手帳に描いて残します。",
+              "textPx": 26,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "caption",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 68,
+              "y": 572
+            },
+            "size": {
+              "width": 605,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "次に歩きたい街　 /　 尾道",
+              "textPx": 22,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "story",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "休日の楽しみ"
+            },
+            "group": {
+              "nodeIdList": [
+                "lead",
+                "story-text",
+                "caption"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "sun",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 1041,
+              "y": 160
+            },
+            "size": {
+              "width": 86,
+              "height": 138
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#FAE9BDB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  0.145
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  99.855
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "ridge",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 676,
+              "y": 234
+            },
+            "size": {
+              "width": 300,
+              "height": 199
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CBE9DEB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  100
+                ],
+                [
+                  71,
+                  0
+                ],
+                [
+                  100,
+                  55.276
+                ],
+                [
+                  64.667,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "hill",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 886,
+              "y": 299
+            },
+            "size": {
+              "width": 320,
+              "height": 134
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  100
+                ],
+                [
+                  50,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "roof",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 776,
+              "y": 448
+            },
+            "size": {
+              "width": 179,
+              "height": 67
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  100
+                ],
+                [
+                  50.279,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "house",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 789,
+              "y": 525
+            },
+            "size": {
+              "width": 154,
+              "height": 98
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#FAE9BDB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "window",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 847,
+              "y": 547
+            },
+            "size": {
+              "width": 35,
+              "height": 35
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#393651",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "water",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 965,
+              "y": 454
+            },
+            "size": {
+              "width": 249,
+              "height": 166
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "town",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "坂の街"
+            },
+            "group": {
+              "nodeIdList": [
+                "sun",
+                "ridge",
+                "hill",
+                "roof",
+                "house",
+                "window",
+                "water"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "sketch-title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 67,
+              "y": 501
+            },
+            "size": {
+              "width": 167,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "手帳の記録",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "sketch-body",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 220,
+              "y": 501
+            },
+            "size": {
+              "width": 481,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "歩いた道順、匂い、聞こえた音、小さな発見。",
+              "textPx": 20,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "diary",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "手帳に残すこと"
+            },
+            "group": {
+              "nodeIdList": [
+                "sketch-title",
+                "sketch-body"
+              ]
+            },
+            "handles": []
+          }
+        ]
+      }
+    }
+  ]
+}

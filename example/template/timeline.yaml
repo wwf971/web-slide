@@ -1,0 +1,38 @@
+# A page template of the app Slides (kind template): a page kept to make pages of any deck from.
+# In the editor: New page from a template. Its words are placeholders, typed over where they stand.
+# Written into the object of the app by script-page/example-write.mjs.
+formatVersion: 1
+folder: Visual
+label: Timeline
+description: 'Steps along one line, each with when, what, and a few words: a history, a plan, a process.'
+aspect: '16:9'
+pageWidth: 1280
+scene:
+  label: Timeline
+  diagram:
+    nodes:
+      - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+      - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Title of the timeline, textPx: 40, weight: bold }, handles: [] }
+      - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+      - { id: when-1, renderer: { type: text }, position: { x: 80, y: 248 }, size: { width: 240, height: auto }, data: { text: '2023', textPx: 22, weight: bold, align: center, tone: blue }, handles: [] }
+      - { id: stop-1, renderer: { type: shape }, position: { x: 186, y: 300 }, size: { width: 28, height: 28 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [{ id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+      - { id: head-1, renderer: { type: text }, position: { x: 80, y: 352 }, size: { width: 240, height: auto }, data: { text: A first step, textPx: 22, weight: bold, align: center }, handles: [] }
+      - { id: words-1, renderer: { type: text }, position: { x: 80, y: 391 }, size: { width: 240, height: auto }, data: { text: what happened then, textPx: 18, align: center, tone: slate }, handles: [] }
+      - { id: when-2, renderer: { type: text }, position: { x: 373, y: 248 }, size: { width: 240, height: auto }, data: { text: '2024', textPx: 22, weight: bold, align: center, tone: blue }, handles: [] }
+      - { id: stop-2, renderer: { type: shape }, position: { x: 479, y: 300 }, size: { width: 28, height: 28 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+      - { id: head-2, renderer: { type: text }, position: { x: 373, y: 352 }, size: { width: 240, height: auto }, data: { text: A second step, textPx: 22, weight: bold, align: center }, handles: [] }
+      - { id: words-2, renderer: { type: text }, position: { x: 373, y: 391 }, size: { width: 240, height: auto }, data: { text: what happened then, textPx: 18, align: center, tone: slate }, handles: [] }
+      - { id: when-3, renderer: { type: text }, position: { x: 667, y: 248 }, size: { width: 240, height: auto }, data: { text: '2025', textPx: 22, weight: bold, align: center, tone: blue }, handles: [] }
+      - { id: stop-3, renderer: { type: shape }, position: { x: 773, y: 300 }, size: { width: 28, height: 28 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+      - { id: head-3, renderer: { type: text }, position: { x: 667, y: 352 }, size: { width: 240, height: auto }, data: { text: A third step, textPx: 22, weight: bold, align: center }, handles: [] }
+      - { id: words-3, renderer: { type: text }, position: { x: 667, y: 391 }, size: { width: 240, height: auto }, data: { text: what happened then, textPx: 18, align: center, tone: slate }, handles: [] }
+      - { id: when-4, renderer: { type: text }, position: { x: 960, y: 248 }, size: { width: 240, height: auto }, data: { text: Now, textPx: 22, weight: bold, align: center, tone: blue }, handles: [] }
+      - { id: stop-4, renderer: { type: shape }, position: { x: 1066, y: 300 }, size: { width: 28, height: 28 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }] }
+      - { id: head-4, renderer: { type: text }, position: { x: 960, y: 352 }, size: { width: 240, height: auto }, data: { text: Where it stands, textPx: 22, weight: bold, align: center }, handles: [] }
+      - { id: words-4, renderer: { type: text }, position: { x: 960, y: 391 }, size: { width: 240, height: auto }, data: { text: what is going on, textPx: 18, align: center, tone: slate }, handles: [] }
+      - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+      - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+    connections:
+      - { id: way-1, source: { nodeId: stop-1, handleId: out }, target: { nodeId: stop-2, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate }, markerEnd: none }
+      - { id: way-2, source: { nodeId: stop-2, handleId: out }, target: { nodeId: stop-3, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate }, markerEnd: none }
+      - { id: way-3, source: { nodeId: stop-3, handleId: out }, target: { nodeId: stop-4, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate }, markerEnd: none }

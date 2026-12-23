@@ -1,0 +1,30 @@
+itemId: w85bj4l5thc
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w85bj4l4ygn
+isDeleted: false
+isLocked: false
+timeCreated: 20261221_22345104+09
+versionList:
+  - versionId: w85bj4l4ygn
+    versionIdPrevList: []
+    time: 20261221_22345104+09
+    note: the example template jp-skills written again (example-write.mjs)
+    size: 15046
+    hash: d36e0a0a01e76f4ef86007f9b50f2afd879a08f4
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261221_22345104+09
+    versionId: w85bj4l4ygn
+  - eventType: updateInPlace
+    time: 20261221_23184774+09
+    versionId: w85bj4l4ygn
+  - eventType: updateInPlace
+    time: 20261221_23232230+09
+    versionId: w85bj4l4ygn

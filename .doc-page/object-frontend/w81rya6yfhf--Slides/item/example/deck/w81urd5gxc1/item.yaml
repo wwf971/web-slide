@@ -1,0 +1,39 @@
+itemId: w81urd5gxc1
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w81urd5h02l
+isDeleted: false
+isLocked: false
+timeCreated: 20261220_05081688+09
+versionList:
+  - versionId: w81urd5h02l
+    versionIdPrevList: []
+    time: 20261220_05081688+09
+    note: the example deck tour written again (example-write.mjs)
+    size: 105831
+    hash: f4b7eb2f4b8f5ea1cd53f4bcd19c716ae8979c77
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261220_05081688+09
+    versionId: w81urd5h02l
+  - eventType: updateInPlace
+    time: 20261220_14334972+09
+    versionId: w81urd5h02l
+  - eventType: updateInPlace
+    time: 20261220_23310928+09
+    versionId: w81urd5h02l
+  - eventType: updateInPlace
+    time: 20261220_23315175+09
+    versionId: w81urd5h02l
+  - eventType: updateInPlace
+    time: 20261221_00472451+09
+    versionId: w81urd5h02l
+  - eventType: updateInPlace
+    time: 20261221_21103756+09
+    versionId: w81urd5h02l

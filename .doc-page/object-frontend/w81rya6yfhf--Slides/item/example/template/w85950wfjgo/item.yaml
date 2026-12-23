@@ -1,0 +1,24 @@
+itemId: w85950wfjgo
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w85950wg59s
+isDeleted: false
+isLocked: false
+timeCreated: 20261221_21471115+09
+versionList:
+  - versionId: w85950wg59s
+    versionIdPrevList: []
+    time: 20261221_21471115+09
+    note: the example template team-kit of the app (example-write.mjs)
+    size: 26255
+    hash: f29dfa9c2b4c1a829c15d759d334dfc0544b88bc
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261221_21471115+09
+    versionId: w85950wg59s

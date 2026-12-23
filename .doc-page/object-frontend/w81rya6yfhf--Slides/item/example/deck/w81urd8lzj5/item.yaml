@@ -1,0 +1,36 @@
+itemId: w81urd8lzj5
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w81urd8ltrg
+isDeleted: false
+isLocked: false
+timeCreated: 20261220_05081697+09
+versionList:
+  - versionId: w81urd8ltrg
+    versionIdPrevList: []
+    time: 20261220_05081697+09
+    note: the example deck project-talk written again (example-write.mjs)
+    size: 45133
+    hash: eb68a0f854dbbfccef369bc0d6a6b7b234cc2196
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261220_05081697+09
+    versionId: w81urd8ltrg
+  - eventType: updateInPlace
+    time: 20261220_14334973+09
+    versionId: w81urd8ltrg
+  - eventType: updateInPlace
+    time: 20261220_23310930+09
+    versionId: w81urd8ltrg
+  - eventType: updateInPlace
+    time: 20261220_23315176+09
+    versionId: w81urd8ltrg
+  - eventType: updateInPlace
+    time: 20261221_21103757+09
+    versionId: w81urd8ltrg

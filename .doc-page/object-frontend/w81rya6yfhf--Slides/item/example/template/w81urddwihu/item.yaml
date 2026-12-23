@@ -1,0 +1,27 @@
+itemId: w81urddwihu
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w81urddvlzr
+isDeleted: false
+isLocked: false
+timeCreated: 20261220_05081710+09
+versionList:
+  - versionId: w81urddvlzr
+    versionIdPrevList: []
+    time: 20261220_05081710+09
+    note: the example template big-number written again (example-write.mjs)
+    size: 2120
+    hash: d5c4898a279617871f73392267923021de06850c
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261220_05081710+09
+    versionId: w81urddvlzr
+  - eventType: updateInPlace
+    time: 20261221_22345097+09
+    versionId: w81urddvlzr

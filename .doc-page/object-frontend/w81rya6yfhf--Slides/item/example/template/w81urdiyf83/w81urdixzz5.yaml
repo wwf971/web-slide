@@ -1,0 +1,23 @@
+# A page template of the app Slides (kind template): a page kept to make pages of any deck from.
+# In the editor: New page from a template. Its words are placeholders, typed over where they stand.
+# Written into the object of the app by script-page/example-write.mjs.
+formatVersion: 1
+folder: Visual
+label: Closing
+description: 'The last page: thanks, and where to reach you, on a dark ground.'
+aspect: '16:9'
+pageWidth: 1280
+scene:
+  label: Closing
+  diagram:
+    nodes:
+      - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+      - { id: ground, renderer: { type: shape }, depth: -1, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, style: { fill: '#0f172a', stroke: none }, data: { shape: rect, radius: 0, strokeWidth: 0 }, handles: [] }
+      - { id: accent, renderer: { type: shape }, position: { x: 96, y: 150 }, size: { width: 72, height: 12 }, style: { fill: '#3b82f6', stroke: none }, data: { shape: rect, radius: 6, strokeWidth: 0 }, handles: [] }
+      - { id: title, renderer: { type: text }, position: { x: 96, y: 186 }, size: { width: 1040, height: auto }, data: { text: Thank you, textPx: 72, weight: bold, textColor: '#ffffff' }, handles: [] }
+      - { id: words, renderer: { type: text }, position: { x: 96, y: 292 }, size: { width: 1040, height: auto }, data: { text: Questions and comments are welcome., textPx: 28, textColor: '#cbd5e1' }, handles: [] }
+      - { id: contact-1, renderer: { type: text }, position: { x: 96, y: 392 }, size: { width: 900, height: auto }, data: { text: '{{icon:send}}  name@example.com', textPx: 22, textColor: '#e2e8f0' }, handles: [] }
+      - { id: contact-2, renderer: { type: text }, position: { x: 96, y: 438 }, size: { width: 900, height: auto }, data: { text: '{{icon:link}}  example.com/your-page', textPx: 22, textColor: '#e2e8f0' }, handles: [] }
+      - { id: contact-3, renderer: { type: text }, position: { x: 96, y: 484 }, size: { width: 900, height: auto }, data: { text: "{{icon:user}}  Your name · Your organization", textPx: 22, textColor: '#e2e8f0' }, handles: [] }
+      - { id: footer-path, renderer: { type: slide-path }, position: { x: 96, y: 632 }, size: { width: 760, height: 28 }, data: { textPx: 16, textColor: '#94a3b8' }, handles: [] }
+      - { id: nav, renderer: { type: slide-nav }, position: { x: 1090, y: 622 }, data: { buttonList: [first, prev], size: 26, textColor: '#ffffff' }, handles: [] }

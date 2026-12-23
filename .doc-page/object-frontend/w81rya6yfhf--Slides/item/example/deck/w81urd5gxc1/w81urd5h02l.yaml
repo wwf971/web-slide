@@ -1,0 +1,726 @@
+# A tour of Slides: an example deck of the app (kind deck), every feature on a page of its own with a
+# few words on it. Play it, or start from a copy of it to change it.
+# The format of a deck: comp-mdx/deck/slide-deck.js. Written into the object of the app by
+# script-page/example-write.mjs.
+version: 1
+title: A tour of Slides
+featureList: [parametric-canvas]
+slide:
+  formatVersion: 1
+  aspect: '16:9'
+  pageWidth: 1280
+  numbering: { start: 1, format: '{page} / {pageCount}', ruleList: [{ section: /appendix, format: 'A-{pageInSection}' }] }
+  sectionList:
+    - { path: /start, label: Getting started }
+    - { path: /page, label: On every page }
+    - { path: /move, label: Moving }
+    - { path: /content, label: What a page holds }
+    - { path: /out, label: Taking it away }
+    - { path: /appendix, label: Appendix }
+sceneList:
+
+  # ---- 1 · Cover
+  - path: /cover
+    label: Cover
+    isTitleHidden: true
+    slide:
+      number: { isCounted: false }
+      note: 'The cover is not counted: the page after it is number 1.'
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [accent, title, subtitle] }, handles: [] }
+        - { id: set-speaker, renderer: { type: group }, data: { name: "Speaker" }, group: { nodeIdList: [who, when] }, handles: [] }
+        - { id: ground, renderer: { type: shape }, depth: -1, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, style: { fill: '#0f172a', stroke: none }, data: { shape: rect, radius: 0, strokeWidth: 0 }, handles: [] }
+        - { id: accent, renderer: { type: shape }, position: { x: 96, y: 250 }, size: { width: 72, height: 12 }, style: { fill: '#3b82f6', stroke: none }, data: { shape: rect, radius: 6, strokeWidth: 0 }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 96, y: 286 }, size: { width: 1040, height: auto }, data: { text: A tour of Slides, textPx: 64, weight: bold, textColor: '#ffffff' }, handles: [] }
+        - { id: subtitle, renderer: { type: text }, position: { x: 96, y: 381 }, size: { width: 1040, height: auto }, data: { text: 'Decks drawn with the card diagram framework: every feature, a page each', textPx: 28, textColor: '#cbd5e1' }, handles: [] }
+        - { id: who, renderer: { type: text }, position: { x: 96, y: 612 }, size: { width: 760, height: auto }, data: { text: "Press → or Space to go on · O shows every page · Esc ends the play", textPx: 20, textColor: '#94a3b8' }, handles: [] }
+        - { id: when, renderer: { type: text }, position: { x: 884, y: 612 }, size: { width: 300, height: auto }, data: { text: 'The app, by example', textPx: 20, align: right, textColor: '#94a3b8' }, handles: [] }
+        - { id: footer-progress, renderer: { type: slide-progress }, position: { x: 0, y: 714 }, size: { width: 1280, height: 6 }, data: { color: '#3b82f6' }, handles: [] }
+
+  # ---- 2 · Contents
+  - path: /start/contents
+    label: Contents
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-note, renderer: { type: group }, data: { name: "Note" }, group: { nodeIdList: [panel-note, note-head, note-words] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Contents, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: toc, renderer: { type: slide-toc }, position: { x: 80, y: 168 }, size: { width: 600, height: 400 }, data: { scope: deck, textPx: 28 }, handles: [] }
+        - { id: panel-note, renderer: { type: shape }, position: { x: 760, y: 168 }, size: { width: 440, height: 250 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: note-head, renderer: { type: text }, position: { x: 788, y: 192 }, size: { width: 384, height: auto }, data: { text: This list is a card, textPx: 24, weight: bold }, handles: [] }
+        - { id: note-words, renderer: { type: text }, position: { x: 788, y: 238 }, size: { width: 384, height: auto }, data: { text: 'A contents card reads the sections of the deck, marks the one you are in, and takes you to a section when you click its row.', textPx: 20 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 3 · Pages and paths
+  - path: /start/path
+    label: Pages and paths
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-point-3, renderer: { type: group }, data: { name: "point 3" }, group: { nodeIdList: [point-dot-3, point-3] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2, set-point-3] }, handles: [] }
+        - { id: set-path-1, renderer: { type: group }, data: { name: "Path 1" }, group: { nodeIdList: [path-1-code, path-1-words] }, handles: [] }
+        - { id: set-path-2, renderer: { type: group }, data: { name: "Path 2" }, group: { nodeIdList: [path-2-code, path-2-words] }, handles: [] }
+        - { id: set-path-3, renderer: { type: group }, data: { name: "Path 3" }, group: { nodeIdList: [path-3-code, path-3-words] }, handles: [] }
+        - { id: set-path-4, renderer: { type: group }, data: { name: "Path 4" }, group: { nodeIdList: [path-4-code, path-4-words] }, handles: [] }
+        - { id: set-examples, renderer: { type: group }, data: { name: "Examples" }, group: { nodeIdList: [panel-path, set-path-1, set-path-2, set-path-3, set-path-4] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Every page has a path, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: panel-path, renderer: { type: shape }, position: { x: 80, y: 168 }, size: { width: 600, height: 268 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: path-1-code, renderer: { type: text }, position: { x: 108, y: 198 }, size: { width: 260, height: auto }, link: /cover, data: { text: /cover, textPx: 22, font: mono, tone: blue }, handles: [] }
+        - { id: path-1-words, renderer: { type: text }, position: { x: 384, y: 200 }, size: { width: 270, height: auto }, data: { text: a page at the top of the deck, textPx: 18, tone: slate }, handles: [] }
+        - { id: path-2-code, renderer: { type: text }, position: { x: 108, y: 254 }, size: { width: 260, height: auto }, data: { text: /move, textPx: 22, font: mono }, handles: [] }
+        - { id: path-2-words, renderer: { type: text }, position: { x: 384, y: 256 }, size: { width: 270, height: auto }, data: { text: 'a section: a folder of pages', textPx: 18, tone: slate }, handles: [] }
+        - { id: path-3-code, renderer: { type: text }, position: { x: 108, y: 310 }, size: { width: 260, height: auto }, link: /move/state, data: { text: /move/state, textPx: 22, font: mono, tone: blue }, handles: [] }
+        - { id: path-3-words, renderer: { type: text }, position: { x: 384, y: 312 }, size: { width: 270, height: auto }, data: { text: 'a page: one scene', textPx: 18, tone: slate }, handles: [] }
+        - { id: path-4-code, renderer: { type: text }, position: { x: 108, y: 366 }, size: { width: 260, height: auto }, link: /move/state/clean, data: { text: /move/state/clean, textPx: 22, font: mono, tone: blue }, handles: [] }
+        - { id: path-4-words, renderer: { type: text }, position: { x: 384, y: 368 }, size: { width: 270, height: auto }, data: { text: a state of that page, textPx: 18, tone: slate }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 720, y: 177 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 750, y: 168 }, size: { width: 450, height: auto }, data: { text: 'The path of a page is its address: links, the path bar and the tree of the editor all say it.', textPx: 22 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 720, y: 257 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 750, y: 248 }, size: { width: 450, height: auto }, data: { text: A section is the folder above its pages. Its words are set in the deck., textPx: 22 }, handles: [] }
+        - { id: point-dot-3, renderer: { type: shape }, position: { x: 720, y: 337 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-3, renderer: { type: text }, position: { x: 750, y: 328 }, size: { width: 450, height: auto }, data: { text: 'A state is the same page seen through another box of its own, one segment below the page.', textPx: 22 }, handles: [] }
+        - { id: hint, renderer: { type: text }, position: { x: 80, y: 464 }, size: { width: 600, height: auto }, data: { text: 'Click a blue path to go there. Segments are lower case, with - between words.', textPx: 18, tone: slate }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 4 · Page numbers
+  - path: /page/number
+    label: Page numbers
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-point-3, renderer: { type: group }, data: { name: "point 3" }, group: { nodeIdList: [point-dot-3, point-3] }, handles: [] }
+        - { id: set-point-4, renderer: { type: group }, data: { name: "point 4" }, group: { nodeIdList: [point-dot-4, point-4] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2, set-point-3, set-point-4] }, handles: [] }
+        - { id: set-format-1, renderer: { type: group }, data: { name: "Format 1" }, group: { nodeIdList: [panel-number-1, format-1, number-1] }, handles: [] }
+        - { id: set-format-2, renderer: { type: group }, data: { name: "Format 2" }, group: { nodeIdList: [panel-number-2, format-2, number-2] }, handles: [] }
+        - { id: set-format-3, renderer: { type: group }, data: { name: "Format 3" }, group: { nodeIdList: [panel-number-3, format-3, number-3] }, handles: [] }
+        - { id: set-format-4, renderer: { type: group }, data: { name: "Format 4" }, group: { nodeIdList: [panel-number-4, format-4, number-4] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Page numbers, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: panel-number-1, renderer: { type: shape }, position: { x: 80, y: 168 }, size: { width: 540, height: 76 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: format-1, renderer: { type: text }, position: { x: 104, y: 192 }, size: { width: 300, height: auto }, data: { text: '{page} / {pageCount}', textPx: 16, font: mono, tone: slate }, handles: [] }
+        - { id: number-1, renderer: { type: slide-number }, position: { x: 380, y: 184 }, size: { width: 216, height: 44 }, data: { format: '{page} / {pageCount}', align: right, textPx: 28 }, handles: [] }
+        - { id: panel-number-2, renderer: { type: shape }, position: { x: 660, y: 168 }, size: { width: 540, height: 76 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: format-2, renderer: { type: text }, position: { x: 684, y: 192 }, size: { width: 300, height: auto }, data: { text: '{section}.{pageInSection}', textPx: 16, font: mono, tone: slate }, handles: [] }
+        - { id: number-2, renderer: { type: slide-number }, position: { x: 960, y: 184 }, size: { width: 216, height: 44 }, data: { format: '{section}.{pageInSection}', align: right, textPx: 28 }, handles: [] }
+        - { id: panel-number-3, renderer: { type: shape }, position: { x: 80, y: 264 }, size: { width: 540, height: 76 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: format-3, renderer: { type: text }, position: { x: 104, y: 288 }, size: { width: 300, height: auto }, data: { text: '{page:roman}', textPx: 16, font: mono, tone: slate }, handles: [] }
+        - { id: number-3, renderer: { type: slide-number }, position: { x: 380, y: 280 }, size: { width: 216, height: 44 }, data: { format: '{page:roman}', align: right, textPx: 28 }, handles: [] }
+        - { id: panel-number-4, renderer: { type: shape }, position: { x: 660, y: 264 }, size: { width: 540, height: 76 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: format-4, renderer: { type: text }, position: { x: 684, y: 288 }, size: { width: 300, height: auto }, data: { text: "{sectionLabel} · {page}", textPx: 16, font: mono, tone: slate }, handles: [] }
+        - { id: number-4, renderer: { type: slide-number }, position: { x: 916, y: 280 }, size: { width: 260, height: 44 }, data: { format: "{sectionLabel} · {page}", align: right, textPx: 28 }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 391 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 382 }, size: { width: 1090, height: auto }, data: { text: 'A page number card writes the number of the page it stands on: in the format of the deck, or in one of its own, as the four above.', textPx: 22 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 469 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 460 }, size: { width: 1090, height: auto }, data: { text: 'The cover is not counted, so the page after it is number 1.', textPx: 22 }, handles: [] }
+        - { id: point-dot-3, renderer: { type: shape }, position: { x: 80, y: 516 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-3, renderer: { type: text }, position: { x: 110, y: 507 }, size: { width: 1090, height: auto }, data: { text: "The appendix is numbered A-1, A-2 by one rule of the deck: { section: /appendix, format: 'A-{pageInSection}' }.", textPx: 22 }, handles: [] }
+        - { id: point-dot-4, renderer: { type: shape }, position: { x: 80, y: 594 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-4, renderer: { type: text }, position: { x: 110, y: 585 }, size: { width: 1090, height: auto }, data: { text: A page may also say words of its own in the place of its number., textPx: 22 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 5 · The path bar
+  - path: /page/path-bar
+    label: The path bar
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-point-3, renderer: { type: group }, data: { name: "point 3" }, group: { nodeIdList: [point-dot-3, point-3] }, handles: [] }
+        - { id: set-point-4, renderer: { type: group }, data: { name: "point 4" }, group: { nodeIdList: [point-dot-4, point-4] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2, set-point-3, set-point-4] }, handles: [] }
+        - { id: set-bar, renderer: { type: group }, data: { name: "Bar" }, group: { nodeIdList: [panel-bar, bar-large, bar-small] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: 'The path bar, on the page', textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: panel-bar, renderer: { type: shape }, position: { x: 80, y: 168 }, size: { width: 1120, height: 150 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: bar-large, renderer: { type: slide-path }, position: { x: 108, y: 190 }, size: { width: 1064, height: 44 }, data: { textPx: 28 }, handles: [] }
+        - { id: bar-small, renderer: { type: slide-path }, position: { x: 108, y: 258 }, size: { width: 1064, height: 32 }, data: { isDeckShown: false, textPx: 20 }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 367 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 358 }, size: { width: 1090, height: auto }, data: { text: 'A path bar card says where the page is: the deck, its section, the page, and the state when one is shown.', textPx: 22 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 414 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 405 }, size: { width: 1090, height: auto }, data: { text: 'Each segment is a link: the deck leads to its first page, a section to its first page.', textPx: 22 }, handles: [] }
+        - { id: point-dot-3, renderer: { type: shape }, position: { x: 80, y: 461 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-3, renderer: { type: text }, position: { x: 110, y: 452 }, size: { width: 1090, height: auto }, data: { text: The second one above leaves the deck out. Content pages keep a small one at their bottom left., textPx: 22 }, handles: [] }
+        - { id: point-dot-4, renderer: { type: shape }, position: { x: 80, y: 508 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-4, renderer: { type: text }, position: { x: 110, y: 499 }, size: { width: 1090, height: auto }, data: { text: 'In the play, P shows the path bar of the canvas over the top of the stage: its segments list the pages and the states below them.', textPx: 22 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 6 · Page buttons
+  - path: /page/button
+    label: Page buttons
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-point-3, renderer: { type: group }, data: { name: "point 3" }, group: { nodeIdList: [point-dot-3, point-3] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2, set-point-3] }, handles: [] }
+        - { id: set-nav, renderer: { type: group }, data: { name: "Nav" }, group: { nodeIdList: [panel-nav, nav-all, nav-words, nav-pair] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Page buttons, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: panel-nav, renderer: { type: shape }, position: { x: 80, y: 168 }, size: { width: 1120, height: 150 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: nav-all, renderer: { type: slide-nav }, position: { x: 488, y: 192 }, data: { buttonList: [first, prev, next, last, overview], size: 44 }, handles: [] }
+        - { id: nav-words, renderer: { type: text }, position: { x: 80, y: 272 }, size: { width: 1120, height: auto }, data: { text: "first · before · next · last · every page at once", textPx: 18, align: center, tone: slate }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 367 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 358 }, size: { width: 1090, height: auto }, data: { text: 'Page buttons take a reader through the deck without a keyboard: on a touch screen, in the html file.', textPx: 22 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 414 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 405 }, size: { width: 1090, height: auto }, data: { text: 'Which buttons a card has is its own: any of first, prev, next, last, overview.', textPx: 22 }, handles: [] }
+        - { id: point-dot-3, renderer: { type: shape }, position: { x: 80, y: 461 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-3, renderer: { type: text }, position: { x: 110, y: 452 }, size: { width: 1090, height: auto }, data: { text: 'A way that leads nowhere is drawn faint: Next on the last page, Before on the first.', textPx: 22 }, handles: [] }
+        - { id: pair-words, renderer: { type: text }, position: { x: 820, y: 600 }, size: { width: 270, height: auto }, data: { text: 'A pair of them, small:', textPx: 18, align: right, tone: slate }, handles: [] }
+        - { id: nav-pair, renderer: { type: slide-nav }, position: { x: 1104, y: 592 }, data: { buttonList: [prev, next], size: 26 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 7 · The progress bar
+  - path: /page/progress
+    label: The progress bar
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number, footer-progress] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-point-3, renderer: { type: group }, data: { name: "point 3" }, group: { nodeIdList: [point-dot-3, point-3] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2, set-point-3] }, handles: [] }
+        - { id: set-progress, renderer: { type: group }, data: { name: "Progress" }, group: { nodeIdList: [progress-large, progress-words] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: The progress bar, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: progress-large, renderer: { type: slide-progress }, position: { x: 80, y: 198 }, size: { width: 1120, height: 18 }, data: {}, handles: [] }
+        - { id: progress-words, renderer: { type: text }, position: { x: 80, y: 230 }, size: { width: 1120, height: auto }, data: { text: 'this deck, as far as this page', textPx: 18, tone: slate }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 307 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 298 }, size: { width: 1090, height: auto }, data: { text: 'A progress bar is filled as far as the deck is gone through, page by page.', textPx: 22 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 354 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 345 }, size: { width: 1090, height: auto }, data: { text: A lighter mark stands where each section begins., textPx: 22 }, handles: [] }
+        - { id: point-dot-3, renderer: { type: shape }, position: { x: 80, y: 401 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-3, renderer: { type: text }, position: { x: 110, y: 392 }, size: { width: 1090, height: auto }, data: { text: 'It takes a color of its own, and is usually put thin along the bottom edge of a page: as on this one, and on the cover.', textPx: 22 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+        - { id: footer-progress, renderer: { type: slide-progress }, position: { x: 0, y: 714 }, size: { width: 1280, height: 6 }, data: {}, handles: [] }
+
+  # ---- 8 · Contents cards
+  - path: /page/contents
+    label: Contents cards
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: 'Contents, of the deck or of a section', textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: scope-deck, renderer: { type: text }, position: { x: 80, y: 168 }, size: { width: 520, height: auto }, data: { text: 'scope: deck', textPx: 18, font: mono, tone: slate }, handles: [] }
+        - { id: toc-deck, renderer: { type: slide-toc }, position: { x: 80, y: 204 }, size: { width: 520, height: 280 }, data: { scope: deck, textPx: 22 }, handles: [] }
+        - { id: divider, renderer: { type: shape }, position: { x: 640, y: 168 }, size: { width: 12, height: 316 }, style: { fill: none, stroke: slate }, data: { shape: rect, radius: 0, sideList: [left], strokeWidth: 1 }, handles: [] }
+        - { id: scope-section, renderer: { type: text }, position: { x: 680, y: 168 }, size: { width: 520, height: auto }, data: { text: 'scope: section', textPx: 18, font: mono, tone: slate }, handles: [] }
+        - { id: toc-section, renderer: { type: slide-toc }, position: { x: 680, y: 204 }, size: { width: 520, height: 240 }, data: { scope: section, textPx: 22 }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 521 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 512 }, size: { width: 1090, height: auto }, data: { text: 'A contents card lists the sections of the deck, or the pages of the section it stands in. The current one is marked; a click on a row goes there.', textPx: 22 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 597 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 588 }, size: { width: 1090, height: auto }, data: { text: 'It fills itself: add a page or rename a section, and every contents card follows.', textPx: 22 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 9 · Links
+  - path: /move/link
+    label: Links
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2] }, handles: [] }
+        - { id: set-link-1, renderer: { type: group }, data: { name: "Link 1" }, group: { nodeIdList: [link-1-code, link-1-words] }, handles: [] }
+        - { id: set-link-2, renderer: { type: group }, data: { name: "Link 2" }, group: { nodeIdList: [link-2-code, link-2-words] }, handles: [] }
+        - { id: set-link-3, renderer: { type: group }, data: { name: "Link 3" }, group: { nodeIdList: [link-3-code, link-3-words] }, handles: [] }
+        - { id: set-link-4, renderer: { type: group }, data: { name: "Link 4" }, group: { nodeIdList: [link-4-code, link-4-words] }, handles: [] }
+        - { id: set-link-5, renderer: { type: group }, data: { name: "Link 5" }, group: { nodeIdList: [link-5-code, link-5-words] }, handles: [] }
+        - { id: set-link-6, renderer: { type: group }, data: { name: "Link 6" }, group: { nodeIdList: [link-6-code, link-6-words] }, handles: [] }
+        - { id: set-link-7, renderer: { type: group }, data: { name: "Link 7" }, group: { nodeIdList: [link-7-code, link-7-words] }, handles: [] }
+        - { id: set-examples, renderer: { type: group }, data: { name: "Examples" }, group: { nodeIdList: [panel-link, set-link-1, set-link-2, set-link-3, set-link-4, set-link-5, set-link-6, set-link-7] }, handles: [] }
+        - { id: set-link-targets, renderer: { type: group }, data: { name: "Link targets" }, group: { nodeIdList: [try, link-pill, link-state, link-last, link-overview, link-words] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Links, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: panel-link, renderer: { type: shape }, position: { x: 80, y: 168 }, size: { width: 620, height: 330 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: link-1-code, renderer: { type: text }, position: { x: 104, y: 190 }, size: { width: 270, height: auto }, data: { text: /page/number, textPx: 19, font: mono }, handles: [] }
+        - { id: link-1-words, renderer: { type: text }, position: { x: 390, y: 192 }, size: { width: 280, height: auto }, data: { text: a page, textPx: 18, tone: slate }, handles: [] }
+        - { id: link-2-code, renderer: { type: text }, position: { x: 104, y: 232 }, size: { width: 270, height: auto }, data: { text: /move/state/clean, textPx: 19, font: mono }, handles: [] }
+        - { id: link-2-words, renderer: { type: text }, position: { x: 390, y: 234 }, size: { width: 280, height: auto }, data: { text: a state of a page, textPx: 18, tone: slate }, handles: [] }
+        - { id: link-3-code, renderer: { type: text }, position: { x: 104, y: 274 }, size: { width: 270, height: auto }, data: { text: 'page:next   page:prev', textPx: 19, font: mono }, handles: [] }
+        - { id: link-3-words, renderer: { type: text }, position: { x: 390, y: 276 }, size: { width: 280, height: auto }, data: { text: the pages beside this one, textPx: 18, tone: slate }, handles: [] }
+        - { id: link-4-code, renderer: { type: text }, position: { x: 104, y: 316 }, size: { width: 270, height: auto }, data: { text: 'page:first  page:last', textPx: 19, font: mono }, handles: [] }
+        - { id: link-4-words, renderer: { type: text }, position: { x: 390, y: 318 }, size: { width: 280, height: auto }, data: { text: the ends of the deck, textPx: 18, tone: slate }, handles: [] }
+        - { id: link-5-code, renderer: { type: text }, position: { x: 104, y: 358 }, size: { width: 270, height: auto }, data: { text: 'state:clean   state:', textPx: 19, font: mono }, handles: [] }
+        - { id: link-5-words, renderer: { type: text }, position: { x: 390, y: 360 }, size: { width: 280, height: auto }, data: { text: 'a state here; the page whole', textPx: 18, tone: slate }, handles: [] }
+        - { id: link-6-code, renderer: { type: text }, position: { x: 104, y: 400 }, size: { width: 270, height: auto }, data: { text: 'animation:tour', textPx: 19, font: mono }, handles: [] }
+        - { id: link-6-words, renderer: { type: text }, position: { x: 390, y: 402 }, size: { width: 280, height: auto }, data: { text: an animation of this page, textPx: 18, tone: slate }, handles: [] }
+        - { id: link-7-code, renderer: { type: text }, position: { x: 104, y: 442 }, size: { width: 270, height: auto }, data: { text: 'overview:', textPx: 19, font: mono }, handles: [] }
+        - { id: link-7-words, renderer: { type: text }, position: { x: 390, y: 444 }, size: { width: 280, height: auto }, data: { text: every page at once, textPx: 18, tone: slate }, handles: [] }
+        - { id: try, renderer: { type: text }, position: { x: 740, y: 168 }, size: { width: 460, height: auto }, data: { text: Try them, textPx: 26, weight: bold }, handles: [] }
+        - { id: link-pill, renderer: { type: scene-link }, position: { x: 740, y: 220 }, link: /page/number, data: { title: Page numbers, icon: hash, tone: blue, statList: ['a link card: a pill'] }, handles: [] }
+        - { id: link-state, renderer: { type: shape }, position: { x: 740, y: 296 }, size: { width: 300, height: 60 }, link: /move/state/clean, style: { fill: teal, stroke: teal }, data: { shape: rounded, text: A state of the next page, textPx: 20 }, handles: [] }
+        - { id: link-last, renderer: { type: shape }, position: { x: 740, y: 372 }, size: { width: 220, height: 60 }, link: 'page:last', style: { fill: amber, stroke: amber }, data: { shape: rounded, text: The last page, textPx: 20 }, handles: [] }
+        - { id: link-overview, renderer: { type: shape }, position: { x: 980, y: 372 }, size: { width: 220, height: 60 }, link: 'overview:', style: { fill: violet, stroke: violet }, data: { shape: rounded, text: Every page, textPx: 20 }, handles: [] }
+        - { id: link-words, renderer: { type: text }, position: { x: 740, y: 454 }, size: { width: 460, height: auto }, link: /start/contents, data: { text: 'Words can be a link too: back to Contents', textPx: 20, tone: blue }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 539 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 530 }, size: { width: 1090, height: auto }, data: { text: 'Anything on a page can carry a link: a shape, words, a picture, a card. In the play and in the html file, a click on it goes there.', textPx: 22 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 615 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 606 }, size: { width: 1090, height: auto }, data: { text: 'A link names a path of the deck, or one of the words at the left.', textPx: 22 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 10 · States
+  - path: /move/state
+    label: States
+    isTitleHidden: true
+    slide:
+      animationList:
+        - { id: tour, label: Tour the three, start: link,
+            stepList: [{ state: collect, second: 0.7, hold: 1.2 }, { state: clean, second: 0.7, hold: 1.2 }, { state: ship, second: 0.7, hold: 1.2 }, { state: '', second: 0.7, hold: 0 }] }
+      note: Three states and one animation started by a link (the button Tour the three).
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2] }, handles: [] }
+        - { id: set-collect, renderer: { type: group }, data: { name: "Collect" }, group: { nodeIdList: [panel-collect, collect-number, collect-head, collect-words, collect-back] }, handles: [] }
+        - { id: set-clean, renderer: { type: group }, data: { name: "Clean" }, group: { nodeIdList: [panel-clean, clean-number, clean-head, clean-words, clean-back] }, handles: [] }
+        - { id: set-ship, renderer: { type: group }, data: { name: "Ship" }, group: { nodeIdList: [panel-ship, ship-number, ship-head, ship-words, ship-back] }, handles: [] }
+        - { id: collect, renderer: { type: scene-box }, position: { x: 72, y: 158 }, size: { width: 384, height: 216 }, data: { name: Collect, ratio: '16:9' }, handles: [] }
+        - { id: clean, renderer: { type: scene-box }, position: { x: 448, y: 158 }, size: { width: 384, height: 216 }, data: { name: Clean, ratio: '16:9' }, handles: [] }
+        - { id: ship, renderer: { type: scene-box }, position: { x: 824, y: 158 }, size: { width: 384, height: 216 }, data: { name: Ship, ratio: '16:9' }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: 'States: one page, seen closer', textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: panel-collect, renderer: { type: shape }, position: { x: 88, y: 174 }, size: { width: 352, height: 184 }, link: 'state:collect', style: { fill: blue, stroke: blue }, data: { shape: rect, radius: 14, strokeWidth: 1 }, handles: [] }
+        - { id: collect-number, renderer: { type: text }, position: { x: 108, y: 188 }, data: { text: '1', textPx: 40, weight: bold, tone: blue }, handles: [] }
+        - { id: collect-head, renderer: { type: text }, position: { x: 148, y: 196 }, size: { width: 200, height: auto }, link: 'state:collect', data: { text: Collect, textPx: 26, weight: bold }, handles: [] }
+        - { id: collect-words, renderer: { type: text }, position: { x: 108, y: 246 }, size: { width: 312, height: auto }, link: 'state:collect', data: { text: 'Gather what the page is about: the facts, the figures, a picture.', textPx: 18 }, handles: [] }
+        - { id: collect-back, renderer: { type: text }, position: { x: 108, y: 322 }, size: { width: 312, height: auto }, link: 'state:', data: { text: the whole page, textPx: 16, tone: blue, align: right }, handles: [] }
+        - { id: panel-clean, renderer: { type: shape }, position: { x: 464, y: 174 }, size: { width: 352, height: 184 }, link: 'state:clean', style: { fill: teal, stroke: teal }, data: { shape: rect, radius: 14, strokeWidth: 1 }, handles: [] }
+        - { id: clean-number, renderer: { type: text }, position: { x: 484, y: 188 }, data: { text: '2', textPx: 40, weight: bold, tone: teal }, handles: [] }
+        - { id: clean-head, renderer: { type: text }, position: { x: 524, y: 196 }, size: { width: 200, height: auto }, link: 'state:clean', data: { text: Clean, textPx: 26, weight: bold }, handles: [] }
+        - { id: clean-words, renderer: { type: text }, position: { x: 484, y: 246 }, size: { width: 312, height: auto }, link: 'state:clean', data: { text: Keep one idea a page. Cut what does not serve it., textPx: 18 }, handles: [] }
+        - { id: clean-back, renderer: { type: text }, position: { x: 484, y: 322 }, size: { width: 312, height: auto }, link: 'state:', data: { text: the whole page, textPx: 16, tone: teal, align: right }, handles: [] }
+        - { id: panel-ship, renderer: { type: shape }, position: { x: 840, y: 174 }, size: { width: 352, height: 184 }, link: 'state:ship', style: { fill: green, stroke: green }, data: { shape: rect, radius: 14, strokeWidth: 1 }, handles: [] }
+        - { id: ship-number, renderer: { type: text }, position: { x: 860, y: 188 }, data: { text: '3', textPx: 40, weight: bold, tone: green }, handles: [] }
+        - { id: ship-head, renderer: { type: text }, position: { x: 900, y: 196 }, size: { width: 200, height: auto }, link: 'state:ship', data: { text: Ship, textPx: 26, weight: bold }, handles: [] }
+        - { id: ship-words, renderer: { type: text }, position: { x: 860, y: 246 }, size: { width: 312, height: auto }, link: 'state:ship', data: { text: 'Play it, then take it away as a PDF or as one html file.', textPx: 18 }, handles: [] }
+        - { id: ship-back, renderer: { type: text }, position: { x: 860, y: 322 }, size: { width: 312, height: auto }, link: 'state:', data: { text: the whole page, textPx: 16, tone: green, align: right }, handles: [] }
+        - { id: states, renderer: { type: slide-state }, position: { x: 80, y: 392 }, size: { width: 1120, height: 40 }, data: { textPx: 20 }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 464 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 456 }, size: { width: 1090, height: auto }, data: { text: 'A state is a box on the page: what the camera shows. Going to one is a camera move, a translation and a zoom; nothing on the page changes.', textPx: 20 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 532 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 524 }, size: { width: 1090, height: auto }, data: { text: 'Its path is one segment below the page: /move/state/clean. A click on a panel goes to its state; so do the buttons above, a states card.', textPx: 20 }, handles: [] }
+        - { id: tour-link, renderer: { type: shape }, position: { x: 80, y: 594 }, size: { width: 200, height: 44 }, link: 'animation:tour', style: { fill: blue, stroke: blue }, data: { shape: rounded, text: '{{icon:play}} Tour the three', textPx: 18 }, handles: [] }
+        - { id: tour-words, renderer: { type: text }, position: { x: 304, y: 602 }, size: { width: 896, height: auto }, data: { text: 'an animation of this page, started by a link: this box, or its button in the states card.', textPx: 20 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 11 · An animation by Next
+  - path: /move/walk
+    label: An animation by Next
+    isTitleHidden: true
+    slide:
+      animationList:
+        - { id: walk, label: Walk the three, start: next,
+            stepList: [{ state: write, second: 0.8, hold: 1 }, { state: arrange, second: 0.8, hold: 1 }, { state: present, second: 0.8, hold: 1 }, { state: '', second: 0.8, hold: 0 }] }
+      note: 'Next walks the three states, then the page whole, then goes on.'
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2] }, handles: [] }
+        - { id: set-write, renderer: { type: group }, data: { name: "Write" }, group: { nodeIdList: [panel-write, write-head, write-words] }, handles: [] }
+        - { id: set-arrange, renderer: { type: group }, data: { name: "Arrange" }, group: { nodeIdList: [panel-arrange, arrange-head, arrange-words] }, handles: [] }
+        - { id: set-present, renderer: { type: group }, data: { name: "Present" }, group: { nodeIdList: [panel-present, present-head, present-words] }, handles: [] }
+        - { id: write, renderer: { type: scene-box }, position: { x: 72, y: 236 }, size: { width: 384, height: 216 }, data: { name: Write, ratio: '16:9' }, handles: [] }
+        - { id: arrange, renderer: { type: scene-box }, position: { x: 448, y: 236 }, size: { width: 384, height: 216 }, data: { name: Arrange, ratio: '16:9' }, handles: [] }
+        - { id: present, renderer: { type: scene-box }, position: { x: 824, y: 236 }, size: { width: 384, height: 216 }, data: { name: Present, ratio: '16:9' }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: An animation that goes by Next, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: lead, renderer: { type: text }, position: { x: 80, y: 160 }, size: { width: 1120, height: auto }, data: { text: "Press → now. This page has an animation that starts by Next: each Next is its next step.", textPx: 24 }, handles: [] }
+        - { id: panel-write, renderer: { type: shape }, position: { x: 88, y: 252 }, size: { width: 352, height: 184 }, style: { fill: blue, stroke: blue }, data: { shape: rect, radius: 14, strokeWidth: 1 }, handles: [{ id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: write-head, renderer: { type: text }, position: { x: 112, y: 276 }, size: { width: 304, height: auto }, data: { text: Write, textPx: 30, weight: bold }, handles: [] }
+        - { id: write-words, renderer: { type: text }, position: { x: 112, y: 326 }, size: { width: 304, height: auto }, data: { text: 'One idea a page, said in its title.', textPx: 20 }, handles: [] }
+        - { id: panel-arrange, renderer: { type: shape }, position: { x: 464, y: 252 }, size: { width: 352, height: 184 }, style: { fill: violet, stroke: violet }, data: { shape: rect, radius: 14, strokeWidth: 1 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: arrange-head, renderer: { type: text }, position: { x: 488, y: 276 }, size: { width: 304, height: auto }, data: { text: Arrange, textPx: 30, weight: bold }, handles: [] }
+        - { id: arrange-words, renderer: { type: text }, position: { x: 488, y: 326 }, size: { width: 304, height: auto }, data: { text: 'A grid, wide margins, one accent.', textPx: 20 }, handles: [] }
+        - { id: panel-present, renderer: { type: shape }, position: { x: 840, y: 252 }, size: { width: 352, height: 184 }, style: { fill: amber, stroke: amber }, data: { shape: rect, radius: 14, strokeWidth: 1 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }] }
+        - { id: present-head, renderer: { type: text }, position: { x: 864, y: 276 }, size: { width: 304, height: auto }, data: { text: Present, textPx: 30, weight: bold }, handles: [] }
+        - { id: present-words, renderer: { type: text }, position: { x: 864, y: 326 }, size: { width: 304, height: auto }, data: { text: Next walks the camera for you., textPx: 20 }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 488 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 480 }, size: { width: 1090, height: auto }, data: { text: "Its steps: Write, Arrange, Present, then the page whole. After them, Next goes on to the next page; ← walks back.", textPx: 20 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 528 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 520 }, size: { width: 1090, height: auto }, data: { text: 'In the editor: Page, New animation, Starts: Step by step, at each Next. Each step has its seconds on the way.', textPx: 20 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+      connections:
+        - { id: way-1, source: { nodeId: panel-write, handleId: out }, target: { nodeId: panel-arrange, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate } }
+        - { id: way-2, source: { nodeId: panel-arrange, handleId: out }, target: { nodeId: panel-present, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate } }
+
+  # ---- 12 · An animation by itself
+  - path: /move/loop
+    label: An animation by itself
+    isTitleHidden: true
+    slide:
+      animationList:
+        - { id: pan, label: Pan over the strip, start: enter, isLoop: true,
+            stepList: [{ state: left, second: 1.2, hold: 1.6 }, { state: right, second: 1.6, hold: 1.6 }, { state: '', second: 1.2, hold: 3 }] }
+      note: 'Runs by itself and loops; Next leaves the page.'
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2] }, handles: [] }
+        - { id: set-step-1, renderer: { type: group }, data: { name: "Step 1" }, group: { nodeIdList: [step-1, step-1-words] }, handles: [] }
+        - { id: set-step-2, renderer: { type: group }, data: { name: "Step 2" }, group: { nodeIdList: [step-2, step-2-words] }, handles: [] }
+        - { id: set-step-3, renderer: { type: group }, data: { name: "Step 3" }, group: { nodeIdList: [step-3, step-3-words] }, handles: [] }
+        - { id: set-step-4, renderer: { type: group }, data: { name: "Step 4" }, group: { nodeIdList: [step-4, step-4-words] }, handles: [] }
+        - { id: set-step-5, renderer: { type: group }, data: { name: "Step 5" }, group: { nodeIdList: [step-5, step-5-words] }, handles: [] }
+        - { id: set-step-6, renderer: { type: group }, data: { name: "Step 6" }, group: { nodeIdList: [step-6, step-6-words] }, handles: [] }
+        - { id: set-steps, renderer: { type: group }, data: { name: "Steps" }, group: { nodeIdList: [set-step-1, set-step-2, set-step-3, set-step-4, set-step-5, set-step-6] }, handles: [] }
+        - { id: left, renderer: { type: scene-box }, position: { x: 64, y: 150 }, size: { width: 592, height: 333 }, data: { name: The first half, ratio: '16:9' }, handles: [] }
+        - { id: right, renderer: { type: scene-box }, position: { x: 624, y: 150 }, size: { width: 592, height: 333 }, data: { name: The second half, ratio: '16:9' }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: An animation that runs by itself, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: step-1, renderer: { type: shape }, position: { x: 80, y: 270 }, size: { width: 160, height: 84 }, style: { fill: blue, stroke: blue }, data: { shape: rounded, text: Idea, textPx: 22 }, handles: [{ id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: step-1-words, renderer: { type: text }, position: { x: 80, y: 366 }, size: { width: 160, height: auto }, data: { text: step 1 of 6, textPx: 16, align: center, tone: slate }, handles: [] }
+        - { id: step-2, renderer: { type: shape }, position: { x: 272, y: 270 }, size: { width: 160, height: 84 }, style: { fill: blue, stroke: blue }, data: { shape: rounded, text: Outline, textPx: 22 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: step-2-words, renderer: { type: text }, position: { x: 272, y: 366 }, size: { width: 160, height: auto }, data: { text: step 2 of 6, textPx: 16, align: center, tone: slate }, handles: [] }
+        - { id: step-3, renderer: { type: shape }, position: { x: 464, y: 270 }, size: { width: 160, height: 84 }, style: { fill: teal, stroke: teal }, data: { shape: rounded, text: Draft, textPx: 22 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: step-3-words, renderer: { type: text }, position: { x: 464, y: 366 }, size: { width: 160, height: auto }, data: { text: step 3 of 6, textPx: 16, align: center, tone: slate }, handles: [] }
+        - { id: step-4, renderer: { type: shape }, position: { x: 656, y: 270 }, size: { width: 160, height: 84 }, style: { fill: teal, stroke: teal }, data: { shape: rounded, text: Review, textPx: 22 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: step-4-words, renderer: { type: text }, position: { x: 656, y: 366 }, size: { width: 160, height: auto }, data: { text: step 4 of 6, textPx: 16, align: center, tone: slate }, handles: [] }
+        - { id: step-5, renderer: { type: shape }, position: { x: 848, y: 270 }, size: { width: 160, height: 84 }, style: { fill: green, stroke: green }, data: { shape: rounded, text: Rehearse, textPx: 22 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: step-5-words, renderer: { type: text }, position: { x: 848, y: 366 }, size: { width: 160, height: auto }, data: { text: step 5 of 6, textPx: 16, align: center, tone: slate }, handles: [] }
+        - { id: step-6, renderer: { type: shape }, position: { x: 1040, y: 270 }, size: { width: 160, height: 84 }, style: { fill: green, stroke: green }, data: { shape: rounded, text: Present, textPx: 22 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }] }
+        - { id: step-6-words, renderer: { type: text }, position: { x: 1040, y: 366 }, size: { width: 160, height: auto }, data: { text: step 6 of 6, textPx: 16, align: center, tone: slate }, handles: [] }
+        - { id: strip-head, renderer: { type: text }, position: { x: 80, y: 200 }, size: { width: 1120, height: auto }, data: { text: From an idea to the stage, textPx: 26, weight: bold }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 508 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 500 }, size: { width: 1090, height: auto }, data: { text: 'This animation starts by itself when the page is shown, and begins again when it is through: the first half, the second half, the page whole.', textPx: 20 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 576 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 568 }, size: { width: 1090, height: auto }, data: { text: 'It ends when you leave the page. In the editor: Starts: By itself, when the page is shown; Again from its first step, without end.', textPx: 20 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+      connections:
+        - { id: way-1, source: { nodeId: step-1, handleId: out }, target: { nodeId: step-2, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate } }
+        - { id: way-2, source: { nodeId: step-2, handleId: out }, target: { nodeId: step-3, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate } }
+        - { id: way-3, source: { nodeId: step-3, handleId: out }, target: { nodeId: step-4, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate } }
+        - { id: way-4, source: { nodeId: step-4, handleId: out }, target: { nodeId: step-5, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate } }
+        - { id: way-5, source: { nodeId: step-5, handleId: out }, target: { nodeId: step-6, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate } }
+
+  # ---- 13 · Components in cards
+  - path: /content/component
+    label: Components in cards
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-point-3, renderer: { type: group }, data: { name: "point 3" }, group: { nodeIdList: [point-dot-3, point-3] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2, set-point-3] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: 'Components of a document, and native cards', textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: label-comp, renderer: { type: text }, position: { x: 80, y: 172 }, size: { width: 316, height: auto }, data: { text: components of a document, textPx: 16, tone: slate }, handles: [] }
+        - id: code
+          renderer: { type: card-comp }
+          position: { x: 80, y: 204 }
+          size: { width: 316, height: auto }
+          scale: 1.3
+          data:
+            comp: Code
+            lang: python
+            raw: |
+              def area(r):
+                  return pi * r * r
+          handles: []
+        - { id: math, renderer: { type: card-comp }, position: { x: 80, y: 308 }, size: { width: 316, height: auto }, scale: 1.3, data: { comp: MathBlock, lang: latex, raw: "A = \\pi r^2" }, handles: [] }
+        - id: figure
+          renderer: { type: card-comp }
+          position: { x: 80, y: 392 }
+          size: { width: 316, height: auto }
+          scale: 1.3
+          data:
+            comp: DiagramText
+            lang: text
+            raw: |
+              ┌────────┐    ┌────────┐
+              │ radius │ ─▶ │  area  │
+              └────────┘    └────────┘
+          handles: []
+        - { id: label-native, renderer: { type: text }, position: { x: 412, y: 172 }, size: { width: 316, height: auto }, data: { text: cards of the framework, textPx: 16, tone: slate }, handles: [] }
+        - { id: table, renderer: { type: table }, position: { x: 412, y: 204 }, size: { width: 316, height: auto }, scale: 1.3, data: { name: Circles, fields: [{ id: r, label: Radius }, { id: a, label: Area }], rows: [{ id: one, r: '1', a: '3.14' }, { id: two, r: '2', a: '12.57' }] }, handles: [] }
+        - { id: note, renderer: { type: card-note }, position: { x: 412, y: 388 }, size: { width: 316, height: auto }, scale: 1.3, data: { title: A note card, text: 'a title, a line of text, a tone', tone: teal }, handles: [] }
+        - { id: brief, renderer: { type: card-brief }, position: { x: 412, y: 464 }, size: { width: 208, height: auto }, scale: 1.3, data: { title: A brief card, icon: boxes, tone: violet }, handles: [] }
+        - { id: store, renderer: { type: card-database }, position: { x: 636, y: 456 }, size: { width: 92, height: 84 }, data: { title: Store, tone: blue }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 764, y: 176 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 794, y: 168 }, size: { width: 406, height: auto }, data: { text: 'A card can hold what a document holds as a block, unchanged: a code block, a formula, a text diagram. In the editor: double-click, type /card-comp/.', textPx: 20 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 764, y: 302 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 794, y: 294 }, size: { width: 406, height: auto }, data: { text: 'Beside them stand the cards of the framework: a table, a note, a pill, a database.', textPx: 20 }, handles: [] }
+        - { id: point-dot-3, renderer: { type: shape }, position: { x: 764, y: 401 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-3, renderer: { type: text }, position: { x: 794, y: 393 }, size: { width: 406, height: auto }, data: { text: 'A card is drawn at the size of a diagram. Its Scale, in the edit panel, draws all it holds larger: these are at 1.3.', textPx: 20 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 14 · Shapes, lines, a picture
+  - path: /content/drawing
+    label: 'Shapes, lines, a picture'
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-drawing, renderer: { type: group }, data: { name: "Drawing" }, group: { nodeIdList: [lane, start, ready, go, wait] }, handles: [] }
+        - { id: set-picture, renderer: { type: group }, data: { name: "Picture" }, group: { nodeIdList: [picture, picture-words] }, handles: [] }
+        - { id: set-shape-library, renderer: { type: group }, data: { name: "Shape library" }, group: { nodeIdList: [kind-1, kind-2, kind-3, kind-4, kind-5, kind-6, kind-7, kind-8, kind-words] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: 'Shapes, lines, a picture', textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: lane, renderer: { type: color-block }, position: { x: 80, y: 168 }, size: { width: 640, height: 250 }, data: { tone: slate, itemList: [{ id: label, text: 'A color block, behind' }] }, handles: [] }
+        - { id: start, renderer: { type: shape }, position: { x: 108, y: 206 }, size: { width: 130, height: 64 }, style: { fill: green, stroke: green }, data: { shape: ellipse, text: Start, textPx: 20 }, handles: [{ id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: ready, renderer: { type: shape }, position: { x: 296, y: 188 }, size: { width: 170, height: 100 }, style: { fill: amber, stroke: amber }, data: { shape: diamond, text: 'Ready?', textPx: 20 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }, { id: bottom, direction: out, anchor: { side: bottom }, isMarkerHidden: true }] }
+        - { id: go, renderer: { type: shape }, position: { x: 540, y: 206 }, size: { width: 150, height: 64 }, style: { fill: blue, stroke: blue }, data: { shape: rounded, text: Go, textPx: 20 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }] }
+        - { id: wait, renderer: { type: shape }, position: { x: 316, y: 322 }, size: { width: 130, height: 56 }, style: { fill: slate, stroke: slate }, data: { shape: hexagon, text: Wait, textPx: 18 }, handles: [{ id: top, direction: in, anchor: { side: top }, isMarkerHidden: true }] }
+        - { id: picture, renderer: { type: card-image }, position: { x: 760, y: 168 }, size: { width: 440, height: 275 }, data: { src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'><rect width='480' height='300' fill='%23e2e8f0'/><circle cx='372' cy='84' r='34' fill='%23f8fafc'/><path d='M0 250 L130 120 L215 200 L300 96 L480 262 L480 300 L0 300Z' fill='%2394a3b8'/><path d='M0 278 L96 206 L176 262 L262 190 L480 290 L480 300 L0 300Z' fill='%2364748b'/></svg>", alt: 'A placeholder picture: mountains under a sun' }, handles: [] }
+        - { id: picture-words, renderer: { type: text }, position: { x: 760, y: 454 }, size: { width: 440, height: auto }, data: { text: 'A picture: yours, from a file, kept in the deck', textPx: 18, tone: slate }, handles: [] }
+        - { id: kind-1, renderer: { type: shape }, position: { x: 80, y: 448 }, size: { width: 66, height: 44 }, style: { fill: blue }, data: { shape: rect }, handles: [] }
+        - { id: kind-2, renderer: { type: shape }, position: { x: 162, y: 448 }, size: { width: 66, height: 44 }, style: { fill: teal }, data: { shape: rounded }, handles: [] }
+        - { id: kind-3, renderer: { type: shape }, position: { x: 244, y: 448 }, size: { width: 66, height: 44 }, style: { fill: green }, data: { shape: ellipse }, handles: [] }
+        - { id: kind-4, renderer: { type: shape }, position: { x: 326, y: 448 }, size: { width: 66, height: 44 }, style: { fill: amber }, data: { shape: diamond }, handles: [] }
+        - { id: kind-5, renderer: { type: shape }, position: { x: 408, y: 448 }, size: { width: 66, height: 44 }, style: { fill: red }, data: { shape: triangle }, handles: [] }
+        - { id: kind-6, renderer: { type: shape }, position: { x: 490, y: 448 }, size: { width: 66, height: 44 }, style: { fill: violet }, data: { shape: hexagon }, handles: [] }
+        - { id: kind-7, renderer: { type: shape }, position: { x: 572, y: 448 }, size: { width: 66, height: 44 }, style: { fill: slate }, data: { shape: parallelogram }, handles: [] }
+        - { id: kind-8, renderer: { type: shape }, position: { x: 654, y: 448 }, size: { width: 66, height: 44 }, style: { fill: blue }, data: { shape: stored-data }, handles: [] }
+        - { id: kind-words, renderer: { type: text }, position: { x: 80, y: 502 }, size: { width: 640, height: auto }, data: { text: "rect · rounded · ellipse · diamond · triangle · hexagon · parallelogram · stored-data", textPx: 16, tone: slate }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 556 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 548 }, size: { width: 1090, height: auto }, data: { text: 'Shapes, words, lines and pictures are drawn with the tool bar of the editor. A line joins the handles of two things and follows them when they move.', textPx: 20 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+      connections:
+        - { id: start-ready, source: { nodeId: start, handleId: out }, target: { nodeId: ready, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2 } }
+        - { id: ready-go, source: { nodeId: ready, handleId: out }, target: { nodeId: go, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2 }, label: { text: 'yes' } }
+        - { id: ready-wait, source: { nodeId: ready, handleId: bottom }, target: { nodeId: wait, handleId: top }, renderer: { type: straight }, style: { strokeWidth: 2 }, label: { text: not yet } }
+
+  # ---- 15 · Taking a deck away
+  - path: /out/export
+    label: Taking a deck away
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2] }, handles: [] }
+        - { id: set-pdf, renderer: { type: group }, data: { name: "Pdf" }, group: { nodeIdList: [panel-pdf, pdf-icon, pdf-head, pdf-words] }, handles: [] }
+        - { id: set-print, renderer: { type: group }, data: { name: "Print" }, group: { nodeIdList: [panel-print, print-icon, print-head, print-words] }, handles: [] }
+        - { id: set-html, renderer: { type: group }, data: { name: "Html" }, group: { nodeIdList: [panel-html, html-icon, html-head, html-words] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Taking a deck away, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: panel-pdf, renderer: { type: shape }, position: { x: 80, y: 168 }, size: { width: 348, height: 252 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: pdf-icon, renderer: { type: text }, position: { x: 104, y: 190 }, data: { text: '{{icon:file}}', textPx: 34, tone: blue }, handles: [] }
+        - { id: pdf-head, renderer: { type: text }, position: { x: 104, y: 244 }, size: { width: 300, height: auto }, data: { text: A PDF, textPx: 26, weight: bold }, handles: [] }
+        - { id: pdf-words, renderer: { type: text }, position: { x: 104, y: 288 }, size: { width: 300, height: auto }, data: { text: 'Download PDF: a sheet a page, in the shape of the deck. No dialog: the file comes at once.', textPx: 19 }, handles: [] }
+        - { id: panel-print, renderer: { type: shape }, position: { x: 466, y: 168 }, size: { width: 348, height: 252 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: print-icon, renderer: { type: text }, position: { x: 490, y: 190 }, data: { text: '{{icon:send}}', textPx: 34, tone: blue }, handles: [] }
+        - { id: print-head, renderer: { type: text }, position: { x: 490, y: 244 }, size: { width: 300, height: auto }, data: { text: Print, textPx: 26, weight: bold }, handles: [] }
+        - { id: print-words, renderer: { type: text }, position: { x: 490, y: 288 }, size: { width: 300, height: auto }, data: { text: "Print…: the dialog of the browser. Choose a printer there, or Save as PDF: its text stays text.", textPx: 19 }, handles: [] }
+        - { id: panel-html, renderer: { type: shape }, position: { x: 852, y: 168 }, size: { width: 348, height: 252 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: html-icon, renderer: { type: text }, position: { x: 876, y: 190 }, data: { text: '{{icon:package}}', textPx: 34, tone: blue }, handles: [] }
+        - { id: html-head, renderer: { type: text }, position: { x: 876, y: 244 }, size: { width: 300, height: auto }, data: { text: One html file, textPx: 26, weight: bold }, handles: [] }
+        - { id: html-words, renderer: { type: text }, position: { x: 876, y: 288 }, size: { width: 300, height: auto }, data: { text: 'Download HTML: one file that opens anywhere, offline, with a small player. Keys, links and states work in it.', textPx: 19 }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 467 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 458 }, size: { width: 1090, height: auto }, data: { text: 'Take away, at the top right of the editor, shows the sheets first and offers the three.', textPx: 22 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 514 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 505 }, size: { width: 1090, height: auto }, data: { text: 'A page for each state adds a sheet for every state of a page, to a PDF and to a print.', textPx: 22 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 16 · Keys of the play
+  - path: /out/play
+    label: Keys of the play
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-key-1, renderer: { type: group }, data: { name: "Key 1" }, group: { nodeIdList: [key-1-1, key-1-2, key-1-words] }, handles: [] }
+        - { id: set-key-2, renderer: { type: group }, data: { name: "Key 2" }, group: { nodeIdList: [key-2-1, key-2-words] }, handles: [] }
+        - { id: set-key-3, renderer: { type: group }, data: { name: "Key 3" }, group: { nodeIdList: [key-3-1, key-3-2, key-3-words] }, handles: [] }
+        - { id: set-key-4, renderer: { type: group }, data: { name: "Key 4" }, group: { nodeIdList: [key-4-1, key-4-words] }, handles: [] }
+        - { id: set-key-5, renderer: { type: group }, data: { name: "Key 5" }, group: { nodeIdList: [key-5-1, key-5-words] }, handles: [] }
+        - { id: set-key-6, renderer: { type: group }, data: { name: "Key 6" }, group: { nodeIdList: [key-6-1, key-6-2, key-6-words] }, handles: [] }
+        - { id: set-key-7, renderer: { type: group }, data: { name: "Key 7" }, group: { nodeIdList: [key-7-1, key-7-words] }, handles: [] }
+        - { id: set-key-8, renderer: { type: group }, data: { name: "Key 8" }, group: { nodeIdList: [key-8-1, key-8-words] }, handles: [] }
+        - { id: set-shortcuts, renderer: { type: group }, data: { name: "Shortcuts" }, group: { nodeIdList: [set-key-1, set-key-2, set-key-3, set-key-4, set-key-5, set-key-6, set-key-7, set-key-8] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: The keys of the play, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: key-1-1, renderer: { type: shape }, position: { x: 80, y: 176 }, size: { width: 56, height: 48 }, style: { fill: slate, stroke: slate }, data: { shape: rounded, text: "→", textPx: 20 }, handles: [] }
+        - { id: key-1-2, renderer: { type: shape }, position: { x: 146, y: 176 }, size: { width: 96, height: 48 }, style: { fill: slate, stroke: slate }, data: { shape: rounded, text: Space, textPx: 20 }, handles: [] }
+        - { id: key-1-words, renderer: { type: text }, position: { x: 276, y: 170 }, size: { width: 320, height: auto }, data: { text: 'the next step of the page, else the next page', textPx: 22 }, handles: [] }
+        - { id: key-2-1, renderer: { type: shape }, position: { x: 80, y: 260 }, size: { width: 56, height: 48 }, style: { fill: slate, stroke: slate }, data: { shape: rounded, text: "←", textPx: 20 }, handles: [] }
+        - { id: key-2-words, renderer: { type: text }, position: { x: 276, y: 268 }, size: { width: 320, height: auto }, data: { text: back, textPx: 22 }, handles: [] }
+        - { id: key-3-1, renderer: { type: shape }, position: { x: 80, y: 344 }, size: { width: 88, height: 48 }, style: { fill: slate, stroke: slate }, data: { shape: rounded, text: Home, textPx: 20 }, handles: [] }
+        - { id: key-3-2, renderer: { type: shape }, position: { x: 178, y: 344 }, size: { width: 72, height: 48 }, style: { fill: slate, stroke: slate }, data: { shape: rounded, text: End, textPx: 20 }, handles: [] }
+        - { id: key-3-words, renderer: { type: text }, position: { x: 276, y: 352 }, size: { width: 320, height: auto }, data: { text: 'the first page, the last', textPx: 22 }, handles: [] }
+        - { id: key-4-1, renderer: { type: shape }, position: { x: 80, y: 428 }, size: { width: 56, height: 48 }, style: { fill: slate, stroke: slate }, data: { shape: rounded, text: O, textPx: 20 }, handles: [] }
+        - { id: key-4-words, renderer: { type: text }, position: { x: 276, y: 436 }, size: { width: 320, height: auto }, data: { text: every page at once, textPx: 22 }, handles: [] }
+        - { id: key-5-1, renderer: { type: shape }, position: { x: 680, y: 176 }, size: { width: 56, height: 48 }, style: { fill: slate, stroke: slate }, data: { shape: rounded, text: P, textPx: 20 }, handles: [] }
+        - { id: key-5-words, renderer: { type: text }, position: { x: 876, y: 170 }, size: { width: 320, height: auto }, data: { text: 'the path bar over the stage, shown or not', textPx: 22 }, handles: [] }
+        - { id: key-6-1, renderer: { type: shape }, position: { x: 680, y: 260 }, size: { width: 56, height: 48 }, style: { fill: slate, stroke: slate }, data: { shape: rounded, text: '7', textPx: 20 }, handles: [] }
+        - { id: key-6-2, renderer: { type: shape }, position: { x: 746, y: 260 }, size: { width: 88, height: 48 }, style: { fill: slate, stroke: slate }, data: { shape: rounded, text: Enter, textPx: 20 }, handles: [] }
+        - { id: key-6-words, renderer: { type: text }, position: { x: 876, y: 268 }, size: { width: 320, height: auto }, data: { text: 'a number, then Enter: that page', textPx: 22 }, handles: [] }
+        - { id: key-7-1, renderer: { type: shape }, position: { x: 680, y: 344 }, size: { width: 56, height: 48 }, style: { fill: slate, stroke: slate }, data: { shape: rounded, text: F, textPx: 20 }, handles: [] }
+        - { id: key-7-words, renderer: { type: text }, position: { x: 876, y: 352 }, size: { width: 320, height: auto }, data: { text: the whole screen, textPx: 22 }, handles: [] }
+        - { id: key-8-1, renderer: { type: shape }, position: { x: 680, y: 428 }, size: { width: 72, height: 48 }, style: { fill: slate, stroke: slate }, data: { shape: rounded, text: Esc, textPx: 20 }, handles: [] }
+        - { id: key-8-words, renderer: { type: text }, position: { x: 876, y: 422 }, size: { width: 320, height: auto }, data: { text: 'out of every page at once, else out of the play', textPx: 22 }, handles: [] }
+        - { id: hint, renderer: { type: text }, position: { x: 80, y: 524 }, size: { width: 1120, height: auto }, data: { text: 'Play starts at the page shown in the editor. Move the pointer for the same controls at the bottom of the stage. A drag or a pinch moves the camera; 0 brings it back.', textPx: 20, tone: slate }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 17 · Page templates
+  - path: /appendix/template
+    label: Page templates
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-point-3, renderer: { type: group }, data: { name: "point 3" }, group: { nodeIdList: [point-dot-3, point-3] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2, set-point-3] }, handles: [] }
+        - { id: set-template-list, renderer: { type: group }, data: { name: "Template list" }, group: { nodeIdList: [panel-list, list-head, name-1, name-2, name-3, name-4, name-5, name-6, name-7, name-8, name-9, name-10, name-11, name-12] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Page templates, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 177 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 168 }, size: { width: 530, height: auto }, data: { text: 'A page template is a page kept to make others from. In the editor: New page from a template.', textPx: 22 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 255 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 246 }, size: { width: 530, height: auto }, data: { text: "Any page of yours can be kept as one: Keep as a page template…, in its menu of the tree.", textPx: 22 }, handles: [] }
+        - { id: point-dot-3, renderer: { type: shape }, position: { x: 80, y: 333 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-3, renderer: { type: text }, position: { x: 110, y: 324 }, size: { width: 530, height: auto }, data: { text: 'A template of another shape or width is fitted to the deck: its boxes take the shape of the deck.', textPx: 22 }, handles: [] }
+        - { id: panel-list, renderer: { type: shape }, position: { x: 700, y: 168 }, size: { width: 500, height: 372 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: list-head, renderer: { type: text }, position: { x: 728, y: 190 }, size: { width: 440, height: auto }, data: { text: The app brings twelve, textPx: 24, weight: bold }, handles: [] }
+        - { id: name-1, renderer: { type: text }, position: { x: 728, y: 244 }, size: { width: 220, height: auto }, data: { text: Title, textPx: 20 }, handles: [] }
+        - { id: name-2, renderer: { type: text }, position: { x: 728, y: 290 }, size: { width: 220, height: auto }, data: { text: Section header, textPx: 20 }, handles: [] }
+        - { id: name-3, renderer: { type: text }, position: { x: 728, y: 336 }, size: { width: 220, height: auto }, data: { text: Title and bullets, textPx: 20 }, handles: [] }
+        - { id: name-4, renderer: { type: text }, position: { x: 728, y: 382 }, size: { width: 220, height: auto }, data: { text: Two columns, textPx: 20 }, handles: [] }
+        - { id: name-5, renderer: { type: text }, position: { x: 728, y: 428 }, size: { width: 220, height: auto }, data: { text: Picture with caption, textPx: 20 }, handles: [] }
+        - { id: name-6, renderer: { type: text }, position: { x: 728, y: 474 }, size: { width: 220, height: auto }, data: { text: Big number, textPx: 20 }, handles: [] }
+        - { id: name-7, renderer: { type: text }, position: { x: 956, y: 244 }, size: { width: 220, height: auto }, data: { text: Quote, textPx: 20 }, handles: [] }
+        - { id: name-8, renderer: { type: text }, position: { x: 956, y: 290 }, size: { width: 220, height: auto }, data: { text: Comparison table, textPx: 20 }, handles: [] }
+        - { id: name-9, renderer: { type: text }, position: { x: 956, y: 336 }, size: { width: 220, height: auto }, data: { text: Code, textPx: 20 }, handles: [] }
+        - { id: name-10, renderer: { type: text }, position: { x: 956, y: 382 }, size: { width: 220, height: auto }, data: { text: Timeline, textPx: 20 }, handles: [] }
+        - { id: name-11, renderer: { type: text }, position: { x: 956, y: 428 }, size: { width: 220, height: auto }, data: { text: Contents, textPx: 20 }, handles: [] }
+        - { id: name-12, renderer: { type: text }, position: { x: 956, y: 474 }, size: { width: 220, height: auto }, data: { text: Closing, textPx: 20 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 18 · A deck is one file
+  - path: /appendix/format
+    label: A deck is one file
+    isTitleHidden: true
+    slide:
+      animationList:
+        - { id: closer, label: Read the code closer, start: next,
+            stepList: [{ state: code, second: 0.6, hold: 1 }, { state: '', second: 0.6, hold: 0 }] }
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [nav, footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-point-3, renderer: { type: group }, data: { name: "point 3" }, group: { nodeIdList: [point-dot-3, point-3] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2, set-point-3] }, handles: [] }
+        - { id: code, renderer: { type: scene-box }, position: { x: 60, y: 148 }, size: { width: 640, height: 360 }, data: { name: The code, ratio: '16:9' }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: A deck is one file, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - id: code-card
+          renderer: { type: card-comp }
+          position: { x: 80, y: 168 }
+          size: { width: 600, height: auto }
+          data:
+            comp: Code
+            lang: yaml
+            raw: |
+              version: 1
+              title: The talk
+              slide: { aspect: '16:9', pageWidth: 1280 }
+              sceneList:
+                - path: /intro/hello
+                  label: Hello
+                  diagram:
+                    nodes:
+                      - { id: page, renderer: { type: scene-box },
+                          position: { x: 0, y: 0 },
+                          size: { width: 1280, height: 720 } }
+                      - { id: title, renderer: { type: text },
+                          position: { x: 80, y: 52 },
+                          data: { text: Hello, textPx: 40 } }
+            props: { title: 'a deck, at its smallest' }
+          handles: []
+        - { id: head, renderer: { type: text }, position: { x: 744, y: 168 }, size: { width: 456, height: auto }, data: { text: What it is, textPx: 28, weight: bold }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 744, y: 233 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 774, y: 224 }, size: { width: 426, height: auto }, data: { text: 'A deck is a YAML document of scenes: a page a scene, its things placed in px from the box of the page.', textPx: 22 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 744, y: 341 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 774, y: 332 }, size: { width: 426, height: auto }, data: { text: 'The editor, the assistant and a script all write the same file.', textPx: 22 }, handles: [] }
+        - { id: point-dot-3, renderer: { type: shape }, position: { x: 744, y: 419 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-3, renderer: { type: text }, position: { x: 774, y: 410 }, size: { width: 426, height: auto }, data: { text: 'An appendix page: its number is A-2, by the rule of the deck.', textPx: 22 }, handles: [] }
+        - { id: states, renderer: { type: slide-state }, position: { x: 80, y: 560 }, size: { width: 600, height: 36 }, data: { isAnimationShown: false, textPx: 18 }, handles: [] }
+        - { id: nav, renderer: { type: slide-nav }, position: { x: 1090, y: 552 }, data: { buttonList: [first, prev], size: 26 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }

@@ -1,0 +1,850 @@
+{
+  "formatVersion": 2,
+  "label": "自己研鑽",
+  "description": "",
+  "folder": "self-jp",
+  "aspect": "16:9",
+  "pageWidth": 1280,
+  "pageList": [
+    {
+      "path": "/self-jp/practice",
+      "label": "自己研鑽",
+      "isTitleHidden": true,
+      "slide": {
+        "note": "架空の自己紹介例です。ご自身の経歴や体験に合わせて書き換えてください。"
+      },
+      "diagram": {
+        "nodes": [
+          {
+            "id": "page",
+            "renderer": {
+              "type": "scene-box"
+            },
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "width": 1280,
+              "height": 720
+            },
+            "isPositionLocked": true,
+            "data": {
+              "name": "Page",
+              "ratio": "16:9"
+            },
+            "handles": []
+          },
+          {
+            "id": "start",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 71,
+              "y": 31
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "category",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 104,
+              "y": 30
+            },
+            "size": {
+              "width": 690,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "自己紹介　 /　 自己研鑽",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 65,
+              "y": 79
+            },
+            "size": {
+              "width": 1170,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "地図アプリの経路探索を自作してみた",
+              "textPx": 42,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "folio",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 998,
+              "y": 30
+            },
+            "size": {
+              "width": 201,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "06   /   07",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "right",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "heading",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "見出し"
+            },
+            "group": {
+              "nodeIdList": [
+                "start",
+                "category",
+                "title",
+                "folio"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "motivation",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 66,
+              "y": 155
+            },
+            "size": {
+              "width": 1145,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "ゴールまでの残り距離を見積もると、探索するマスはどれだけ減る？",
+              "textPx": 25,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "question",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "きっかけ"
+            },
+            "group": {
+              "nodeIdList": [
+                "motivation"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "dot-0",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 70,
+              "y": 231
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "what-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 101,
+              "y": 229
+            },
+            "size": {
+              "width": 411,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "地図をグラフに変換",
+              "textPx": 23,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "how-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 67,
+              "y": 269
+            },
+            "size": {
+              "width": 462,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "交差点を頂点、道路を辺として表現。\n上下左右に進める道を1歩ずつたどります。",
+              "textPx": 20,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "step-0",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "地図をグラフに変換"
+            },
+            "group": {
+              "nodeIdList": [
+                "dot-0",
+                "what-0",
+                "how-0"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "dot-1",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 70,
+              "y": 353
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "what-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 101,
+              "y": 351
+            },
+            "size": {
+              "width": 411,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "探索の優先順位を変更",
+              "textPx": 23,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "how-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 67,
+              "y": 391
+            },
+            "size": {
+              "width": 462,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "ダイクストラ法は出発点からの距離を使い、\nA* ではゴールまでの推定距離も加えます。",
+              "textPx": 20,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "step-1",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "探索の優先順位を変更"
+            },
+            "group": {
+              "nodeIdList": [
+                "dot-1",
+                "what-1",
+                "how-1"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "dot-2",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 70,
+              "y": 475
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CBE9DEB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "what-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 101,
+              "y": 473
+            },
+            "size": {
+              "width": 411,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "結果をテストで確認",
+              "textPx": 23,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "how-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 67,
+              "y": 513
+            },
+            "size": {
+              "width": 462,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "両方の経路の長さが一致するかを確認。\n探索したマスを地図に塗って比べます。",
+              "textPx": 20,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "step-2",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "結果をテストで確認"
+            },
+            "group": {
+              "nodeIdList": [
+                "dot-2",
+                "what-2",
+                "how-2"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "implementation",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "実装と検証"
+            },
+            "group": {
+              "nodeIdList": [
+                "step-0",
+                "step-1",
+                "step-2"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "algorithm-title-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 535,
+              "y": 227
+            },
+            "size": {
+              "width": 328,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "ダイクストラ法",
+              "textPx": 22,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "grid-0",
+            "renderer": {
+              "type": "card-image"
+            },
+            "position": {
+              "x": 541,
+              "y": 276
+            },
+            "size": {
+              "width": 312,
+              "height": 240
+            },
+            "handles": [],
+            "data": {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMTIiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMzEyIDI0MCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjUiIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjQ5IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI3MyIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iOTciIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjEyMSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMTQ1IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNjkiIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjE5MyIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjE3IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNDEiIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI2NSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjg5IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSIyNSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjUiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI0OSIgeT0iMjUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjczIiB5PSIyNSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iOTciIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxMjEiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNDUiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNjkiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxOTMiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyMTciIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyNDEiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNjUiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyODkiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSI0OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjUiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI0OSIgeT0iNDkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjczIiB5PSI0OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iOTciIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxMjEiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNjkiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxOTMiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyMTciIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNDEiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNjUiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyODkiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxIiB5PSI3MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjUiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSI0OSIgeT0iNzMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjczIiB5PSI3MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iOTciIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxMjEiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNjkiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxOTMiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyMTciIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNDEiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyNjUiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyODkiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxIiB5PSI5NyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjUiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI0OSIgeT0iOTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjczIiB5PSI5NyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iOTciIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxMjEiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNjkiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxOTMiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyMTciIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNDEiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNjUiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyODkiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxIiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjI1IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjQ5IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjczIiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9Ijk3IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjEyMSIgeT0iMTIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNDUiIHk9IjEyMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMTY5IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjE5MyIgeT0iMTIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyMTciIHk9IjEyMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjQxIiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjI2NSIgeT0iMTIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyODkiIHk9IjEyMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSI0OSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI3MyIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSI5NyIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxMjEiIHk9IjE0NSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMTQ1IiB5PSIxNDUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjE2OSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxOTMiIHk9IjE0NSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjE3IiB5PSIxNDUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjI0MSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyNjUiIHk9IjE0NSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjg5IiB5PSIxNDUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjEiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjUiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iNDkiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iNzMiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iOTciIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMTIxIiB5PSIxNjkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjE0NSIgeT0iMTY5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxNjkiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMTkzIiB5PSIxNjkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjIxNyIgeT0iMTY5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNDEiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iMjY1IiB5PSIxNjkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjI4OSIgeT0iMTY5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxIiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjI1IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjQ5IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjczIiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9Ijk3IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjEyMSIgeT0iMTkzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9IjE5MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMTY5IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjE5MyIgeT0iMTkzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyMTciIHk9IjE5MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjQxIiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjI2NSIgeT0iMTkzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyODkiIHk9IjE5MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI0OSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI3MyIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSI5NyIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxMjEiIHk9IjIxNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iMTQ1IiB5PSIyMTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjE2OSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIxOTMiIHk9IjIxNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjE3IiB5PSIyMTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxyZWN0IHg9IjI0MSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNkNGU3ZmMiLz48cmVjdCB4PSIyNjUiIHk9IjIxNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZDRlN2ZjIi8+PHJlY3QgeD0iMjg5IiB5PSIyMTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2Q0ZTdmYyIvPjxwb2x5bGluZSBwb2ludHM9IjI3NiwzNiAyNzYsNjAgMjUyLDYwIDIyOCw2MCAyMjgsODQgMjI4LDEwOCAyMjgsMTMyIDIyOCwxNTYgMjI4LDE4MCAyMDQsMTgwIDE4MCwxODAgMTU2LDE4MCAxMzIsMTgwIDEwOCwxODAgMTA4LDIwNCA4NCwyMDQgNjAsMjA0IDM2LDIwNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzkzNjUxIiBzdHJva2Utd2lkdGg9IjQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNiAyMDQpIj48Y2lyY2xlIHI9IjExIiBmaWxsPSIjMzkzNjUxIi8+PHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeT0iNSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+UzwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjc2IDM2KSI+PGNpcmNsZSByPSIxMSIgZmlsbD0iIzM5MzY1MSIvPjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHk9IjUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkc8L3RleHQ+PC9nPjwvc3ZnPg==",
+              "alt": "ダイクストラ法で左下のSから右上のGまでの経路を探索"
+            }
+          },
+          {
+            "id": "count-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 535,
+              "y": 530
+            },
+            "size": {
+              "width": 324,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "探索 100 マス　 /　 経路 17 歩",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "center",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "algorithm-0",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "ダイクストラ法"
+            },
+            "group": {
+              "nodeIdList": [
+                "algorithm-title-0",
+                "grid-0",
+                "count-0"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "algorithm-title-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 888,
+              "y": 227
+            },
+            "size": {
+              "width": 328,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "A*（マンハッタン距離）",
+              "textPx": 22,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "grid-1",
+            "renderer": {
+              "type": "card-image"
+            },
+            "position": {
+              "x": 894,
+              "y": 276
+            },
+            "size": {
+              "width": 312,
+              "height": 240
+            },
+            "handles": [],
+            "data": {
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMTIiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMzEyIDI0MCI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjUiIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjQ5IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI3MyIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iOTciIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjEyMSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMTQ1IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxNjkiIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjE5MyIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjE3IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyNDEiIHk9IjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI2NSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjg5IiB5PSIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSIyNSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjUiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI0OSIgeT0iMjUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjczIiB5PSIyNSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iOTciIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxMjEiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxNDUiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxNjkiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxOTMiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyMTciIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyNDEiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyNjUiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyODkiIHk9IjI1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSI0OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjUiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI0OSIgeT0iNDkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjczIiB5PSI0OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iOTciIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxMjEiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxNjkiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxOTMiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyMTciIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyNDEiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyNjUiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyODkiIHk9IjQ5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSI3MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjUiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSI0OSIgeT0iNzMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjczIiB5PSI3MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iOTciIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxMjEiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxNjkiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxOTMiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyMTciIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyNDEiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyNjUiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyODkiIHk9IjczIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSI5NyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjUiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI0OSIgeT0iOTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjczIiB5PSI5NyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iOTciIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxMjEiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNjkiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxOTMiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyMTciIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyNDEiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyNjUiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyODkiIHk9Ijk3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI1IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjQ5IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjczIiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9Ijk3IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjEyMSIgeT0iMTIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxNDUiIHk9IjEyMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMTY5IiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjE5MyIgeT0iMTIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyMTciIHk9IjEyMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjYzRlOWRjIi8+PHJlY3QgeD0iMjQxIiB5PSIxMjEiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjI2NSIgeT0iMTIxIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyODkiIHk9IjEyMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyNSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSI0OSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI3MyIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSI5NyIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxMjEiIHk9IjE0NSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMTQ1IiB5PSIxNDUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iIzg3ODQ5ZiIvPjxyZWN0IHg9IjE2OSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxOTMiIHk9IjE0NSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjE3IiB5PSIxNDUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9IjI0MSIgeT0iMTQ1IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyNjUiIHk9IjE0NSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjg5IiB5PSIxNDUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjEiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjUiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iNDkiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iNzMiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iOTciIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjYzRlOWRjIi8+PHJlY3QgeD0iMTIxIiB5PSIxNjkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9IjE0NSIgeT0iMTY5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIxNjkiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjYzRlOWRjIi8+PHJlY3QgeD0iMTkzIiB5PSIxNjkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9IjIxNyIgeT0iMTY5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNjNGU5ZGMiLz48cmVjdCB4PSIyNDEiIHk9IjE2OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iMjY1IiB5PSIxNjkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI4OSIgeT0iMTY5IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxIiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI1IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9IjQ5IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9IjczIiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9Ijk3IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2M0ZTlkYyIvPjxyZWN0IHg9IjEyMSIgeT0iMTkzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIxNDUiIHk9IjE5MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMTY5IiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjE5MyIgeT0iMTkzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiM4Nzg0OWYiLz48cmVjdCB4PSIyMTciIHk9IjE5MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjQxIiB5PSIxOTMiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI2NSIgeT0iMTkzIiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyODkiIHk9IjE5MyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyNSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI0OSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI3MyIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSI5NyIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxMjEiIHk9IjIxNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjODc4NDlmIi8+PHJlY3QgeD0iMTQ1IiB5PSIyMTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjE2OSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIxOTMiIHk9IjIxNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjE3IiB5PSIyMTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxyZWN0IHg9IjI0MSIgeT0iMjE3IiB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIGZpbGw9IiNmMmYxZjciLz48cmVjdCB4PSIyNjUiIHk9IjIxNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZjJmMWY3Ii8+PHJlY3QgeD0iMjg5IiB5PSIyMTciIHdpZHRoPSIyMiIgaGVpZ2h0PSIyMiIgZmlsbD0iI2YyZjFmNyIvPjxwb2x5bGluZSBwb2ludHM9IjI3NiwzNiAyNzYsNjAgMjUyLDYwIDIyOCw2MCAyMjgsODQgMjI4LDEwOCAyMjgsMTMyIDIyOCwxNTYgMjI4LDE4MCAyMDQsMTgwIDE4MCwxODAgMTU2LDE4MCAxMzIsMTgwIDEwOCwxODAgMTA4LDIwNCA4NCwyMDQgNjAsMjA0IDM2LDIwNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzkzNjUxIiBzdHJva2Utd2lkdGg9IjQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNiAyMDQpIj48Y2lyY2xlIHI9IjExIiBmaWxsPSIjMzkzNjUxIi8+PHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeT0iNSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+UzwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjc2IDM2KSI+PGNpcmNsZSByPSIxMSIgZmlsbD0iIzM5MzY1MSIvPjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHk9IjUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmaWxsPSJ3aGl0ZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkc8L3RleHQ+PC9nPjwvc3ZnPg==",
+              "alt": "A*（マンハッタン距離）で左下のSから右上のGまでの経路を探索"
+            }
+          },
+          {
+            "id": "count-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 888,
+              "y": 530
+            },
+            "size": {
+              "width": 324,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "探索 20 マス　 /　 経路 17 歩",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "center",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "algorithm-1",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "A*（マンハッタン距離）"
+            },
+            "group": {
+              "nodeIdList": [
+                "algorithm-title-1",
+                "grid-1",
+                "count-1"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "legend",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 535,
+              "y": 574
+            },
+            "size": {
+              "width": 686,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "青・緑は探索したマス、灰色は障害物、実線は最短経路。",
+              "textPx": 18,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "comparison",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "同じ地図での探索範囲"
+            },
+            "group": {
+              "nodeIdList": [
+                "algorithm-0",
+                "algorithm-1",
+                "legend"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "strip",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 69,
+              "y": 623
+            },
+            "size": {
+              "width": 153,
+              "height": 51
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#FAE9BDB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  90.196,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "next-title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 84,
+              "y": 633
+            },
+            "size": {
+              "width": 119,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "次の実験",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "center",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "next-question",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 240,
+              "y": 632
+            },
+            "size": {
+              "width": 954,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "坂道にコストを加えたら、駅までの最短ルートはどう変わる？",
+              "textPx": 22,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "next",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "次の実験"
+            },
+            "group": {
+              "nodeIdList": [
+                "strip",
+                "next-title",
+                "next-question"
+              ]
+            },
+            "handles": []
+          }
+        ]
+      }
+    }
+  ]
+}

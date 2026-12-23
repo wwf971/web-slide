@@ -1,0 +1,15 @@
+# The doc page of the package: its documents, and the object of the app. Served alone
+# (react-doc dev <this folder>) the package is edited like any doc page, its sample objects included;
+# listed in a workspace or mounted, it is read-only.
+# design: react-doc main/doc_page_impl_package.md#a-package-as-a-doc-page
+docEntry:
+  title: slide
+  homeDoc: ~slide/doc/README.md
+source:
+  file: ./source.yaml
+sidePanelById:
+  main:
+    file: ./side-panel.yaml
+# the address of the page opens the portal Slides of the object Slides: the app; a link to a document still opens the document
+config:
+  PortalDefault: frontend:w81rya6yfhf/studio

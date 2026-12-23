@@ -1,0 +1,33 @@
+itemId: w85bj4noyhm
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w85bj4np01d
+isDeleted: false
+isLocked: false
+timeCreated: 20261221_22345111+09
+versionList:
+  - versionId: w85bj4np01d
+    versionIdPrevList: []
+    time: 20261221_22345111+09
+    note: the example template jp-hobby written again (example-write.mjs)
+    size: 14495
+    hash: bb58d3e9aee55ae019e2aa0394ffd02f6fbadd9a
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261221_22345111+09
+    versionId: w85bj4np01d
+  - eventType: updateInPlace
+    time: 20261221_23184783+09
+    versionId: w85bj4np01d
+  - eventType: updateInPlace
+    time: 20261221_23210466+09
+    versionId: w85bj4np01d
+  - eventType: updateInPlace
+    time: 20261221_23232233+09
+    versionId: w85bj4np01d

@@ -1,0 +1,24 @@
+itemId: w85950tsijz
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w85950ttgox
+isDeleted: false
+isLocked: false
+timeCreated: 20261221_21471108+09
+versionList:
+  - versionId: w85950ttgox
+    versionIdPrevList: []
+    time: 20261221_21471108+09
+    note: the example template icon-agent of the app (example-write.mjs)
+    size: 4674
+    hash: 9c7c227c157f79450d3d9ada5861823c5cab51af
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261221_21471108+09
+    versionId: w85950ttgox

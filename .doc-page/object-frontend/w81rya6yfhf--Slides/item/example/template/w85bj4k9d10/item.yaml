@@ -1,0 +1,30 @@
+itemId: w85bj4k9d10
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w85bj4k8q2f
+isDeleted: false
+isLocked: false
+timeCreated: 20261221_22345102+09
+versionList:
+  - versionId: w85bj4k8q2f
+    versionIdPrevList: []
+    time: 20261221_22345102+09
+    note: the example template jp-education written again (example-write.mjs)
+    size: 16177
+    hash: a28ec087f2c798a96940f98e1eb7cd37fcad49db
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261221_22345102+09
+    versionId: w85bj4k8q2f
+  - eventType: updateInPlace
+    time: 20261221_23184773+09
+    versionId: w85bj4k8q2f
+  - eventType: updateInPlace
+    time: 20261221_23232229+09
+    versionId: w85bj4k8q2f

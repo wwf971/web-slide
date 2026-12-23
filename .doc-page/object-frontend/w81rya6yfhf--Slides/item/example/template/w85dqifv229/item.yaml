@@ -1,0 +1,27 @@
+itemId: w85dqifv229
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w85dqifuuzs
+isDeleted: false
+isLocked: false
+timeCreated: 20261221_23184781+09
+versionList:
+  - versionId: w85dqifuuzs
+    versionIdPrevList: []
+    time: 20261221_23184781+09
+    note: the example template jp-graduate written again (example-write.mjs)
+    size: 23331
+    hash: 2cb1acb1b5d89e4279fccba8d512130bf67462b6
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261221_23184781+09
+    versionId: w85dqifuuzs
+  - eventType: updateInPlace
+    time: 20261221_23232231+09
+    versionId: w85dqifuuzs

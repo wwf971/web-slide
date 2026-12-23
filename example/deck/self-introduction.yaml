@@ -1,0 +1,309 @@
+# A self-introduction: an example deck of the app (kind deck), for an application to a job or a school.
+# Start from a copy of it: the person in it is invented (Taro Yamada, Example University, Example Corp.),
+# and what stands in [brackets] is a placeholder to type over.
+# The format of a deck: comp-mdx/deck/slide-deck.js. Written into the object of the app by
+# script-page/example-write.mjs.
+version: 1
+title: Self-introduction
+featureList: [parametric-canvas]
+slide:
+  formatVersion: 1
+  aspect: '16:9'
+  pageWidth: 1280
+  numbering: { start: 1, format: '{page}' }
+  sectionList:
+    - { path: /about, label: About me }
+    - { path: /work, label: My work }
+    - { path: /next, label: What comes next }
+sceneList:
+
+  # ---- 1 · Cover
+  - path: /cover
+    label: Cover
+    isTitleHidden: true
+    slide:
+      number: { isCounted: false }
+      note: "Replace the portrait (Picture from a file…), the name and everything in [brackets]."
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-portrait, renderer: { type: group }, data: { name: "Portrait" }, group: { nodeIdList: [portrait, portrait-words] }, handles: [] }
+        - { id: set-name, renderer: { type: group }, data: { name: "Name" }, group: { nodeIdList: [name, name-ja, accent, role] }, handles: [] }
+        - { id: band, renderer: { type: shape }, depth: -1, position: { x: 0, y: 0 }, size: { width: 420, height: 720 }, isPositionLocked: true, style: { fill: '#1d4ed8', stroke: none }, data: { shape: rect, radius: 0, strokeWidth: 0 }, handles: [] }
+        - { id: portrait, renderer: { type: card-image }, position: { x: 110, y: 210 }, size: { width: 200, height: 200 }, data: { src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><rect width='240' height='240' rx='120' fill='%23dbeafe'/><circle cx='120' cy='96' r='44' fill='%2393c5fd'/><path d='M40 214 C40 160 200 160 200 214 A120 120 0 0 1 40 214Z' fill='%2393c5fd'/></svg>", alt: A placeholder for a portrait }, handles: [] }
+        - { id: portrait-words, renderer: { type: text }, position: { x: 60, y: 430 }, size: { width: 300, height: auto }, data: { text: '[ your photo ]', textPx: 18, align: center, textColor: '#bfdbfe' }, handles: [] }
+        - { id: name, renderer: { type: text }, position: { x: 500, y: 214 }, size: { width: 700, height: auto }, data: { text: Taro Yamada, textPx: 64, weight: bold }, handles: [] }
+        - { id: name-ja, renderer: { type: text }, position: { x: 500, y: 298 }, size: { width: 700, height: auto }, data: { text: "山田 太郎", textPx: 32, tone: slate }, handles: [] }
+        - { id: accent, renderer: { type: shape }, position: { x: 500, y: 362 }, size: { width: 72, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: rect, radius: 6, strokeWidth: 0 }, handles: [] }
+        - { id: role, renderer: { type: text }, position: { x: 500, y: 396 }, size: { width: 700, height: auto }, data: { text: Software engineer, textPx: 28 }, handles: [] }
+        - { id: purpose, renderer: { type: text }, position: { x: 500, y: 440 }, size: { width: 700, height: auto }, data: { text: 'Application for [the position or the program]', textPx: 22, tone: slate }, handles: [] }
+        - { id: where, renderer: { type: text }, position: { x: 500, y: 600 }, size: { width: 700, height: auto }, data: { text: "[City, Country] · [Month Year]", textPx: 18, tone: slate }, handles: [] }
+        - { id: sample, renderer: { type: text }, position: { x: 500, y: 632 }, size: { width: 700, height: auto }, data: { text: 'A sample: every name in this deck is invented.', textPx: 16, tone: slate }, handles: [] }
+
+  # ---- 2 · About me
+  - path: /about/profile
+    label: About me
+    isTitleHidden: true
+    slide:
+      note: 'Thirty seconds: who you are, in three sentences.'
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-point-3, renderer: { type: group }, data: { name: "point 3" }, group: { nodeIdList: [point-dot-3, point-3] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2, set-point-3] }, handles: [] }
+        - { id: set-detail-1, renderer: { type: group }, data: { name: "Detail 1" }, group: { nodeIdList: [glance-1-label, glance-1-value] }, handles: [] }
+        - { id: set-detail-2, renderer: { type: group }, data: { name: "Detail 2" }, group: { nodeIdList: [glance-2-label, glance-2-value] }, handles: [] }
+        - { id: set-detail-3, renderer: { type: group }, data: { name: "Detail 3" }, group: { nodeIdList: [glance-3-label, glance-3-value] }, handles: [] }
+        - { id: set-detail-4, renderer: { type: group }, data: { name: "Detail 4" }, group: { nodeIdList: [glance-4-label, glance-4-value] }, handles: [] }
+        - { id: set-detail-5, renderer: { type: group }, data: { name: "Detail 5" }, group: { nodeIdList: [glance-5-label, glance-5-value] }, handles: [] }
+        - { id: set-summary, renderer: { type: group }, data: { name: "Summary" }, group: { nodeIdList: [panel-glance, glance-head, set-detail-1, set-detail-2, set-detail-3, set-detail-4, set-detail-5] }, handles: [] }
+        - { id: set-greeting, renderer: { type: group }, data: { name: "Greeting" }, group: { nodeIdList: [greeting, greeting-en] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: About me, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: greeting, renderer: { type: text }, position: { x: 80, y: 168 }, size: { width: 560, height: auto }, data: { text: "はじめまして。山田 太郎と申します。", textPx: 26, weight: bold }, handles: [] }
+        - { id: greeting-en, renderer: { type: text }, position: { x: 80, y: 212 }, size: { width: 560, height: auto }, data: { text: Nice to meet you. I am Taro Yamada., textPx: 20, tone: slate }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 283 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 274 }, size: { width: 530, height: auto }, data: { text: A software engineer with five years of building tools that other teams rely on., textPx: 22 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 363 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 354 }, size: { width: 530, height: auto }, data: { text: 'I like turning slow, manual work into something that takes one click.', textPx: 22 }, handles: [] }
+        - { id: point-dot-3, renderer: { type: shape }, position: { x: 80, y: 443 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-3, renderer: { type: text }, position: { x: 110, y: 434 }, size: { width: 530, height: auto }, data: { text: 'Outside work: climbing, film photography, learning languages.', textPx: 22 }, handles: [] }
+        - { id: panel-glance, renderer: { type: shape }, position: { x: 700, y: 168 }, size: { width: 500, height: 400 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: glance-head, renderer: { type: text }, position: { x: 728, y: 192 }, size: { width: 440, height: auto }, data: { text: At a glance, textPx: 24, weight: bold }, handles: [] }
+        - { id: glance-1-label, renderer: { type: text }, position: { x: 728, y: 255 }, size: { width: 130, height: auto }, data: { text: Now, textPx: 16, weight: bold, tone: slate }, handles: [] }
+        - { id: glance-1-value, renderer: { type: text }, position: { x: 868, y: 252 }, size: { width: 304, height: auto }, data: { text: 'Engineer, Example Corp.', textPx: 20 }, handles: [] }
+        - { id: glance-2-label, renderer: { type: text }, position: { x: 728, y: 315 }, size: { width: 130, height: auto }, data: { text: Based in, textPx: 16, weight: bold, tone: slate }, handles: [] }
+        - { id: glance-2-value, renderer: { type: text }, position: { x: 868, y: 312 }, size: { width: 304, height: auto }, data: { text: '[City, Country]', textPx: 20 }, handles: [] }
+        - { id: glance-3-label, renderer: { type: text }, position: { x: 728, y: 375 }, size: { width: 130, height: auto }, data: { text: Studied, textPx: 16, weight: bold, tone: slate }, handles: [] }
+        - { id: glance-3-value, renderer: { type: text }, position: { x: 868, y: 372 }, size: { width: 304, height: auto }, data: { text: Example University, textPx: 20 }, handles: [] }
+        - { id: glance-4-label, renderer: { type: text }, position: { x: 728, y: 435 }, size: { width: 130, height: auto }, data: { text: Languages, textPx: 16, weight: bold, tone: slate }, handles: [] }
+        - { id: glance-4-value, renderer: { type: text }, position: { x: 868, y: 432 }, size: { width: 304, height: auto }, data: { text: 'Japanese, English', textPx: 20 }, handles: [] }
+        - { id: glance-5-label, renderer: { type: text }, position: { x: 728, y: 495 }, size: { width: 130, height: auto }, data: { text: Looking for, textPx: 16, weight: bold, tone: slate }, handles: [] }
+        - { id: glance-5-value, renderer: { type: text }, position: { x: 868, y: 492 }, size: { width: 304, height: auto }, data: { text: '[the role or the program]', textPx: 20 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 3 · Education
+  - path: /about/education
+    label: Education
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-milestone-1, renderer: { type: group }, data: { name: "Milestone 1" }, group: { nodeIdList: [when-1, stop-1, head-1, words-1] }, handles: [] }
+        - { id: set-milestone-2, renderer: { type: group }, data: { name: "Milestone 2" }, group: { nodeIdList: [when-2, stop-2, head-2, words-2] }, handles: [] }
+        - { id: set-milestone-3, renderer: { type: group }, data: { name: "Milestone 3" }, group: { nodeIdList: [when-3, stop-3, head-3, words-3] }, handles: [] }
+        - { id: set-milestone-4, renderer: { type: group }, data: { name: "Milestone 4" }, group: { nodeIdList: [when-4, stop-4, head-4, words-4] }, handles: [] }
+        - { id: set-timeline, renderer: { type: group }, data: { name: "Timeline" }, group: { nodeIdList: [set-milestone-1, set-milestone-2, set-milestone-3, set-milestone-4] }, handles: [] }
+        - { id: set-thesis, renderer: { type: group }, data: { name: "Thesis" }, group: { nodeIdList: [panel-thesis, thesis-label, thesis] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Education, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: when-1, renderer: { type: text }, position: { x: 80, y: 228 }, size: { width: 240, height: auto }, data: { text: '2016', textPx: 22, weight: bold, align: center, tone: blue }, handles: [] }
+        - { id: stop-1, renderer: { type: shape }, position: { x: 186, y: 280 }, size: { width: 28, height: 28 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [{ id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: head-1, renderer: { type: text }, position: { x: 80, y: 332 }, size: { width: 240, height: auto }, data: { text: Example High School, textPx: 22, weight: bold, align: center }, handles: [] }
+        - { id: words-1, renderer: { type: text }, position: { x: 80, y: 371 }, size: { width: 240, height: auto }, data: { text: science course, textPx: 18, align: center, tone: slate }, handles: [] }
+        - { id: when-2, renderer: { type: text }, position: { x: 373, y: 228 }, size: { width: 240, height: auto }, data: { text: '2020', textPx: 22, weight: bold, align: center, tone: blue }, handles: [] }
+        - { id: stop-2, renderer: { type: shape }, position: { x: 479, y: 280 }, size: { width: 28, height: 28 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: head-2, renderer: { type: text }, position: { x: 373, y: 332 }, size: { width: 240, height: auto }, data: { text: 'B.Eng., Example University', textPx: 22, weight: bold, align: center }, handles: [] }
+        - { id: words-2, renderer: { type: text }, position: { x: 373, y: 402 }, size: { width: 240, height: auto }, data: { text: computer science, textPx: 18, align: center, tone: slate }, handles: [] }
+        - { id: when-3, renderer: { type: text }, position: { x: 667, y: 228 }, size: { width: 240, height: auto }, data: { text: '2021', textPx: 22, weight: bold, align: center, tone: blue }, handles: [] }
+        - { id: stop-3, renderer: { type: shape }, position: { x: 773, y: 280 }, size: { width: 28, height: 28 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: head-3, renderer: { type: text }, position: { x: 667, y: 332 }, size: { width: 240, height: auto }, data: { text: Sample Institute of Technology, textPx: 22, weight: bold, align: center }, handles: [] }
+        - { id: words-3, renderer: { type: text }, position: { x: 667, y: 402 }, size: { width: 240, height: auto }, data: { text: 'exchange, one term', textPx: 18, align: center, tone: slate }, handles: [] }
+        - { id: when-4, renderer: { type: text }, position: { x: 960, y: 228 }, size: { width: 240, height: auto }, data: { text: '2022', textPx: 22, weight: bold, align: center, tone: blue }, handles: [] }
+        - { id: stop-4, renderer: { type: shape }, position: { x: 1066, y: 280 }, size: { width: 28, height: 28 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }] }
+        - { id: head-4, renderer: { type: text }, position: { x: 960, y: 332 }, size: { width: 240, height: auto }, data: { text: 'M.Eng., Example University', textPx: 22, weight: bold, align: center }, handles: [] }
+        - { id: words-4, renderer: { type: text }, position: { x: 960, y: 402 }, size: { width: 240, height: auto }, data: { text: information systems, textPx: 18, align: center, tone: slate }, handles: [] }
+        - { id: panel-thesis, renderer: { type: shape }, position: { x: 80, y: 480 }, size: { width: 1120, height: 112 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: thesis-label, renderer: { type: text }, position: { x: 108, y: 500 }, size: { width: 200, height: auto }, data: { text: Master thesis, textPx: 16, weight: bold, tone: slate }, handles: [] }
+        - { id: thesis, renderer: { type: text }, position: { x: 108, y: 530 }, size: { width: 1064, height: auto }, data: { text: '[Title of the thesis], supervised by Prof. [name]. One sentence on what it found.', textPx: 22 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+      connections:
+        - { id: way-1, source: { nodeId: stop-1, handleId: out }, target: { nodeId: stop-2, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate }, markerEnd: none }
+        - { id: way-2, source: { nodeId: stop-2, handleId: out }, target: { nodeId: stop-3, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate }, markerEnd: none }
+        - { id: way-3, source: { nodeId: stop-3, handleId: out }, target: { nodeId: stop-4, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate }, markerEnd: none }
+
+  # ---- 4 · Experience
+  - path: /about/experience
+    label: Experience
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-job-1, renderer: { type: group }, data: { name: "Job 1" }, group: { nodeIdList: [job-1-when, job-1-role, job-1-words] }, handles: [] }
+        - { id: set-job-2, renderer: { type: group }, data: { name: "Job 2" }, group: { nodeIdList: [job-2-when, job-2-role, job-2-words] }, handles: [] }
+        - { id: set-job-3, renderer: { type: group }, data: { name: "Job 3" }, group: { nodeIdList: [job-3-when, job-3-role, job-3-words] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Experience, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: job-1-when, renderer: { type: text }, position: { x: 80, y: 178 }, size: { width: 200, height: auto }, data: { text: "2022 – now", textPx: 22, weight: bold, tone: blue }, handles: [] }
+        - { id: job-1-role, renderer: { type: text }, position: { x: 300, y: 176 }, size: { width: 900, height: auto }, data: { text: 'Software engineer, Example Corp.', textPx: 26, weight: bold }, handles: [] }
+        - { id: job-1-words, renderer: { type: text }, position: { x: 300, y: 220 }, size: { width: 900, height: auto }, data: { text: 'Built the deployment tool twelve teams use; a release went from two hours to ten minutes.', textPx: 20, tone: slate }, handles: [] }
+        - { id: rule-1, renderer: { type: shape }, position: { x: 80, y: 292 }, size: { width: 1120, height: 12 }, style: { fill: none, stroke: slate }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 1 }, handles: [] }
+        - { id: job-2-when, renderer: { type: text }, position: { x: 80, y: 318 }, size: { width: 200, height: auto }, data: { text: '2021', textPx: 22, weight: bold, tone: blue }, handles: [] }
+        - { id: job-2-role, renderer: { type: text }, position: { x: 300, y: 316 }, size: { width: 900, height: auto }, data: { text: 'Research assistant, Example University', textPx: 26, weight: bold }, handles: [] }
+        - { id: job-2-words, renderer: { type: text }, position: { x: 300, y: 360 }, size: { width: 900, height: auto }, data: { text: 'Measured how long searches of a library catalogue take; the work became my thesis.', textPx: 20, tone: slate }, handles: [] }
+        - { id: rule-2, renderer: { type: shape }, position: { x: 80, y: 432 }, size: { width: 1120, height: 12 }, style: { fill: none, stroke: slate }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 1 }, handles: [] }
+        - { id: job-3-when, renderer: { type: text }, position: { x: 80, y: 458 }, size: { width: 200, height: auto }, data: { text: "2019 – 2020", textPx: 22, weight: bold, tone: blue }, handles: [] }
+        - { id: job-3-role, renderer: { type: text }, position: { x: 300, y: 456 }, size: { width: 900, height: auto }, data: { text: 'Intern, Sample Systems Inc.', textPx: 26, weight: bold }, handles: [] }
+        - { id: job-3-words, renderer: { type: text }, position: { x: 300, y: 500 }, size: { width: 900, height: auto }, data: { text: 'Wrote the first automated tests of a billing service: 180 cases, run at every change.', textPx: 20, tone: slate }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 5 · A project
+  - path: /work/project
+    label: A project
+    isTitleHidden: true
+    slide:
+      animationList:
+        - { id: closer, label: Read the diagram closer, start: next,
+            stepList: [{ state: architecture, second: 0.6, hold: 1 }, { state: '', second: 0.6, hold: 0 }] }
+      note: 'One project, told as problem, what you did, result. The diagram is read closer at Next.'
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-part-1, renderer: { type: group }, data: { name: "Part 1" }, group: { nodeIdList: [part-1-label, part-1] }, handles: [] }
+        - { id: set-part-2, renderer: { type: group }, data: { name: "Part 2" }, group: { nodeIdList: [part-2-label, part-2] }, handles: [] }
+        - { id: set-part-3, renderer: { type: group }, data: { name: "Part 3" }, group: { nodeIdList: [part-3-label, part-3] }, handles: [] }
+        - { id: set-architecture, renderer: { type: group }, data: { name: "Architecture" }, group: { nodeIdList: [panel-architecture, engineer, tool, pipeline, history, servers] }, handles: [] }
+        - { id: architecture, renderer: { type: scene-box }, position: { x: 620, y: 150 }, size: { width: 592, height: 333 }, data: { name: The architecture, ratio: '16:9' }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: 'A project: releasing with one command', textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: part-1-label, renderer: { type: text }, position: { x: 80, y: 168 }, size: { width: 500, height: auto }, data: { text: The problem, textPx: 16, weight: bold, tone: blue }, handles: [] }
+        - { id: part-1, renderer: { type: text }, position: { x: 80, y: 196 }, size: { width: 500, height: auto }, data: { text: 'A release took two hours of steps done by hand, and one in five went wrong.', textPx: 20 }, handles: [] }
+        - { id: part-2-label, renderer: { type: text }, position: { x: 80, y: 274 }, size: { width: 500, height: auto }, data: { text: What I did, textPx: 16, weight: bold, tone: blue }, handles: [] }
+        - { id: part-2, renderer: { type: text }, position: { x: 80, y: 302 }, size: { width: 500, height: auto }, data: { text: 'Built a tool that runs the steps, checks each, and takes a release back when one fails.', textPx: 20 }, handles: [] }
+        - { id: part-3-label, renderer: { type: text }, position: { x: 80, y: 380 }, size: { width: 500, height: auto }, data: { text: The result, textPx: 16, weight: bold, tone: blue }, handles: [] }
+        - { id: part-3, renderer: { type: text }, position: { x: 80, y: 408 }, size: { width: 500, height: auto }, data: { text: 'Twelve teams release with it. Ten minutes, and no failed release in [period].', textPx: 20 }, handles: [] }
+        - { id: panel-architecture, renderer: { type: shape }, depth: -1, position: { x: 636, y: 166 }, size: { width: 560, height: 301 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: engineer, renderer: { type: card-mark }, position: { x: 664, y: 262 }, data: { title: Engineer, text: one command, icon: user, tone: violet, shape: circle }, handles: [{ id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: tool, renderer: { type: card-note }, position: { x: 800, y: 196 }, size: { width: 170, height: auto }, data: { title: Deploy tool, text: 'runs the steps, checks each', tone: blue }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }, { id: bottom, direction: out, anchor: { side: bottom }, isMarkerHidden: true }] }
+        - { id: pipeline, renderer: { type: operator }, position: { x: 800, y: 330 }, size: { width: 170, height: 76 }, data: { label: Pipeline, description: "build · test · release" }, handles: [{ id: top, direction: in, anchor: { side: top }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: history, renderer: { type: card-database }, position: { x: 1040, y: 171 }, size: { width: 120, height: 96 }, data: { title: Releases, tone: teal }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }] }
+        - { id: servers, renderer: { type: card-mark }, position: { x: 1064, y: 340 }, data: { title: Servers, text: '12 teams', icon: server, tone: green }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }] }
+        - { id: states, renderer: { type: slide-state }, position: { x: 636, y: 500 }, size: { width: 560, height: 36 }, data: { isAnimationShown: false, textPx: 18 }, handles: [] }
+        - { id: hint, renderer: { type: text }, position: { x: 636, y: 548 }, size: { width: 560, height: auto }, data: { text: 'Next reads the diagram closer, then goes on.', textPx: 16, tone: slate }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+      connections:
+        - { id: asks, source: { nodeId: engineer, handleId: out }, target: { nodeId: tool, handleId: in }, renderer: { type: smoothstep }, style: { strokeWidth: 1.5 }, label: { text: asks } }
+        - { id: starts, source: { nodeId: tool, handleId: bottom }, target: { nodeId: pipeline, handleId: top }, renderer: { type: straight }, style: { strokeWidth: 1.5 }, label: { text: starts } }
+        - { id: records, source: { nodeId: tool, handleId: out }, target: { nodeId: history, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 1.5 }, label: { text: records } }
+        - { id: ships, source: { nodeId: pipeline, handleId: out }, target: { nodeId: servers, handleId: in }, renderer: { type: smoothstep }, style: { strokeWidth: 1.5 }, label: { text: ships } }
+
+  # ---- 6 · A result
+  - path: /work/result
+    label: A result
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-result, renderer: { type: group }, data: { name: "Result" }, group: { nodeIdList: [number, label, note] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: One result I am proud of, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: number, renderer: { type: text }, position: { x: 80, y: 196 }, size: { width: 1120, height: auto }, data: { text: '10 min', textPx: 160, weight: bold, align: center, tone: blue }, handles: [] }
+        - { id: label, renderer: { type: text }, position: { x: 80, y: 410 }, size: { width: 1120, height: auto }, data: { text: 'to release a change: it took two hours before', textPx: 32, align: center }, handles: [] }
+        - { id: note, renderer: { type: text }, position: { x: 80, y: 474 }, size: { width: 1120, height: auto }, data: { text: 'Example Corp., the 40 releases of [period]', textPx: 20, align: center, tone: slate }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 7 · Skills
+  - path: /work/skill
+    label: Skills
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-skill-1, renderer: { type: group }, data: { name: "Skill 1" }, group: { nodeIdList: [panel-1, group-1-head, group-1-dot-1, group-1-1, group-1-dot-2, group-1-2, group-1-dot-3, group-1-3] }, handles: [] }
+        - { id: set-skill-2, renderer: { type: group }, data: { name: "Skill 2" }, group: { nodeIdList: [panel-2, group-2-head, group-2-dot-1, group-2-1, group-2-dot-2, group-2-2, group-2-dot-3, group-2-3] }, handles: [] }
+        - { id: set-skill-3, renderer: { type: group }, data: { name: "Skill 3" }, group: { nodeIdList: [panel-3, group-3-head, group-3-dot-1, group-3-1, group-3-dot-2, group-3-2, group-3-dot-3, group-3-3] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Skills, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: panel-1, renderer: { type: shape }, position: { x: 80, y: 168 }, size: { width: 348, height: 300 }, style: { fill: blue, stroke: blue }, data: { shape: rect, radius: 14, strokeWidth: 1 }, handles: [] }
+        - { id: group-1-head, renderer: { type: text }, position: { x: 108, y: 194 }, size: { width: 292, height: auto }, data: { text: Build, textPx: 28, weight: bold }, handles: [] }
+        - { id: group-1-dot-1, renderer: { type: shape }, position: { x: 108, y: 268 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: group-1-1, renderer: { type: text }, position: { x: 138, y: 260 }, size: { width: 262, height: auto }, data: { text: 'Python, TypeScript, SQL', textPx: 20 }, handles: [] }
+        - { id: group-1-dot-2, renderer: { type: shape }, position: { x: 108, y: 318 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: group-1-2, renderer: { type: text }, position: { x: 138, y: 310 }, size: { width: 262, height: auto }, data: { text: 'React, Node.js', textPx: 20 }, handles: [] }
+        - { id: group-1-dot-3, renderer: { type: shape }, position: { x: 108, y: 368 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: group-1-3, renderer: { type: text }, position: { x: 138, y: 360 }, size: { width: 262, height: auto }, data: { text: 'AWS, Docker, Linux', textPx: 20 }, handles: [] }
+        - { id: panel-2, renderer: { type: shape }, position: { x: 466, y: 168 }, size: { width: 348, height: 300 }, style: { fill: teal, stroke: teal }, data: { shape: rect, radius: 14, strokeWidth: 1 }, handles: [] }
+        - { id: group-2-head, renderer: { type: text }, position: { x: 494, y: 194 }, size: { width: 292, height: auto }, data: { text: Design, textPx: 28, weight: bold }, handles: [] }
+        - { id: group-2-dot-1, renderer: { type: shape }, position: { x: 494, y: 268 }, size: { width: 12, height: 12 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: group-2-1, renderer: { type: text }, position: { x: 524, y: 260 }, size: { width: 262, height: auto }, data: { text: Systems that fail safely, textPx: 20 }, handles: [] }
+        - { id: group-2-dot-2, renderer: { type: shape }, position: { x: 494, y: 318 }, size: { width: 12, height: 12 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: group-2-2, renderer: { type: text }, position: { x: 524, y: 310 }, size: { width: 262, height: auto }, data: { text: Tools that need no manual, textPx: 20 }, handles: [] }
+        - { id: group-2-dot-3, renderer: { type: shape }, position: { x: 494, y: 368 }, size: { width: 12, height: 12 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: group-2-3, renderer: { type: text }, position: { x: 524, y: 360 }, size: { width: 262, height: auto }, data: { text: 'Measure first, then change', textPx: 20 }, handles: [] }
+        - { id: panel-3, renderer: { type: shape }, position: { x: 852, y: 168 }, size: { width: 348, height: 300 }, style: { fill: violet, stroke: violet }, data: { shape: rect, radius: 14, strokeWidth: 1 }, handles: [] }
+        - { id: group-3-head, renderer: { type: text }, position: { x: 880, y: 194 }, size: { width: 292, height: auto }, data: { text: Work with people, textPx: 28, weight: bold }, handles: [] }
+        - { id: group-3-dot-1, renderer: { type: shape }, position: { x: 880, y: 268 }, size: { width: 12, height: 12 }, style: { fill: '#7c3aed', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: group-3-1, renderer: { type: text }, position: { x: 910, y: 260 }, size: { width: 262, height: auto }, data: { text: Clear documents, textPx: 20 }, handles: [] }
+        - { id: group-3-dot-2, renderer: { type: shape }, position: { x: 880, y: 318 }, size: { width: 12, height: 12 }, style: { fill: '#7c3aed', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: group-3-2, renderer: { type: text }, position: { x: 910, y: 310 }, size: { width: 262, height: auto }, data: { text: Code review that teaches, textPx: 20 }, handles: [] }
+        - { id: group-3-dot-3, renderer: { type: shape }, position: { x: 880, y: 368 }, size: { width: 12, height: 12 }, style: { fill: '#7c3aed', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: group-3-3, renderer: { type: text }, position: { x: 910, y: 360 }, size: { width: 262, height: auto }, data: { text: Mentored two interns, textPx: 20 }, handles: [] }
+        - { id: more, renderer: { type: text }, position: { x: 80, y: 504 }, size: { width: 1120, height: auto }, data: { text: 'Languages: Japanese (native), English (business level), [another language] (learning).', textPx: 20, tone: slate }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 8 · What I am looking for
+  - path: /next/goal
+    label: What I am looking for
+    isTitleHidden: true
+    slide:
+      note: 'Say why this place: one sentence about them, not about you.'
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-point-3, renderer: { type: group }, data: { name: "point 3" }, group: { nodeIdList: [point-dot-3, point-3] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2, set-point-3] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: What I am looking for, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: statement, renderer: { type: text }, position: { x: 80, y: 172 }, size: { width: 1040, height: auto }, data: { text: 'A team that treats its tools as products, where I can grow into leading their design.', textPx: 36, weight: bold }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 309 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 298 }, size: { width: 1010, height: auto }, data: { text: 'The role: [the position], building [what the team builds].', textPx: 24 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 363 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 352 }, size: { width: 1010, height: auto }, data: { text: 'What I bring: five years of making slow work fast, and of writing it down.', textPx: 24 }, handles: [] }
+        - { id: point-dot-3, renderer: { type: shape }, position: { x: 80, y: 417 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-3, renderer: { type: text }, position: { x: 110, y: 406 }, size: { width: 1010, height: auto }, data: { text: 'What I want to learn: [one thing you want to learn there].', textPx: 24 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 9 · Thank you
+  - path: /next/closing
+    label: Thank you
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [accent, title, words] }, handles: [] }
+        - { id: set-contact, renderer: { type: group }, data: { name: "Contact" }, group: { nodeIdList: [contact-1, contact-2, contact-3] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, nav] }, handles: [] }
+        - { id: ground, renderer: { type: shape }, depth: -1, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, style: { fill: '#0f172a', stroke: none }, data: { shape: rect, radius: 0, strokeWidth: 0 }, handles: [] }
+        - { id: accent, renderer: { type: shape }, position: { x: 96, y: 150 }, size: { width: 72, height: 12 }, style: { fill: '#3b82f6', stroke: none }, data: { shape: rect, radius: 6, strokeWidth: 0 }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 96, y: 186 }, size: { width: 1040, height: auto }, data: { text: Thank you, textPx: 72, weight: bold, textColor: '#ffffff' }, handles: [] }
+        - { id: words, renderer: { type: text }, position: { x: 96, y: 292 }, size: { width: 1040, height: auto }, data: { text: I would be glad to talk about any of this., textPx: 28, textColor: '#cbd5e1' }, handles: [] }
+        - { id: contact-1, renderer: { type: text }, position: { x: 96, y: 392 }, size: { width: 900, height: auto }, data: { text: '{{icon:send}}  taro.yamada@example.com', textPx: 22, textColor: '#e2e8f0' }, handles: [] }
+        - { id: contact-2, renderer: { type: text }, position: { x: 96, y: 438 }, size: { width: 900, height: auto }, data: { text: '{{icon:link}}  example.com/taro-yamada', textPx: 22, textColor: '#e2e8f0' }, handles: [] }
+        - { id: contact-3, renderer: { type: text }, position: { x: 96, y: 484 }, size: { width: 900, height: auto }, data: { text: "{{icon:user}}  Taro Yamada · 山田 太郎", textPx: 22, textColor: '#e2e8f0' }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 96, y: 632 }, size: { width: 760, height: 28 }, data: { textPx: 16, textColor: '#94a3b8' }, handles: [] }
+        - { id: nav, renderer: { type: slide-nav }, position: { x: 1090, y: 622 }, data: { buttonList: [first, prev], size: 26, textColor: '#ffffff' }, handles: [] }

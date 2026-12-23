@@ -1,0 +1,27 @@
+itemId: w85950ungjy
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w85950unqqz
+isDeleted: false
+isLocked: false
+timeCreated: 20261221_21471110+09
+versionList:
+  - versionId: w85950unqqz
+    versionIdPrevList: []
+    time: 20261221_21471110+09
+    note: the example template open-book written again (example-write.mjs)
+    size: 6357
+    hash: 8c1170cce66a7d6df0f9da942ab1c72eb8f15f26
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261221_21471110+09
+    versionId: w85950unqqz
+  - eventType: updateInPlace
+    time: 20261221_22345100+09
+    versionId: w85950unqqz

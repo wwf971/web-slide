@@ -1,0 +1,189 @@
+# the assets of the frontend object lying in this folder and below, down to a folder with an
+# item-list.yaml of its own: written by the page (doc_page_impl_obj_frontend.md#the-item-lists)
+assetList:
+  - key: tour
+    kind: deck
+    itemId: w81urd5gxc1
+    name: A tour of Slides
+    pathList:
+      - /example/deck/tour
+  - key: self-introduction
+    kind: deck
+    itemId: w81urd6ywxg
+    name: Self-introduction
+    pathList:
+      - /example/deck/self-introduction
+  - key: project-talk
+    kind: deck
+    itemId: w81urd8lzj5
+    name: Making search feel instant
+    pathList:
+      - /example/deck/project-talk
+  - key: title
+    kind: template
+    itemId: w81urd9ii92
+    name: Title
+    pathList:
+      - /example/template/title
+  - key: section
+    kind: template
+    itemId: w81urdacf7j
+    name: Section header
+    pathList:
+      - /example/template/section
+  - key: bullets
+    kind: template
+    itemId: w81urdbal5r
+    name: Title and bullets
+    pathList:
+      - /example/template/bullets
+  - key: two-column
+    kind: template
+    itemId: w81urdc4y5g
+    name: Two columns
+    pathList:
+      - /example/template/two-column
+  - key: picture
+    kind: template
+    itemId: w81urdcywxx
+    name: Picture with caption
+    pathList:
+      - /example/template/picture
+  - key: big-number
+    kind: template
+    itemId: w81urddwihu
+    name: Big number
+    pathList:
+      - /example/template/big-number
+  - key: quote
+    kind: template
+    itemId: w81urdenihp
+    name: Quote
+    pathList:
+      - /example/template/quote
+  - key: table
+    kind: template
+    itemId: w81urdfk6qj
+    name: Comparison table
+    pathList:
+      - /example/template/table
+  - key: code
+    kind: template
+    itemId: w81urdgdadk
+    name: Code
+    pathList:
+      - /example/template/code
+  - key: timeline
+    kind: template
+    itemId: w81urdh9pk2
+    name: Timeline
+    pathList:
+      - /example/template/timeline
+  - key: contents
+    kind: template
+    itemId: w81urdi3sbf
+    name: Contents
+    pathList:
+      - /example/template/contents
+  - key: closing
+    kind: template
+    itemId: w81urdiyf83
+    name: Closing
+    pathList:
+      - /example/template/closing
+  - key: last-copy
+    kind: deck
+    itemId: w857azfec1p
+    name: The last copy
+    pathList:
+      - /example/deck/last-copy
+  - key: icon-user
+    kind: template
+    itemId: w85950s7a9b
+    name: User icon
+    pathList:
+      - /example/template/icon-user
+  - key: icon-developer
+    kind: template
+    itemId: w85950syzdd
+    name: Developer icon
+    pathList:
+      - /example/template/icon-developer
+  - key: icon-agent
+    kind: template
+    itemId: w85950tsijz
+    name: AI agent icon
+    pathList:
+      - /example/template/icon-agent
+  - key: open-book
+    kind: template
+    itemId: w85950ungjy
+    name: Open book
+    pathList:
+      - /example/template/open-book
+  - key: two-outcomes
+    kind: template
+    itemId: w85950vkg9f
+    name: Problem and resolution
+    pathList:
+      - /example/template/two-outcomes
+  - key: team-kit
+    kind: template
+    itemId: w85950wfjgo
+    name: Team and robot
+    pathList:
+      - /example/template/team-kit
+  - key: paper-flight
+    kind: template
+    itemId: w859bvd7un2
+    name: Paper in flight
+    pathList:
+      - /example/template/paper-flight
+  - key: self-jp
+    kind: deck
+    itemId: w85bj4gn4nk
+    name: 自己紹介の例
+    pathList:
+      - /example/deck/self-jp
+  - key: jp-education
+    kind: template
+    itemId: w85bj4k9d10
+    name: 学歴
+    pathList:
+      - /example/template/jp-education
+  - key: jp-skills
+    kind: template
+    itemId: w85bj4l5thc
+    name: 技能
+    pathList:
+      - /example/template/jp-skills
+  - key: jp-research
+    kind: template
+    itemId: w85bj4lyki9
+    name: 研究概要
+    pathList:
+      - /example/template/jp-research
+  - key: jp-practice
+    kind: template
+    itemId: w85bj4mt6wh
+    name: 自己研鑽
+    pathList:
+      - /example/template/jp-practice
+  - key: jp-hobby
+    kind: template
+    itemId: w85bj4noyhm
+    name: 趣味
+    pathList:
+      - /example/template/jp-hobby
+  - key: jp-undergraduate
+    kind: template
+    itemId: w85dqieufbo
+    name: 大学の研究
+    pathList:
+      - /example/template/jp-undergraduate
+  - key: jp-graduate
+    kind: template
+    itemId: w85dqifv229
+    name: 大学院の研究
+    pathList:
+      - /example/template/jp-graduate

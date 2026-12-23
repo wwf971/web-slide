@@ -1,0 +1,36 @@
+itemId: w857azfec1p
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w857azfe2j0
+isDeleted: false
+isLocked: false
+timeCreated: 20261221_21103759+09
+versionList:
+  - versionId: w857azfe2j0
+    versionIdPrevList: []
+    time: 20261221_21103759+09
+    note: the example deck last-copy written again (example-write.mjs)
+    size: 22155
+    hash: ee7a92a392bfa0bde092fa0506924c6f804f2cdb
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261221_21103759+09
+    versionId: w857azfe2j0
+  - eventType: updateInPlace
+    time: 20261221_21151009+09
+    versionId: w857azfe2j0
+  - eventType: updateInPlace
+    time: 20261221_21201299+09
+    versionId: w857azfe2j0
+  - eventType: updateInPlace
+    time: 20261221_21471102+09
+    versionId: w857azfe2j0
+  - eventType: updateInPlace
+    time: 20261221_22345090+09
+    versionId: w857azfe2j0

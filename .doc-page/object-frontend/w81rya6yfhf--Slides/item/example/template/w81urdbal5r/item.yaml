@@ -1,0 +1,27 @@
+itemId: w81urdbal5r
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w81urdbbbuw
+isDeleted: false
+isLocked: false
+timeCreated: 20261220_05081703+09
+versionList:
+  - versionId: w81urdbbbuw
+    versionIdPrevList: []
+    time: 20261220_05081703+09
+    note: the example template bullets written again (example-write.mjs)
+    size: 3081
+    hash: e658f0cf6413b81f4e256db4111d4e9dd1b1dbb7
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261220_05081703+09
+    versionId: w81urdbbbuw
+  - eventType: updateInPlace
+    time: 20261221_22345095+09
+    versionId: w81urdbbbuw

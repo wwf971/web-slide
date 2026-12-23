@@ -1,0 +1,27 @@
+itemId: w81urdh9pk2
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w81urdhaf1s
+isDeleted: false
+isLocked: false
+timeCreated: 20261220_05081719+09
+versionList:
+  - versionId: w81urdhaf1s
+    versionIdPrevList: []
+    time: 20261220_05081719+09
+    note: the example template timeline written again (example-write.mjs)
+    size: 5764
+    hash: 3c366267f7f4a6affc321220c80ee5762a8769d2
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261220_05081719+09
+    versionId: w81urdhaf1s
+  - eventType: updateInPlace
+    time: 20261221_22345099+09
+    versionId: w81urdhaf1s

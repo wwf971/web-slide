@@ -1,0 +1,21 @@
+# A page template of the app Slides (kind template): a page kept to make pages of any deck from.
+# In the editor: New page from a template. Its words are placeholders, typed over where they stand.
+# Written into the object of the app by script-page/example-write.mjs.
+formatVersion: 1
+folder: Visual
+label: Big number
+description: 'One figure the page is about, very large, with what it counts and where it comes from.'
+aspect: '16:9'
+pageWidth: 1280
+scene:
+  label: Big number
+  diagram:
+    nodes:
+      - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+      - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: The headline of the fact, textPx: 40, weight: bold }, handles: [] }
+      - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+      - { id: number, renderer: { type: text }, position: { x: 80, y: 196 }, size: { width: 1120, height: auto }, data: { text: '42%', textPx: 160, weight: bold, align: center, tone: blue }, handles: [] }
+      - { id: label, renderer: { type: text }, position: { x: 80, y: 410 }, size: { width: 1120, height: auto }, data: { text: 'what the number counts, in a few words', textPx: 32, align: center }, handles: [] }
+      - { id: note, renderer: { type: text }, position: { x: 80, y: 474 }, size: { width: 1120, height: auto }, data: { text: 'Where the number comes from: the source, the period, the conditions', textPx: 20, align: center, tone: slate }, handles: [] }
+      - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+      - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }

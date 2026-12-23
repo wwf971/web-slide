@@ -1,0 +1,22 @@
+# A page template of the app Slides (kind template): a page kept to make pages of any deck from.
+# In the editor: New page from a template. Its words are placeholders, typed over where they stand.
+# Written into the object of the app by script-page/example-write.mjs.
+formatVersion: 1
+folder: Visual
+label: Title
+description: 'The cover of a deck: its title, a subtitle, who presents and when, on a dark ground. Not counted in the page numbers.'
+aspect: '16:9'
+pageWidth: 1280
+scene:
+  label: Title
+  slide:
+    number: { isCounted: false }
+  diagram:
+    nodes:
+      - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+      - { id: ground, renderer: { type: shape }, depth: -1, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, style: { fill: '#0f172a', stroke: none }, data: { shape: rect, radius: 0, strokeWidth: 0 }, handles: [] }
+      - { id: accent, renderer: { type: shape }, position: { x: 96, y: 250 }, size: { width: 72, height: 12 }, style: { fill: '#3b82f6', stroke: none }, data: { shape: rect, radius: 6, strokeWidth: 0 }, handles: [] }
+      - { id: title, renderer: { type: text }, position: { x: 96, y: 286 }, size: { width: 1040, height: auto }, data: { text: Title of the deck, textPx: 64, weight: bold, textColor: '#ffffff' }, handles: [] }
+      - { id: subtitle, renderer: { type: text }, position: { x: 96, y: 381 }, size: { width: 1040, height: auto }, data: { text: 'A subtitle: what it is about, in one line', textPx: 28, textColor: '#cbd5e1' }, handles: [] }
+      - { id: who, renderer: { type: text }, position: { x: 96, y: 612 }, size: { width: 760, height: auto }, data: { text: "Your name · Your organization", textPx: 20, textColor: '#94a3b8' }, handles: [] }
+      - { id: when, renderer: { type: text }, position: { x: 884, y: 612 }, size: { width: 300, height: auto }, data: { text: 'Place, date', textPx: 20, align: right, textColor: '#94a3b8' }, handles: [] }

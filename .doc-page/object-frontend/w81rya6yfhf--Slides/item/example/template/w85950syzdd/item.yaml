@@ -1,0 +1,24 @@
+itemId: w85950syzdd
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w85950t0n92
+isDeleted: false
+isLocked: false
+timeCreated: 20261221_21471106+09
+versionList:
+  - versionId: w85950t0n92
+    versionIdPrevList: []
+    time: 20261221_21471106+09
+    note: the example template icon-developer of the app (example-write.mjs)
+    size: 3775
+    hash: ab1383e9ddad4470366959bc1eea8242b279a6f9
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261221_21471106+09
+    versionId: w85950t0n92

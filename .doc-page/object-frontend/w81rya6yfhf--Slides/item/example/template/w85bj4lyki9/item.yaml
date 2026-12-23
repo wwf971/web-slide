@@ -1,0 +1,30 @@
+itemId: w85bj4lyki9
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w85bj4lydio
+isDeleted: false
+isLocked: false
+timeCreated: 20261221_22345106+09
+versionList:
+  - versionId: w85bj4lydio
+    versionIdPrevList: []
+    time: 20261221_22345106+09
+    note: the example template jp-research written again (example-write.mjs)
+    size: 10374
+    hash: fa8e543e4a97291aada5953555301c93eff387d8
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261221_22345106+09
+    versionId: w85bj4lydio
+  - eventType: updateInPlace
+    time: 20261221_23184774+09
+    versionId: w85bj4lydio
+  - eventType: updateInPlace
+    time: 20261221_23232230+09
+    versionId: w85bj4lydio

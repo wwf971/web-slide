@@ -1,0 +1,79 @@
+# The types of the package slide (react-doc: main/doc_page_impl_type.md#declaring-a-type): every doc page
+# of a workspace importing the package has them. design: doc/README.md
+typeList:
+  # the decks and the page templates of a person, and those the app brings (doc/slide-deck.md): one data
+  # item a deck, one a page template; the app is the portal of an object of this type
+  - id: slide.library
+    label: Slides
+    description: decks of slides drawn with the card diagram framework, and the page templates pages are made from
+    icon: presentation
+    kindList:
+      # a deck (comp-mdx/deck/slide-deck.js): a document of scenes of the card diagram framework, every
+      # page a scene with a path, with one mapping of its own, slide. registered as slide.library.deck
+      - id: deck
+        label: Deck
+        description: a deck of slides, a document of scenes whose pages have one shape
+        content:
+          form: data
+          langList: [yaml]
+          schema:
+            type: object
+            required: [version, sceneList]
+            properties:
+              version: { type: integer }
+              title: { type: string }
+              # what a deck adds to a document of scenes: the shape of its pages, how they are numbered,
+              # the words of its sections
+              slide:
+                type: object
+                properties:
+                  formatVersion: { type: integer }
+                  aspect: { type: string }
+                  pageWidth: { type: number }
+                  numbering: { type: object }
+                  sectionList: { type: array, items: { type: object, required: [path], properties: { path: { type: string }, label: { type: string } } } }
+              sceneList:
+                type: array
+                items:
+                  type: object
+                  required: [path]
+                  properties:
+                    path: { type: string }
+                    label: { type: string }
+        groupPath: deck
+      # Legacy scene or independent page and object snapshots (slide-template.js)
+      - id: template
+        label: Template
+        description: pages and objects to reuse in a deck
+        content:
+          form: data
+          langList: [yaml]
+          schema:
+            type: object
+            properties:
+              formatVersion: { type: integer }
+              label: { type: string }
+              description: { type: string }
+              aspect: { type: string }
+              pageWidth: { type: number }
+              folder: { type: string }
+              pageList: { type: array, items: { type: object, required: [diagram] } }
+              objects: { type: object, required: [nodes] }
+              scene: { type: object, required: [diagram], properties: { label: { type: string }, diagram: { type: object } } }
+        groupPath: template
+    # where they lie (doc/slide-deck.md#partitions): what the app brings, tracked; a person's own decks and
+    # templates, and what is tried out, each kept out of git with its item list. real is the one a page
+    # binds to a storage point to keep the decks of whoever is signed in (the page of the product Slide:
+    # script-page/product-page.mjs)
+    partitionList:
+      - { id: example, label: Examples, description: the decks and the page templates the app brings, isDefault: true }
+      - { id: real, label: My decks, description: "your own decks and page templates, kept out of git", isGitIgnored: true }
+      - { id: playground, label: Playground, description: "what is tried out, kept out of git", isGitIgnored: true }
+    # the app: one portal in the whole window (doc/slide-portal.md), its places in the address
+    portalList:
+      - id: studio
+        label: Slides
+        description: the decks of a person, an editor with a resource tree and an edit panel, a play mode, page templates, an assistant
+        color: "#1d4ed8"
+        comp: SlidePortal
+        deviceList: [browser, desktop]

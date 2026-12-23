@@ -1,0 +1,33 @@
+itemId: w85bj4mt6wh
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w85bj4muclh
+isDeleted: false
+isLocked: false
+timeCreated: 20261221_22345109+09
+versionList:
+  - versionId: w85bj4muclh
+    versionIdPrevList: []
+    time: 20261221_22345109+09
+    note: the example template jp-practice written again (example-write.mjs)
+    size: 43403
+    hash: 21114b2a51c3bff60e470ec51c7543a9f91eccdc
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261221_22345109+09
+    versionId: w85bj4muclh
+  - eventType: updateInPlace
+    time: 20261221_23184783+09
+    versionId: w85bj4muclh
+  - eventType: updateInPlace
+    time: 20261221_23232232+09
+    versionId: w85bj4muclh
+  - eventType: updateInPlace
+    time: 20261222_00311942+09
+    versionId: w85bj4muclh

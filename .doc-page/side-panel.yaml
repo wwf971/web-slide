@@ -1,0 +1,16 @@
+# The side panel of the package's doc page: its design documents.
+sidePanelById:
+  main:
+    tree:
+      - id: slide
+        text: slide
+        doc: ~slide/doc/README.md
+        defaultOpen: true
+        children:
+          - doc: ~slide/doc/slide-deck.md
+          - doc: ~slide/doc/slide-kind.md
+          - doc: ~slide/doc/slide-portal.md
+          - doc: ~slide/doc/slide-play.md
+          - doc: ~slide/doc/slide-export.md
+          - doc: ~slide/doc/slide-assistant.md
+          - doc: ~slide/doc/slide-product.md

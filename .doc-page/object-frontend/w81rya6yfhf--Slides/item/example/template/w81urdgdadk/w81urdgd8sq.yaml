@@ -1,0 +1,42 @@
+# A page template of the app Slides (kind template): a page kept to make pages of any deck from.
+# In the editor: New page from a template. Its words are placeholders, typed over where they stand.
+# Written into the object of the app by script-page/example-write.mjs.
+formatVersion: 1
+folder: Visual
+label: Code
+description: 'A code block as in a document (a card holding the component Code), drawn larger by its scale, with what it does beside it.'
+aspect: '16:9'
+pageWidth: 1280
+scene:
+  label: Code
+  diagram:
+    nodes:
+      - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+      - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Title of the code, textPx: 40, weight: bold }, handles: [] }
+      - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+      - id: code-card
+        renderer: { type: card-comp }
+        position: { x: 80, y: 168 }
+        size: { width: 600, height: auto }
+        scale: 1.5
+        data:
+          comp: Code
+          lang: python
+          raw: |
+            def greet(name):
+                """Say hello to somebody."""
+                return f"Hello, {name}!"
+
+
+            print(greet("world"))
+          props: { title: greet.py }
+        handles: []
+      - { id: head, renderer: { type: text }, position: { x: 744, y: 168 }, size: { width: 456, height: auto }, data: { text: What it does, textPx: 28, weight: bold }, handles: [] }
+      - { id: point-dot-1, renderer: { type: shape }, position: { x: 744, y: 233 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+      - { id: point-1, renderer: { type: text }, position: { x: 774, y: 224 }, size: { width: 426, height: auto }, data: { text: The line that matters, textPx: 22 }, handles: [] }
+      - { id: point-dot-2, renderer: { type: shape }, position: { x: 744, y: 280 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+      - { id: point-2, renderer: { type: text }, position: { x: 774, y: 271 }, size: { width: 426, height: auto }, data: { text: 'What goes in, what comes out', textPx: 22 }, handles: [] }
+      - { id: point-dot-3, renderer: { type: shape }, position: { x: 744, y: 327 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+      - { id: point-3, renderer: { type: text }, position: { x: 774, y: 318 }, size: { width: 426, height: auto }, data: { text: What to try next, textPx: 22 }, handles: [] }
+      - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+      - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }

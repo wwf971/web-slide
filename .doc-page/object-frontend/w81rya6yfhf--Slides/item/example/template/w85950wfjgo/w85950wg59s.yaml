@@ -1,0 +1,1157 @@
+{
+  "formatVersion": 2,
+  "label": "Team and robot",
+  "description": "",
+  "folder": "Library/Kits",
+  "aspect": "16:9",
+  "pageWidth": 1280,
+  "pageList": [
+    {
+      "path": "/team",
+      "label": "Three roles",
+      "isTitleHidden": true,
+      "slide": {
+        "note": "In Structure, expand a role and save its icon group as a template. The head, shoulders, laptop and robot parts are editable shapes."
+      },
+      "diagram": {
+        "nodes": [
+          {
+            "id": "page",
+            "renderer": {
+              "type": "scene-box"
+            },
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "width": 1280,
+              "height": 720
+            },
+            "isPositionLocked": true,
+            "data": {
+              "name": "Page",
+              "ratio": "16:9"
+            },
+            "handles": []
+          },
+          {
+            "id": "edition",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 52,
+              "y": 38
+            },
+            "size": {
+              "width": 460,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "LIBRARY   /   DESIGN NOTES",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 49,
+              "y": 91
+            },
+            "size": {
+              "width": 1180,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Who tests the hold button?",
+              "textPx": 52,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "heading",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "Heading"
+            },
+            "group": {
+              "nodeIdList": [
+                "edition",
+                "title"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "user-tile",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 52,
+              "y": 202
+            },
+            "size": {
+              "width": 426,
+              "height": 460
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  99.765,
+                  0
+                ],
+                [
+                  83.065,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "user-2",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "User icon"
+            },
+            "group": {
+              "nodeIdList": [
+                "user-2-head",
+                "user-2-shoulders"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "user-2-head",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 205,
+              "y": 279
+            },
+            "size": {
+              "width": 84,
+              "height": 84
+            },
+            "depth": 1,
+            "style": {
+              "fill": "#393651",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "ellipse",
+              "strokeWidth": 0
+            },
+            "handles": []
+          },
+          {
+            "id": "user-2-shoulders",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 165,
+              "y": 379
+            },
+            "size": {
+              "width": 164,
+              "height": 66
+            },
+            "depth": 1,
+            "style": {
+              "fill": "#393651",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  100
+                ],
+                [
+                  0,
+                  63.636
+                ],
+                [
+                  19.512,
+                  0
+                ],
+                [
+                  80.488,
+                  0
+                ],
+                [
+                  100,
+                  63.636
+                ],
+                [
+                  100,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "user-name",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 93,
+              "y": 480
+            },
+            "size": {
+              "width": 308,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "User",
+              "textPx": 34,
+              "weight": "bold",
+              "align": "center",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "user-task",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 87,
+              "y": 542
+            },
+            "size": {
+              "width": 320,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Taps “Hold” for the\nlast available copy.",
+              "textPx": 23,
+              "weight": "normal",
+              "align": "center",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "user-role",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "User role"
+            },
+            "group": {
+              "nodeIdList": [
+                "user-tile",
+                "user-2",
+                "user-name",
+                "user-task"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "developer-tile",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 417,
+              "y": 202
+            },
+            "size": {
+              "width": 439,
+              "height": 460
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  16.434,
+                  0
+                ],
+                [
+                  83.566,
+                  0
+                ],
+                [
+                  99.772,
+                  100
+                ],
+                [
+                  0.228,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "developer-2",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "Developer icon"
+            },
+            "group": {
+              "nodeIdList": [
+                "developer-2-head",
+                "developer-2-shoulders",
+                "developer-2-computer",
+                "developer-2-key",
+                "developer-2-base"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "developer-2-head",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 598,
+              "y": 279
+            },
+            "size": {
+              "width": 84,
+              "height": 84
+            },
+            "depth": 1,
+            "style": {
+              "fill": "#393651",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "ellipse",
+              "strokeWidth": 0
+            },
+            "handles": []
+          },
+          {
+            "id": "developer-2-shoulders",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 558,
+              "y": 379
+            },
+            "size": {
+              "width": 164,
+              "height": 66
+            },
+            "depth": 1,
+            "style": {
+              "fill": "#393651",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  100
+                ],
+                [
+                  0,
+                  63.636
+                ],
+                [
+                  19.512,
+                  0
+                ],
+                [
+                  80.488,
+                  0
+                ],
+                [
+                  100,
+                  63.636
+                ],
+                [
+                  100,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "developer-2-computer",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 561,
+              "y": 369
+            },
+            "size": {
+              "width": 158,
+              "height": 68
+            },
+            "depth": 2,
+            "style": {
+              "fill": "#FFFFFF",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  90.506,
+                  100
+                ],
+                [
+                  9.494,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "developer-2-key",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 626,
+              "y": 390
+            },
+            "size": {
+              "width": 28,
+              "height": 28
+            },
+            "depth": 3,
+            "style": {
+              "fill": "#393651",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "diamond",
+              "strokeWidth": 0
+            },
+            "handles": []
+          },
+          {
+            "id": "developer-2-base",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 549,
+              "y": 444
+            },
+            "size": {
+              "width": 182,
+              "height": 13
+            },
+            "depth": 2,
+            "style": {
+              "fill": "#393651",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "rect",
+              "strokeWidth": 0,
+              "radius": 0
+            },
+            "handles": []
+          },
+          {
+            "id": "developer-name",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 486,
+              "y": 480
+            },
+            "size": {
+              "width": 308,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Developer",
+              "textPx": 34,
+              "weight": "bold",
+              "align": "center",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "developer-task",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 480,
+              "y": 542
+            },
+            "size": {
+              "width": 320,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Sets the rule for who\ngets the book.",
+              "textPx": 23,
+              "weight": "normal",
+              "align": "center",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "developer-role",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "Developer role"
+            },
+            "group": {
+              "nodeIdList": [
+                "developer-tile",
+                "developer-2",
+                "developer-name",
+                "developer-task"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "agent-tile",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 795,
+              "y": 202
+            },
+            "size": {
+              "width": 433,
+              "height": 460
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CBE9DEB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0.231,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  16.661,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "agent-2",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "AI agent icon"
+            },
+            "group": {
+              "nodeIdList": [
+                "agent-2-aerial",
+                "agent-2-signal",
+                "agent-2-ear-left",
+                "agent-2-ear-right",
+                "agent-2-head",
+                "agent-2-eye-left",
+                "agent-2-eye-right"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "agent-2-aerial",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 1027,
+              "y": 301
+            },
+            "size": {
+              "width": 12,
+              "height": 40
+            },
+            "depth": 1,
+            "style": {
+              "fill": "#393651",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "rect",
+              "strokeWidth": 0,
+              "radius": 0
+            },
+            "handles": []
+          },
+          {
+            "id": "agent-2-signal",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 1016,
+              "y": 277
+            },
+            "size": {
+              "width": 34,
+              "height": 34
+            },
+            "depth": 1,
+            "style": {
+              "fill": "#393651",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "diamond",
+              "strokeWidth": 0
+            },
+            "handles": []
+          },
+          {
+            "id": "agent-2-ear-left",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 939,
+              "y": 359
+            },
+            "size": {
+              "width": 18,
+              "height": 38
+            },
+            "depth": 1,
+            "style": {
+              "fill": "#393651",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "rect",
+              "strokeWidth": 0,
+              "radius": 0
+            },
+            "handles": []
+          },
+          {
+            "id": "agent-2-ear-right",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 1109,
+              "y": 359
+            },
+            "size": {
+              "width": 18,
+              "height": 38
+            },
+            "depth": 1,
+            "style": {
+              "fill": "#393651",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "rect",
+              "strokeWidth": 0,
+              "radius": 0
+            },
+            "handles": []
+          },
+          {
+            "id": "agent-2-head",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 964,
+              "y": 327
+            },
+            "size": {
+              "width": 138,
+              "height": 108
+            },
+            "depth": 1,
+            "style": {
+              "fill": "#393651",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  13.768,
+                  0
+                ],
+                [
+                  86.232,
+                  0
+                ],
+                [
+                  100,
+                  17.593
+                ],
+                [
+                  100,
+                  82.407
+                ],
+                [
+                  86.232,
+                  100
+                ],
+                [
+                  13.768,
+                  100
+                ],
+                [
+                  0,
+                  82.407
+                ],
+                [
+                  0,
+                  17.593
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "agent-2-eye-left",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 997,
+              "y": 361
+            },
+            "size": {
+              "width": 21,
+              "height": 37
+            },
+            "depth": 2,
+            "style": {
+              "fill": "#FFF2CF",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "rect",
+              "strokeWidth": 0,
+              "radius": 0
+            },
+            "handles": []
+          },
+          {
+            "id": "agent-2-eye-right",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 1048,
+              "y": 361
+            },
+            "size": {
+              "width": 21,
+              "height": 37
+            },
+            "depth": 2,
+            "style": {
+              "fill": "#FFF2CF",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "rect",
+              "strokeWidth": 0,
+              "radius": 0
+            },
+            "handles": []
+          },
+          {
+            "id": "agent-name",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 879,
+              "y": 480
+            },
+            "size": {
+              "width": 308,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "AI agent",
+              "textPx": 34,
+              "weight": "bold",
+              "align": "center",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "agent-task",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 873,
+              "y": 542
+            },
+            "size": {
+              "width": 320,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Simulates two readers\ntapping at once.",
+              "textPx": 23,
+              "weight": "normal",
+              "align": "center",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "agent-role",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "AI agent role"
+            },
+            "group": {
+              "nodeIdList": [
+                "agent-tile",
+                "agent-2",
+                "agent-name",
+                "agent-task"
+              ]
+            },
+            "handles": []
+          }
+        ]
+      }
+    }
+  ],
+  "objects": {
+    "nodes": [
+      {
+        "id": "agent-2",
+        "renderer": {
+          "type": "group"
+        },
+        "data": {
+          "name": "AI agent icon"
+        },
+        "group": {
+          "nodeIdList": [
+            "agent-2-aerial",
+            "agent-2-signal",
+            "agent-2-ear-left",
+            "agent-2-ear-right",
+            "agent-2-head",
+            "agent-2-eye-left",
+            "agent-2-eye-right"
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-aerial",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 1027,
+          "y": 301
+        },
+        "size": {
+          "width": 12,
+          "height": 40
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "rect",
+          "strokeWidth": 0,
+          "radius": 0
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-signal",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 1016,
+          "y": 277
+        },
+        "size": {
+          "width": 34,
+          "height": 34
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "diamond",
+          "strokeWidth": 0
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-ear-left",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 939,
+          "y": 359
+        },
+        "size": {
+          "width": 18,
+          "height": 38
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "rect",
+          "strokeWidth": 0,
+          "radius": 0
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-ear-right",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 1109,
+          "y": 359
+        },
+        "size": {
+          "width": 18,
+          "height": 38
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "rect",
+          "strokeWidth": 0,
+          "radius": 0
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-head",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 964,
+          "y": 327
+        },
+        "size": {
+          "width": 138,
+          "height": 108
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              13.768,
+              0
+            ],
+            [
+              86.232,
+              0
+            ],
+            [
+              100,
+              17.593
+            ],
+            [
+              100,
+              82.407
+            ],
+            [
+              86.232,
+              100
+            ],
+            [
+              13.768,
+              100
+            ],
+            [
+              0,
+              82.407
+            ],
+            [
+              0,
+              17.593
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-eye-left",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 997,
+          "y": 361
+        },
+        "size": {
+          "width": 21,
+          "height": 37
+        },
+        "depth": 2,
+        "style": {
+          "fill": "#FFF2CF",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "rect",
+          "strokeWidth": 0,
+          "radius": 0
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-eye-right",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 1048,
+          "y": 361
+        },
+        "size": {
+          "width": 21,
+          "height": 37
+        },
+        "depth": 2,
+        "style": {
+          "fill": "#FFF2CF",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "rect",
+          "strokeWidth": 0,
+          "radius": 0
+        },
+        "handles": []
+      }
+    ],
+    "connections": []
+  }
+}

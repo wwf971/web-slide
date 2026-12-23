@@ -1,0 +1,5 @@
+# The order the app lists its examples in: the order their items are made in, which is this one
+# (script-page/example-write.mjs; a file named here is made before one that is not; --force makes them all
+# again, in this order). A key is the base name of a file of example/deck/ or example/template/.
+deck: [tour, self-introduction, project-talk, last-copy, self-jp]
+template: [title, section, bullets, two-column, picture, big-number, quote, table, code, timeline, contents, closing, icon-user, icon-developer, icon-agent, open-book, paper-flight, two-outcomes, team-kit, jp-education, jp-skills, jp-research, jp-undergraduate, jp-graduate, jp-practice, jp-hobby]

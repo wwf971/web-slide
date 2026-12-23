@@ -1,0 +1,46 @@
+/* the cards of the slide series (slide-kind.jsx): each fills its node; the face is the page's */
+.slide-kind { box-sizing: border-box; width: 100%; height: 100%; margin: 0; padding: 0; font-family: inherit; color: inherit; line-height: 1.3; }
+.slide-kind-ghost { opacity: 0.4; font-style: italic; }
+.slide-kind [role='button'] { font: inherit; color: inherit; cursor: pointer; user-select: none; }
+
+.slide-number { display: flex; align-items: center; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.slide-number[data-align='left'] { justify-content: flex-start; }
+.slide-number[data-align='center'] { justify-content: center; }
+.slide-number[data-align='right'] { justify-content: flex-end; }
+
+.slide-path { display: flex; align-items: center; gap: 0.15em; white-space: nowrap; overflow: hidden; }
+.slide-path-segment { display: inline-flex; align-items: center; gap: 0.15em; min-width: 0; }
+.slide-path-separator { flex: none; opacity: 0.45; }
+.slide-path-word { overflow: hidden; text-overflow: ellipsis; padding: 0.08em 0.35em; border-radius: 0.3em; opacity: 0.7; }
+.slide-path-word.is-current { opacity: 1; font-weight: 600; }
+.slide-kind .slide-path-word.is-link:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+
+.slide-nav { display: inline-flex; align-items: center; gap: 0.25rem; width: max-content; }
+.slide-kind .slide-nav-button { display: inline-grid; place-items: center; padding: 0.3rem; border-radius: 999px; opacity: 0.75; }
+.slide-kind .slide-nav-button:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+.slide-kind .slide-nav-button[aria-disabled] { opacity: 0.25; cursor: default; background: none; }
+
+.slide-progress { position: relative; --slide-progress-color: #2563eb; background: color-mix(in srgb, var(--slide-progress-color) 16%, transparent); overflow: hidden; }
+.slide-progress-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--slide-progress-color); }
+.slide-progress-mark { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: color-mix(in srgb, var(--slide-progress-color) 55%, #fff); }
+
+.slide-toc { list-style: none; display: flex; flex-direction: column; gap: 0.35em; overflow: hidden; }
+.slide-toc-row { display: flex; align-items: baseline; gap: 0.6em; padding: 0.15em 0.5em; border-left: 0.18em solid transparent; opacity: 0.6; }
+.slide-toc-row[data-switch-link] { cursor: pointer; }
+.slide-toc-row[data-switch-link]:hover { opacity: 0.9; }
+.slide-toc-row.is-current { opacity: 1; font-weight: 600; border-left-color: currentColor; }
+.slide-toc-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slide-toc-number { flex: none; font-variant-numeric: tabular-nums; opacity: 0.7; font-size: 0.8em; }
+
+.slide-state { display: flex; align-items: center; gap: 0.35em; flex-wrap: nowrap; overflow: hidden; }
+.slide-kind .slide-state-button { display: inline-flex; align-items: center; gap: 0.3em; padding: 0.2em 0.7em; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); white-space: nowrap; opacity: 0.8; }
+.slide-kind .slide-state-button:hover { opacity: 1; background: color-mix(in srgb, currentColor 10%, transparent); }
+.slide-kind .slide-state-button[aria-pressed='true'] { opacity: 1; background: color-mix(in srgb, currentColor 16%, transparent); border-color: currentColor; font-weight: 600; }
+
+.slide-citations { color: #51506c; overflow: hidden; }
+.slide-citations[data-editing][data-overflow] { box-shadow: inset 0 -3px #d75053; }
+.slide-source { display: flex; align-items: baseline; gap: .6em; line-height: 1.32; overflow-wrap: anywhere; }
+.slide-source + .slide-source { margin-top: .22em; }
+.slide-source strong { min-width: 1.5em; flex: none; font-variant-numeric: tabular-nums; }
+.slide-source a { color: inherit; text-decoration: underline; text-decoration-color: #c1c2cf; text-underline-offset: .15em; }
+.slide-source a:hover { color: #41329e; }

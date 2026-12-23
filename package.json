@@ -1,0 +1,10 @@
+{
+  "name": "@wwf971/react-doc-package-slide",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A react-doc package (doc-package.yaml is its config). Not an npm package; this file marks its .js modules as ES modules for node (tests).",
+  "scripts": {
+    "test": "node --test comp-mdx/deck/slide-deck.test.js comp-mdx/deck/slide-build.test.js comp-mdx/deck/slide-output.test.js comp-mdx/assistant/slide-assistant.test.js comp-mdx/i18n/slide-i18n.test.js comp-mdx/portal/slide-library.test.js"
+  }
+}

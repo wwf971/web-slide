@@ -1,0 +1,680 @@
+{
+  "formatVersion": 2,
+  "label": "学歴",
+  "description": "",
+  "folder": "self-jp",
+  "aspect": "16:9",
+  "pageWidth": 1280,
+  "pageList": [
+    {
+      "path": "/self-jp/education",
+      "label": "学歴",
+      "isTitleHidden": true,
+      "slide": {
+        "note": "架空の自己紹介例です。ご自身の経歴や体験に合わせて書き換えてください。"
+      },
+      "diagram": {
+        "nodes": [
+          {
+            "id": "page",
+            "renderer": {
+              "type": "scene-box"
+            },
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "width": 1280,
+              "height": 720
+            },
+            "isPositionLocked": true,
+            "data": {
+              "name": "Page",
+              "ratio": "16:9"
+            },
+            "handles": []
+          },
+          {
+            "id": "start",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 71,
+              "y": 53
+            },
+            "size": {
+              "width": 18,
+              "height": 30
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  2
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "category",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 104,
+              "y": 52
+            },
+            "size": {
+              "width": 690,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "自己紹介　 /　 学歴",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 65,
+              "y": 108
+            },
+            "size": {
+              "width": 1170,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "地理学から、情報デザインへ",
+              "textPx": 48,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "folio",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 998,
+              "y": 52
+            },
+            "size": {
+              "width": 201,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "01   /   07",
+              "textPx": 20,
+              "weight": "bold",
+              "align": "right",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "heading",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "見出し"
+            },
+            "group": {
+              "nodeIdList": [
+                "start",
+                "category",
+                "title",
+                "folio"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "rule",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 100,
+              "y": 339
+            },
+            "size": {
+              "width": 1076,
+              "height": 12
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#C8C8DA",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "point-0",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 92,
+              "y": 309
+            },
+            "size": {
+              "width": 44,
+              "height": 72
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  1.111
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98.889
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "year-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 92,
+              "y": 235
+            },
+            "size": {
+              "width": 250,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "2017",
+              "textPx": 40,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "name-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 92,
+              "y": 394
+            },
+            "size": {
+              "width": 355,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "高校卒業",
+              "textPx": 32,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "body-0",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 92,
+              "y": 460
+            },
+            "size": {
+              "width": 365,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "地理の授業で、古い地図と\n今の街を見比べる。",
+              "textPx": 25,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "step-0",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "高校卒業"
+            },
+            "group": {
+              "nodeIdList": [
+                "point-0",
+                "year-0",
+                "name-0",
+                "body-0"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "point-1",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 473,
+              "y": 309
+            },
+            "size": {
+              "width": 44,
+              "height": 72
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  1.111
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98.889
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "year-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 473,
+              "y": 235
+            },
+            "size": {
+              "width": 250,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "2021",
+              "textPx": 40,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "name-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 473,
+              "y": 394
+            },
+            "size": {
+              "width": 355,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "地理学科を卒業",
+              "textPx": 32,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "body-1",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 473,
+              "y": 460
+            },
+            "size": {
+              "width": 365,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "商店街を歩いて調査し、\n人の流れを地図にする。",
+              "textPx": 25,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "step-1",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "地理学科を卒業"
+            },
+            "group": {
+              "nodeIdList": [
+                "point-1",
+                "year-1",
+                "name-1",
+                "body-1"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "point-2",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 854,
+              "y": 309
+            },
+            "size": {
+              "width": 44,
+              "height": 72
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CBE9DEB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  50,
+                  1.111
+                ],
+                [
+                  100,
+                  50
+                ],
+                [
+                  50,
+                  98.889
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "year-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 854,
+              "y": 235
+            },
+            "size": {
+              "width": 250,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "2023",
+              "textPx": 40,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "name-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 854,
+              "y": 394
+            },
+            "size": {
+              "width": 355,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "修士課程を修了",
+              "textPx": 32,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "body-2",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 854,
+              "y": 460
+            },
+            "size": {
+              "width": 365,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "情報デザインを専攻し、\n読みやすい地図を研究。",
+              "textPx": 25,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "step-2",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "修士課程を修了"
+            },
+            "group": {
+              "nodeIdList": [
+                "point-2",
+                "year-2",
+                "name-2",
+                "body-2"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "timeline",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "学びの歩み"
+            },
+            "group": {
+              "nodeIdList": [
+                "rule",
+                "step-0",
+                "step-1",
+                "step-2"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "interests-title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 91,
+              "y": 587
+            },
+            "size": {
+              "width": 233,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "関心のある分野",
+              "textPx": 21,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#63637E"
+            },
+            "handles": []
+          },
+          {
+            "id": "interests-list",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 330,
+              "y": 587
+            },
+            "size": {
+              "width": 881,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "歩行者の経路選択　 /　 地理情報システム（GIS）　 /　 視覚伝達デザイン",
+              "textPx": 21,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "interests",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "研究の軸"
+            },
+            "group": {
+              "nodeIdList": [
+                "interests-title",
+                "interests-list"
+              ]
+            },
+            "handles": []
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# These files come from the icon factory (@icon-factory/README.md) and are written by it: a change
+# of the icon is made there, then given out again (icon_factory.py distribute).
+icon: slide
+version: v01_20261222_1130+09
+set: web
+hashByFile:
+  favicon.svg: 386f62a19d1590a6
+  favicon.ico: 1853d95b7177b092
+  apple-touch-icon.png: 49b400297d61d2ea

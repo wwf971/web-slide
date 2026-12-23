@@ -1,0 +1,16 @@
+# The config of the package "slide" (react-doc: main/doc_page_impl_package.md).
+# Its name and place are fixed: doc-package.yaml at the root of the package; every key is required.
+# design: doc/README.md
+name: slide
+description: >-
+  Decks of slides drawn with the card diagram framework: every page a scene with a path, the states of a
+  page below it, edited with a resource tree and an edit panel, played in the whole window, kept as page
+  templates, made with an assistant, taken away as a PDF or as one html file.
+# the packages this one needs, by name:
+#   cloud-dev-vis   the card diagram framework: its base series, the switch layer (scenes by path), the visual
+#                   editor, scenes as pages (a PDF, one html file)
+#   ai-utils        the assistant of the editor: its panel, its dock, its conversations, the loop running
+#                   its tools, a picture of the page
+packageDependList:
+  - name: cloud-dev-vis
+  - name: ai-utils

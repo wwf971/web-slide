@@ -1,0 +1,33 @@
+# A page template of the app Slides (kind template): a page kept to make pages of any deck from.
+# In the editor: New page from a template. Its words are placeholders, typed over where they stand.
+# Written into the object of the app by script-page/example-write.mjs.
+formatVersion: 1
+folder: Visual
+label: Two columns
+description: 'Two lists side by side under one title: before and after, ours and theirs, problem and answer.'
+aspect: '16:9'
+pageWidth: 1280
+scene:
+  label: Two columns
+  diagram:
+    nodes:
+      - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+      - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Title of the page, textPx: 40, weight: bold }, handles: [] }
+      - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+      - { id: left-head, renderer: { type: text }, position: { x: 80, y: 168 }, size: { width: 520, height: auto }, data: { text: On the one side, textPx: 28, weight: bold }, handles: [] }
+      - { id: left-dot-1, renderer: { type: shape }, position: { x: 80, y: 233 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+      - { id: left-1, renderer: { type: text }, position: { x: 110, y: 224 }, size: { width: 490, height: auto }, data: { text: A first point, textPx: 22 }, handles: [] }
+      - { id: left-dot-2, renderer: { type: shape }, position: { x: 80, y: 280 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+      - { id: left-2, renderer: { type: text }, position: { x: 110, y: 271 }, size: { width: 490, height: auto }, data: { text: A second point, textPx: 22 }, handles: [] }
+      - { id: left-dot-3, renderer: { type: shape }, position: { x: 80, y: 327 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+      - { id: left-3, renderer: { type: text }, position: { x: 110, y: 318 }, size: { width: 490, height: auto }, data: { text: A third point, textPx: 22 }, handles: [] }
+      - { id: divider, renderer: { type: shape }, position: { x: 640, y: 168 }, size: { width: 12, height: 420 }, style: { fill: none, stroke: slate }, data: { shape: rect, radius: 0, sideList: [left], strokeWidth: 1 }, handles: [] }
+      - { id: right-head, renderer: { type: text }, position: { x: 680, y: 168 }, size: { width: 520, height: auto }, data: { text: On the other side, textPx: 28, weight: bold }, handles: [] }
+      - { id: right-dot-1, renderer: { type: shape }, position: { x: 680, y: 233 }, size: { width: 12, height: 12 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+      - { id: right-1, renderer: { type: text }, position: { x: 710, y: 224 }, size: { width: 490, height: auto }, data: { text: Its counterpart, textPx: 22 }, handles: [] }
+      - { id: right-dot-2, renderer: { type: shape }, position: { x: 680, y: 280 }, size: { width: 12, height: 12 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+      - { id: right-2, renderer: { type: text }, position: { x: 710, y: 271 }, size: { width: 490, height: auto }, data: { text: A second counterpart, textPx: 22 }, handles: [] }
+      - { id: right-dot-3, renderer: { type: shape }, position: { x: 680, y: 327 }, size: { width: 12, height: 12 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+      - { id: right-3, renderer: { type: text }, position: { x: 710, y: 318 }, size: { width: 490, height: auto }, data: { text: A third counterpart, textPx: 22 }, handles: [] }
+      - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+      - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }

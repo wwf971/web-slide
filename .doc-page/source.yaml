@@ -1,0 +1,26 @@
+# The documents of the package are in doc/; the root is the package folder, as a doc page's is, so that
+# .doc-page/object-frontend is named by it.
+rules:
+  - action: addFolder
+    alias: slide
+    path: ..
+    collect: recursive
+    exclude:
+      - doc-package.yaml
+      - type.yaml
+      - package.json
+      - .gitignore
+      - .DS_Store
+      # the repository's README, for GitHub; the package's own is doc/README.md
+      - /README.md
+      # the examples of the app as they are written (script-page/example-write.mjs makes items of them)
+      - example/
+      - script-page/
+      - generated/
+      - node_modules/
+      # the product Slide: what it is, what is of one deployment, the id its page keeps
+      - product.yaml
+      - product.0.yaml
+      - page-id.yaml
+      # what this repository held before the package (legacy/README.md)
+      - legacy/

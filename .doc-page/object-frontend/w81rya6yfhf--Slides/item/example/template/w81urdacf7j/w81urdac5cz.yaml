@@ -1,0 +1,22 @@
+# A page template of the app Slides (kind template): a page kept to make pages of any deck from.
+# In the editor: New page from a template. Its words are placeholders, typed over where they stand.
+# Written into the object of the app by script-page/example-write.mjs.
+formatVersion: 1
+folder: Visual
+label: Section header
+description: 'The first page of a section: its number, its title, a line on what it covers, and the pages of the section listed by themselves.'
+aspect: '16:9'
+pageWidth: 1280
+scene:
+  label: Section header
+  diagram:
+    nodes:
+      - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+      - { id: section-number, renderer: { type: slide-number }, position: { x: 80, y: 176 }, size: { width: 360, height: 150 }, data: { format: '{section:02}', align: left, textPx: 120, textColor: '#2563eb' }, handles: [] }
+      - { id: title, renderer: { type: text }, position: { x: 80, y: 350 }, size: { width: 600, height: auto }, data: { text: Title of the section, textPx: 52, weight: bold }, handles: [] }
+      - { id: summary, renderer: { type: text }, position: { x: 80, y: 428 }, size: { width: 600, height: auto }, data: { text: One line on what this section covers., textPx: 24, tone: slate }, handles: [] }
+      - { id: toc-rule, renderer: { type: shape }, position: { x: 760, y: 196 }, size: { width: 440, height: 12 }, style: { fill: none, stroke: slate }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 1 }, handles: [] }
+      - { id: toc-label, renderer: { type: text }, position: { x: 760, y: 212 }, size: { width: 440, height: auto }, data: { text: In this section, textPx: 18, weight: bold, tone: slate }, handles: [] }
+      - { id: toc, renderer: { type: slide-toc }, position: { x: 760, y: 252 }, size: { width: 440, height: 330 }, data: { scope: section, textPx: 24 }, handles: [] }
+      - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+      - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }

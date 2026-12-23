@@ -1,0 +1,104 @@
+{
+  "formatVersion": 2,
+  "label": "User icon",
+  "description": "",
+  "folder": "Library/Icons",
+  "aspect": "16:9",
+  "pageWidth": 1280,
+  "pageList": [],
+  "objects": {
+    "nodes": [
+      {
+        "id": "user-2",
+        "renderer": {
+          "type": "group"
+        },
+        "data": {
+          "name": "User icon"
+        },
+        "group": {
+          "nodeIdList": [
+            "user-2-head",
+            "user-2-shoulders"
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "user-2-head",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 205,
+          "y": 279
+        },
+        "size": {
+          "width": 84,
+          "height": 84
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "ellipse",
+          "strokeWidth": 0
+        },
+        "handles": []
+      },
+      {
+        "id": "user-2-shoulders",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 165,
+          "y": 379
+        },
+        "size": {
+          "width": 164,
+          "height": 66
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              0,
+              100
+            ],
+            [
+              0,
+              63.636
+            ],
+            [
+              19.512,
+              0
+            ],
+            [
+              80.488,
+              0
+            ],
+            [
+              100,
+              63.636
+            ],
+            [
+              100,
+              100
+            ]
+          ]
+        },
+        "handles": []
+      }
+    ],
+    "connections": []
+  }
+}

@@ -1,0 +1,30 @@
+itemId: w81urd6ywxg
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w81urd6yy13
+isDeleted: false
+isLocked: false
+timeCreated: 20261220_05081692+09
+versionList:
+  - versionId: w81urd6yy13
+    versionIdPrevList: []
+    time: 20261220_05081692+09
+    note: the example deck self-introduction written again (example-write.mjs)
+    size: 45367
+    hash: 99f6dceb6797dfe82f81d64851371112b8cb3b3a
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261220_05081692+09
+    versionId: w81urd6yy13
+  - eventType: updateInPlace
+    time: 20261220_23310929+09
+    versionId: w81urd6yy13
+  - eventType: updateInPlace
+    time: 20261221_21103757+09
+    versionId: w81urd6yy13

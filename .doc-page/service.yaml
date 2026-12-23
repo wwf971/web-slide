@@ -1,0 +1,23 @@
+# The services this doc page relies on (react-doc: main/doc_page_impl_service_dashboard.md#service-backends-of-a-page).
+#
+# The assistant of the app (doc/slide-assistant.md) talks to a language model through the service template
+# "conversation" of a backend service subsystem, where the page reaches one. The page works without it: the
+# requirement is optional, and a page served without the type of the backend below asks the model itself,
+# with a key of the reader's own (doc/slide-assistant.md#where-the-model-is-asked).
+#
+# The backend declared here is the one of this machine, for working on the package
+# (@aws_oa/_doc_page_conversation: python local_serve.py; launch-dev conversation-local, then launch-dev
+# slide-assistant). A page made for a deployment declares the backend of that deployment in its own
+# service.yaml instead (script-page/product-page.mjs). The type of the backend is brought by the package
+# remote-service of react-doc: a page served without that package (launch-dev slide) shows the backend as
+# "type missing", and its assistant asks the model from the page.
+backendList:
+  - id: desk
+    type: remote-service.subsystem
+    label: This machine
+    config: { url: "http://127.0.0.1:45221" }
+requireList:
+  - template: conversation
+    backend: desk
+    isRequired: false
+    note: "the assistant of the app (decks made and changed by talking)"

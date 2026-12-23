@@ -1,0 +1,317 @@
+# A project talk: an example deck of the app (kind deck), a technical talk of ten pages: the problem,
+# the approach with a diagram of cards and lines, the results with a table and one big number, a demo page
+# of links, the next steps. Start from a copy of it: the project, the people and the figures are invented.
+# The format of a deck: comp-mdx/deck/slide-deck.js. Written into the object of the app by
+# script-page/example-write.mjs.
+version: 1
+title: Making search feel instant
+featureList: [parametric-canvas]
+slide:
+  formatVersion: 1
+  aspect: '16:9'
+  pageWidth: 1280
+  numbering: { start: 1, format: '{page} / {pageCount}' }
+  sectionList:
+    - { path: /problem, label: The problem }
+    - { path: /approach, label: The approach }
+    - { path: /result, label: Results }
+    - { path: /next, label: Next }
+sceneList:
+
+  # ---- 1 · Cover
+  - path: /cover
+    label: Cover
+    isTitleHidden: true
+    slide:
+      number: { isCounted: false }
+      note: 'A sample talk: Example Library and its figures are invented.'
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [accent, title, subtitle] }, handles: [] }
+        - { id: set-speaker, renderer: { type: group }, data: { name: "Speaker" }, group: { nodeIdList: [who, when] }, handles: [] }
+        - { id: ground, renderer: { type: shape }, depth: -1, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, style: { fill: '#0f172a', stroke: none }, data: { shape: rect, radius: 0, strokeWidth: 0 }, handles: [] }
+        - { id: accent, renderer: { type: shape }, position: { x: 96, y: 250 }, size: { width: 72, height: 12 }, style: { fill: '#2dd4bf', stroke: none }, data: { shape: rect, radius: 6, strokeWidth: 0 }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 96, y: 286 }, size: { width: 1040, height: auto }, data: { text: Making search feel instant, textPx: 64, weight: bold, textColor: '#ffffff' }, handles: [] }
+        - { id: subtitle, renderer: { type: text }, position: { x: 96, y: 381 }, size: { width: 1040, height: auto }, data: { text: How the catalogue of Example Library went from 1.9 s to 0.3 s, textPx: 28, textColor: '#cbd5e1' }, handles: [] }
+        - { id: who, renderer: { type: text }, position: { x: 96, y: 612 }, size: { width: 760, height: auto }, data: { text: "Hanako Sato · Example Library Systems", textPx: 20, textColor: '#94a3b8' }, handles: [] }
+        - { id: when, renderer: { type: text }, position: { x: 884, y: 612 }, size: { width: 300, height: auto }, data: { text: 'Sample Tech Meetup, 2026', textPx: 20, align: right, textColor: '#94a3b8' }, handles: [] }
+        - { id: footer-progress, renderer: { type: slide-progress }, position: { x: 0, y: 714 }, size: { width: 1280, height: 6 }, data: { color: '#2dd4bf' }, handles: [] }
+
+  # ---- 2 · The problem
+  - path: /problem/context
+    label: The problem
+    isTitleHidden: true
+    slide:
+      note: 'Start with the visitor, not with the system.'
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-point-3, renderer: { type: group }, data: { name: "point 3" }, group: { nodeIdList: [point-dot-3, point-3] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2, set-point-3] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: A search people gave up on, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: lead, renderer: { type: text }, position: { x: 80, y: 168 }, size: { width: 1120, height: auto }, data: { text: 'The catalogue of Example Library: 2.4 million records, 30,000 searches a day.', textPx: 24, tone: slate }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 240 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 228 }, size: { width: 1090, height: auto }, data: { text: The median answer took 1.9 seconds. One search in ten took more than 5., textPx: 26 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 300 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 288 }, size: { width: 1090, height: auto }, data: { text: One visitor in four left before the results came., textPx: 26 }, handles: [] }
+        - { id: point-dot-3, renderer: { type: shape }, position: { x: 80, y: 360 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-3, renderer: { type: text }, position: { x: 110, y: 348 }, size: { width: 1090, height: auto }, data: { text: 'The same few thousand queries made up 40% of all searches.', textPx: 26 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 3 · Where the time went
+  - path: /problem/cause
+    label: Where the time went
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-parse, renderer: { type: group }, data: { name: "Parse" }, group: { nodeIdList: [part-parse, part-parse-name] }, handles: [] }
+        - { id: set-index-lookup, renderer: { type: group }, data: { name: "Index lookup" }, group: { nodeIdList: [part-lookup, part-lookup-name] }, handles: [] }
+        - { id: set-holdings-join, renderer: { type: group }, data: { name: "Holdings join" }, group: { nodeIdList: [part-join, part-join-name] }, handles: [] }
+        - { id: set-render, renderer: { type: group }, data: { name: "Render" }, group: { nodeIdList: [part-render, part-render-name] }, handles: [] }
+        - { id: set-search-time, renderer: { type: group }, data: { name: "Search time" }, group: { nodeIdList: [lead, set-parse, set-index-lookup, set-holdings-join, set-render] }, handles: [] }
+        - { id: set-finding, renderer: { type: group }, data: { name: "Finding" }, group: { nodeIdList: [panel-finding, finding-label, finding] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Where the time went, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: lead, renderer: { type: text }, position: { x: 80, y: 168 }, size: { width: 1120, height: auto }, data: { text: 'One search, 1.9 seconds, by what the server did:', textPx: 24, tone: slate }, handles: [] }
+        - { id: part-parse, renderer: { type: shape }, position: { x: 80, y: 252 }, size: { width: 59, height: 72 }, style: { fill: slate, stroke: slate }, data: { shape: rect, textPx: 22, radius: 0 }, handles: [] }
+        - { id: part-parse-name, renderer: { type: text }, position: { x: 80, y: 218 }, size: { width: 220, height: auto }, data: { text: "Parse · 0.1 s", textPx: 18, tone: slate }, handles: [] }
+        - { id: part-lookup, renderer: { type: shape }, position: { x: 139, y: 252 }, size: { width: 177, height: 72 }, style: { fill: blue, stroke: blue }, data: { shape: rect, text: '0.3 s', textPx: 22, radius: 0 }, handles: [] }
+        - { id: part-lookup-name, renderer: { type: text }, position: { x: 139, y: 338 }, size: { width: 177, height: auto }, data: { text: Look up the index, textPx: 18, align: center, tone: slate }, handles: [] }
+        - { id: part-join, renderer: { type: shape }, position: { x: 316, y: 252 }, size: { width: 766, height: 72 }, style: { fill: red, stroke: red }, data: { shape: rect, text: '1.3 s', textPx: 22, radius: 0 }, handles: [] }
+        - { id: part-join-name, renderer: { type: text }, position: { x: 316, y: 338 }, size: { width: 766, height: auto }, data: { text: Join with the holdings, textPx: 18, align: center, tone: slate }, handles: [] }
+        - { id: part-render, renderer: { type: shape }, position: { x: 1082, y: 252 }, size: { width: 118, height: 72 }, style: { fill: slate, stroke: slate }, data: { shape: rect, text: '0.2 s', textPx: 22, radius: 0 }, handles: [] }
+        - { id: part-render-name, renderer: { type: text }, position: { x: 1082, y: 338 }, size: { width: 118, height: auto }, data: { text: Render, textPx: 18, align: center, tone: slate }, handles: [] }
+        - { id: panel-finding, renderer: { type: shape }, position: { x: 80, y: 436 }, size: { width: 1120, height: 150 }, style: { fill: red, stroke: red }, data: { shape: rect, radius: 14, strokeWidth: 1 }, handles: [] }
+        - { id: finding-label, renderer: { type: text }, position: { x: 112, y: 458 }, size: { width: 400, height: auto }, data: { text: What it says, textPx: 16, weight: bold, tone: red }, handles: [] }
+        - { id: finding, renderer: { type: text }, position: { x: 112, y: 490 }, size: { width: 1056, height: auto }, data: { text: 'Two thirds of every search was one join, done again for every query, also for the ones asked a minute ago.', textPx: 26 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 4 · The idea
+  - path: /approach/idea
+    label: The idea
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-left-1, renderer: { type: group }, data: { name: "left 1" }, group: { nodeIdList: [left-dot-1, left-1] }, handles: [] }
+        - { id: set-left-2, renderer: { type: group }, data: { name: "left 2" }, group: { nodeIdList: [left-dot-2, left-2] }, handles: [] }
+        - { id: set-left-3, renderer: { type: group }, data: { name: "left 3" }, group: { nodeIdList: [left-dot-3, left-3] }, handles: [] }
+        - { id: set-left-column, renderer: { type: group }, data: { name: "Left column" }, group: { nodeIdList: [left-head, set-left-1, set-left-2, set-left-3] }, handles: [] }
+        - { id: set-right-1, renderer: { type: group }, data: { name: "right 1" }, group: { nodeIdList: [right-dot-1, right-1] }, handles: [] }
+        - { id: set-right-2, renderer: { type: group }, data: { name: "right 2" }, group: { nodeIdList: [right-dot-2, right-2] }, handles: [] }
+        - { id: set-right-3, renderer: { type: group }, data: { name: "right 3" }, group: { nodeIdList: [right-dot-3, right-3] }, handles: [] }
+        - { id: set-right-column, renderer: { type: group }, data: { name: "Right column" }, group: { nodeIdList: [right-head, set-right-1, set-right-2, set-right-3] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: 'The idea: keep the answers people ask for', textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: left-head, renderer: { type: text }, position: { x: 80, y: 168 }, size: { width: 520, height: auto }, data: { text: Before, textPx: 28, weight: bold }, handles: [] }
+        - { id: left-dot-1, renderer: { type: shape }, position: { x: 80, y: 233 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: left-1, renderer: { type: text }, position: { x: 110, y: 224 }, size: { width: 490, height: auto }, data: { text: Every search runs the join, textPx: 22 }, handles: [] }
+        - { id: left-dot-2, renderer: { type: shape }, position: { x: 80, y: 280 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: left-2, renderer: { type: text }, position: { x: 110, y: 271 }, size: { width: 490, height: auto }, data: { text: 'The same work, thousands of times a day', textPx: 22 }, handles: [] }
+        - { id: left-dot-3, renderer: { type: shape }, position: { x: 80, y: 327 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: left-3, renderer: { type: text }, position: { x: 110, y: 318 }, size: { width: 490, height: auto }, data: { text: A slow search is slow every time, textPx: 22 }, handles: [] }
+        - { id: divider, renderer: { type: shape }, position: { x: 640, y: 168 }, size: { width: 12, height: 420 }, style: { fill: none, stroke: slate }, data: { shape: rect, radius: 0, sideList: [left], strokeWidth: 1 }, handles: [] }
+        - { id: right-head, renderer: { type: text }, position: { x: 680, y: 168 }, size: { width: 520, height: auto }, data: { text: After, textPx: 28, weight: bold }, handles: [] }
+        - { id: right-dot-1, renderer: { type: shape }, position: { x: 680, y: 233 }, size: { width: 12, height: 12 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: right-1, renderer: { type: text }, position: { x: 710, y: 224 }, size: { width: 490, height: auto }, data: { text: The joined answer is kept for the queries people really ask, textPx: 22 }, handles: [] }
+        - { id: right-dot-2, renderer: { type: shape }, position: { x: 680, y: 311 }, size: { width: 12, height: 12 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: right-2, renderer: { type: text }, position: { x: 710, y: 302 }, size: { width: 490, height: auto }, data: { text: It is thrown away when a record in it changes, textPx: 22 }, handles: [] }
+        - { id: right-dot-3, renderer: { type: shape }, position: { x: 680, y: 358 }, size: { width: 12, height: 12 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: right-3, renderer: { type: text }, position: { x: 710, y: 349 }, size: { width: 490, height: auto }, data: { text: A search asked before answers from memory, textPx: 22 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 5 · The design
+  - path: /approach/design
+    label: The design
+    isTitleHidden: true
+    slide:
+      animationList:
+        - { id: closer, label: Read the diagram closer, start: next,
+            stepList: [{ state: design, second: 0.6, hold: 1 }, { state: '', second: 0.6, hold: 0 }] }
+      note: Walk the request from left to right. Next zooms into the diagram.
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-point-3, renderer: { type: group }, data: { name: "point 3" }, group: { nodeIdList: [point-dot-3, point-3] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2, set-point-3] }, handles: [] }
+        - { id: set-search-system, renderer: { type: group }, data: { name: "Search system" }, group: { nodeIdList: [panel-design, visitor, api, cache, index, warm] }, handles: [] }
+        - { id: design, renderer: { type: scene-box }, position: { x: 556, y: 150 }, size: { width: 656, height: 369 }, data: { name: The design, ratio: '16:9' }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: How it is built, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 80, y: 176 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 110, y: 168 }, size: { width: 410, height: auto }, data: { text: 'The API asks the cache first. It asks the index only on a miss, and keeps what comes back.', textPx: 20 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 80, y: 275 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 110, y: 267 }, size: { width: 410, height: auto }, data: { text: 'A job fills the cache every night with the 5,000 most asked queries.', textPx: 20 }, handles: [] }
+        - { id: point-dot-3, renderer: { type: shape }, position: { x: 80, y: 347 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-3, renderer: { type: text }, position: { x: 110, y: 339 }, size: { width: 410, height: auto }, data: { text: A changed record drops the answers that hold it., textPx: 20 }, handles: [] }
+        - { id: panel-design, renderer: { type: shape }, depth: -1, position: { x: 572, y: 166 }, size: { width: 624, height: 337 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: visitor, renderer: { type: card-mark }, position: { x: 596, y: 262 }, data: { title: Visitor, text: a search, icon: user, tone: violet, shape: circle }, handles: [{ id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: api, renderer: { type: card-note }, position: { x: 706, y: 272 }, size: { width: 150, height: auto }, data: { title: Search API, text: asks the cache first, tone: blue }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: cache, renderer: { type: card-database }, position: { x: 906, y: 243 }, size: { width: 120, height: 104 }, data: { title: Cache, tone: teal }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }, { id: bottom, direction: in, anchor: { side: bottom }, isMarkerHidden: true }] }
+        - { id: index, renderer: { type: card-database }, position: { x: 1086, y: 247 }, size: { width: 96, height: 96 }, data: { title: Index, tone: slate }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }] }
+        - { id: warm, renderer: { type: operator }, position: { x: 876, y: 404 }, size: { width: 180, height: 72 }, data: { label: Warm-up job, description: every night }, handles: [{ id: top, direction: out, anchor: { side: top }, isMarkerHidden: true }] }
+        - { id: states, renderer: { type: slide-state }, position: { x: 572, y: 524 }, size: { width: 624, height: 36 }, data: { isAnimationShown: false, textPx: 18 }, handles: [] }
+        - { id: hint, renderer: { type: text }, position: { x: 572, y: 572 }, size: { width: 624, height: auto }, data: { text: 'Next reads the diagram closer, then goes on.', textPx: 16, tone: slate }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+      connections:
+        - { id: search, source: { nodeId: visitor, handleId: out }, target: { nodeId: api, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 1.5 } }
+        - { id: ask, source: { nodeId: api, handleId: out }, target: { nodeId: cache, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 1.5 }, label: { text: asks } }
+        - { id: miss, source: { nodeId: cache, handleId: out }, target: { nodeId: index, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 1.5 }, label: { text: miss } }
+        - { id: fill, source: { nodeId: warm, handleId: top }, target: { nodeId: cache, handleId: bottom }, renderer: { type: straight }, style: { strokeWidth: 1.5 }, label: { text: fills } }
+
+  # ---- 6 · The result
+  - path: /result/number
+    label: The result
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-result, renderer: { type: group }, data: { name: "Result" }, group: { nodeIdList: [number, label, note] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: The result, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: number, renderer: { type: text }, position: { x: 80, y: 196 }, size: { width: 1120, height: auto }, data: { text: '0.3 s', textPx: 160, weight: bold, align: center, tone: teal }, handles: [] }
+        - { id: label, renderer: { type: text }, position: { x: 80, y: 410 }, size: { width: 1120, height: auto }, data: { text: 'the median time to answer: it was 1.9 s', textPx: 32, align: center }, handles: [] }
+        - { id: note, renderer: { type: text }, position: { x: 80, y: 474 }, size: { width: 1120, height: auto }, data: { text: 'Example Library catalogue, four weeks before and four weeks after the change', textPx: 20, align: center, tone: slate }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 7 · Before and after
+  - path: /result/table
+    label: Before and after
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-point-1, renderer: { type: group }, data: { name: "point 1" }, group: { nodeIdList: [point-dot-1, point-1] }, handles: [] }
+        - { id: set-point-2, renderer: { type: group }, data: { name: "point 2" }, group: { nodeIdList: [point-dot-2, point-2] }, handles: [] }
+        - { id: set-point-3, renderer: { type: group }, data: { name: "point 3" }, group: { nodeIdList: [point-dot-3, point-3] }, handles: [] }
+        - { id: set-key-points, renderer: { type: group }, data: { name: "Key points" }, group: { nodeIdList: [set-point-1, set-point-2, set-point-3] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Before and after, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: table-card, renderer: { type: table }, position: { x: 80, y: 168 }, size: { width: 600, height: auto }, scale: 1.6, data: { name: 'Four weeks before, four weeks after', fields: [{ id: measure, label: Measure }, { id: before, label: Before }, { id: after, label: After }], rows: [{ id: median, measure: Median answer, before: '1.9 s', after: '0.3 s' }, { id: slow, measure: Slowest tenth, before: over 5 s, after: '1.1 s' }, { id: leave, measure: Visitors leaving early, before: '25%', after: '9%' }, { id: load, measure: Server load at peak, before: '80%', after: '35%' }] }, handles: [] }
+        - { id: head, renderer: { type: text }, position: { x: 744, y: 168 }, size: { width: 456, height: auto }, data: { text: What changed, textPx: 28, weight: bold }, handles: [] }
+        - { id: point-dot-1, renderer: { type: shape }, position: { x: 744, y: 233 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-1, renderer: { type: text }, position: { x: 774, y: 224 }, size: { width: 426, height: auto }, data: { text: Six times faster at the median, textPx: 22 }, handles: [] }
+        - { id: point-dot-2, renderer: { type: shape }, position: { x: 744, y: 280 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-2, renderer: { type: text }, position: { x: 774, y: 271 }, size: { width: 426, height: auto }, data: { text: 'The slow tail is the misses: rare queries still run the join', textPx: 22 }, handles: [] }
+        - { id: point-dot-3, renderer: { type: shape }, position: { x: 744, y: 358 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+        - { id: point-3, renderer: { type: text }, position: { x: 774, y: 349 }, size: { width: 426, height: auto }, data: { text: 'Fewer visitors leave; servers do less', textPx: 22 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 8 · Demo
+  - path: /next/demo
+    label: Demo
+    isTitleHidden: true
+    slide:
+      note: 'The three boxes at the right are links: to the design (its state), to the table, to every page.'
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-step-1, renderer: { type: group }, data: { name: "Step 1" }, group: { nodeIdList: [step-1-mark, step-1] }, handles: [] }
+        - { id: set-step-2, renderer: { type: group }, data: { name: "Step 2" }, group: { nodeIdList: [step-2-mark, step-2] }, handles: [] }
+        - { id: set-step-3, renderer: { type: group }, data: { name: "Step 3" }, group: { nodeIdList: [step-3-mark, step-3] }, handles: [] }
+        - { id: set-steps, renderer: { type: group }, data: { name: "Steps" }, group: { nodeIdList: [set-step-1, set-step-2, set-step-3] }, handles: [] }
+        - { id: set-demo-address, renderer: { type: group }, data: { name: "Demo address" }, group: { nodeIdList: [address, address-words] }, handles: [] }
+        - { id: set-navigation, renderer: { type: group }, data: { name: "Navigation" }, group: { nodeIdList: [panel-way, way-head, to-design, to-table, to-all] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Demo, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: step-1-mark, renderer: { type: shape }, position: { x: 80, y: 172 }, size: { width: 44, height: 44 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, text: '1', textPx: 20, textColor: '#ffffff', strokeWidth: 0 }, handles: [] }
+        - { id: step-1, renderer: { type: text }, position: { x: 144, y: 178 }, size: { width: 520, height: auto }, data: { text: 'Search for a common title: the answer comes from the cache.', textPx: 22 }, handles: [] }
+        - { id: step-2-mark, renderer: { type: shape }, position: { x: 80, y: 262 }, size: { width: 44, height: 44 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, text: '2', textPx: 20, textColor: '#ffffff', strokeWidth: 0 }, handles: [] }
+        - { id: step-2, renderer: { type: text }, position: { x: 144, y: 268 }, size: { width: 520, height: auto }, data: { text: 'Search for a rare one: a miss, then the same search again.', textPx: 22 }, handles: [] }
+        - { id: step-3-mark, renderer: { type: shape }, position: { x: 80, y: 352 }, size: { width: 44, height: 44 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, text: '3', textPx: 20, textColor: '#ffffff', strokeWidth: 0 }, handles: [] }
+        - { id: step-3, renderer: { type: text }, position: { x: 144, y: 358 }, size: { width: 520, height: auto }, data: { text: 'Change a record: its answers are dropped, the next search is fresh.', textPx: 22 }, handles: [] }
+        - { id: address, renderer: { type: text }, position: { x: 80, y: 500 }, size: { width: 600, height: auto }, data: { text: '{{icon:link}}  example.org/catalogue', textPx: 24, font: mono }, handles: [] }
+        - { id: address-words, renderer: { type: text }, position: { x: 80, y: 542 }, size: { width: 600, height: auto }, data: { text: 'a placeholder: put the address of your demo here', textPx: 16, tone: slate }, handles: [] }
+        - { id: panel-way, renderer: { type: shape }, position: { x: 740, y: 168 }, size: { width: 460, height: 330 }, style: { fill: slate, stroke: none }, data: { shape: rect, radius: 14, strokeWidth: 0 }, handles: [] }
+        - { id: way-head, renderer: { type: text }, position: { x: 768, y: 192 }, size: { width: 404, height: auto }, data: { text: While showing it, textPx: 24, weight: bold }, handles: [] }
+        - { id: to-design, renderer: { type: shape }, position: { x: 768, y: 248 }, size: { width: 404, height: 60 }, link: /approach/design/design, style: { fill: teal, stroke: teal }, data: { shape: rounded, text: 'The design, closer', textPx: 20 }, handles: [] }
+        - { id: to-table, renderer: { type: shape }, position: { x: 768, y: 324 }, size: { width: 404, height: 60 }, link: /result/table, style: { fill: blue, stroke: blue }, data: { shape: rounded, text: The numbers, textPx: 20 }, handles: [] }
+        - { id: to-all, renderer: { type: shape }, position: { x: 768, y: 400 }, size: { width: 404, height: 60 }, link: 'overview:', style: { fill: slate, stroke: slate }, data: { shape: rounded, text: Every page, textPx: 20 }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+
+  # ---- 9 · Next steps
+  - path: /next/step
+    label: Next steps
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [title, title-bar] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, footer-number] }, handles: [] }
+        - { id: set-milestone-1, renderer: { type: group }, data: { name: "Milestone 1" }, group: { nodeIdList: [when-1, stop-1, head-1, words-1] }, handles: [] }
+        - { id: set-milestone-2, renderer: { type: group }, data: { name: "Milestone 2" }, group: { nodeIdList: [when-2, stop-2, head-2, words-2] }, handles: [] }
+        - { id: set-milestone-3, renderer: { type: group }, data: { name: "Milestone 3" }, group: { nodeIdList: [when-3, stop-3, head-3, words-3] }, handles: [] }
+        - { id: set-milestone-4, renderer: { type: group }, data: { name: "Milestone 4" }, group: { nodeIdList: [when-4, stop-4, head-4, words-4] }, handles: [] }
+        - { id: set-timeline, renderer: { type: group }, data: { name: "Timeline" }, group: { nodeIdList: [set-milestone-1, set-milestone-2, set-milestone-3, set-milestone-4] }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Next steps, textPx: 40, weight: bold }, handles: [] }
+        - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+        - { id: when-1, renderer: { type: text }, position: { x: 80, y: 248 }, size: { width: 240, height: auto }, data: { text: Now, textPx: 22, weight: bold, align: center, tone: blue }, handles: [] }
+        - { id: stop-1, renderer: { type: shape }, position: { x: 186, y: 300 }, size: { width: 28, height: 28 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [{ id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: head-1, renderer: { type: text }, position: { x: 80, y: 352 }, size: { width: 240, height: auto }, data: { text: Titles, textPx: 22, weight: bold, align: center }, handles: [] }
+        - { id: words-1, renderer: { type: text }, position: { x: 80, y: 391 }, size: { width: 240, height: auto }, data: { text: in production, textPx: 18, align: center, tone: slate }, handles: [] }
+        - { id: when-2, renderer: { type: text }, position: { x: 373, y: 248 }, size: { width: 240, height: auto }, data: { text: Spring, textPx: 22, weight: bold, align: center, tone: blue }, handles: [] }
+        - { id: stop-2, renderer: { type: shape }, position: { x: 479, y: 300 }, size: { width: 28, height: 28 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: head-2, renderer: { type: text }, position: { x: 373, y: 352 }, size: { width: 240, height: auto }, data: { text: Authors and subjects, textPx: 22, weight: bold, align: center }, handles: [] }
+        - { id: words-2, renderer: { type: text }, position: { x: 373, y: 422 }, size: { width: 240, height: auto }, data: { text: 'the same cache, new keys', textPx: 18, align: center, tone: slate }, handles: [] }
+        - { id: when-3, renderer: { type: text }, position: { x: 667, y: 248 }, size: { width: 240, height: auto }, data: { text: Summer, textPx: 22, weight: bold, align: center, tone: blue }, handles: [] }
+        - { id: stop-3, renderer: { type: shape }, position: { x: 773, y: 300 }, size: { width: 28, height: 28 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }, { id: out, direction: out, anchor: { side: right }, isMarkerHidden: true }] }
+        - { id: head-3, renderer: { type: text }, position: { x: 667, y: 352 }, size: { width: 240, height: auto }, data: { text: Suggestions while typing, textPx: 22, weight: bold, align: center }, handles: [] }
+        - { id: words-3, renderer: { type: text }, position: { x: 667, y: 422 }, size: { width: 240, height: auto }, data: { text: from the same answers, textPx: 18, align: center, tone: slate }, handles: [] }
+        - { id: when-4, renderer: { type: text }, position: { x: 960, y: 248 }, size: { width: 240, height: auto }, data: { text: Later, textPx: 22, weight: bold, align: center, tone: blue }, handles: [] }
+        - { id: stop-4, renderer: { type: shape }, position: { x: 1066, y: 300 }, size: { width: 28, height: 28 }, style: { fill: '#0d9488', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [{ id: in, direction: in, anchor: { side: left }, isMarkerHidden: true }] }
+        - { id: head-4, renderer: { type: text }, position: { x: 960, y: 352 }, size: { width: 240, height: auto }, data: { text: Open it, textPx: 22, weight: bold, align: center }, handles: [] }
+        - { id: words-4, renderer: { type: text }, position: { x: 960, y: 391 }, size: { width: 240, height: auto }, data: { text: as a library for others, textPx: 18, align: center, tone: slate }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+        - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }
+      connections:
+        - { id: way-1, source: { nodeId: stop-1, handleId: out }, target: { nodeId: stop-2, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate }, markerEnd: none }
+        - { id: way-2, source: { nodeId: stop-2, handleId: out }, target: { nodeId: stop-3, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate }, markerEnd: none }
+        - { id: way-3, source: { nodeId: stop-3, handleId: out }, target: { nodeId: stop-4, handleId: in }, renderer: { type: straight }, style: { strokeWidth: 2, stroke: slate }, markerEnd: none }
+
+  # ---- 10 · Questions
+  - path: /next/closing
+    label: Questions
+    isTitleHidden: true
+    diagram:
+      nodes:
+        - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+        - { id: set-heading, renderer: { type: group }, data: { name: "Heading" }, group: { nodeIdList: [accent, title, words] }, handles: [] }
+        - { id: set-contact, renderer: { type: group }, data: { name: "Contact" }, group: { nodeIdList: [contact-1, contact-2, contact-3] }, handles: [] }
+        - { id: set-footer, renderer: { type: group }, data: { name: "Footer" }, group: { nodeIdList: [footer-path, nav] }, handles: [] }
+        - { id: ground, renderer: { type: shape }, depth: -1, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, style: { fill: '#0f172a', stroke: none }, data: { shape: rect, radius: 0, strokeWidth: 0 }, handles: [] }
+        - { id: accent, renderer: { type: shape }, position: { x: 96, y: 150 }, size: { width: 72, height: 12 }, style: { fill: '#2dd4bf', stroke: none }, data: { shape: rect, radius: 6, strokeWidth: 0 }, handles: [] }
+        - { id: title, renderer: { type: text }, position: { x: 96, y: 186 }, size: { width: 1040, height: auto }, data: { text: 'Questions?', textPx: 72, weight: bold, textColor: '#ffffff' }, handles: [] }
+        - { id: words, renderer: { type: text }, position: { x: 96, y: 292 }, size: { width: 1040, height: auto }, data: { text: Thank you for listening., textPx: 28, textColor: '#cbd5e1' }, handles: [] }
+        - { id: contact-1, renderer: { type: text }, position: { x: 96, y: 392 }, size: { width: 900, height: auto }, data: { text: '{{icon:send}}  hanako.sato@example.org', textPx: 22, textColor: '#e2e8f0' }, handles: [] }
+        - { id: contact-2, renderer: { type: text }, position: { x: 96, y: 438 }, size: { width: 900, height: auto }, data: { text: '{{icon:link}}  example.org/search-talk', textPx: 22, textColor: '#e2e8f0' }, handles: [] }
+        - { id: contact-3, renderer: { type: text }, position: { x: 96, y: 484 }, size: { width: 900, height: auto }, data: { text: "{{icon:user}}  Hanako Sato · Example Library Systems", textPx: 22, textColor: '#e2e8f0' }, handles: [] }
+        - { id: footer-path, renderer: { type: slide-path }, position: { x: 96, y: 632 }, size: { width: 760, height: 28 }, data: { textPx: 16, textColor: '#94a3b8' }, handles: [] }
+        - { id: nav, renderer: { type: slide-nav }, position: { x: 1090, y: 622 }, data: { buttonList: [first, prev], size: 26, textColor: '#ffffff' }, handles: [] }

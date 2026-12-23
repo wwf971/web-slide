@@ -1,0 +1,977 @@
+{
+  "formatVersion": 2,
+  "label": "Problem and resolution",
+  "description": "",
+  "folder": "Library/Sequences",
+  "aspect": "16:9",
+  "pageWidth": 1280,
+  "pageList": [
+    {
+      "path": "/race",
+      "label": "Two promises",
+      "isTitleHidden": true,
+      "slide": {
+        "note": "In this test both requests read the same availability before either writes a hold."
+      },
+      "diagram": {
+        "nodes": [
+          {
+            "id": "page",
+            "renderer": {
+              "type": "scene-box"
+            },
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "width": 1280,
+              "height": 720
+            },
+            "isPositionLocked": true,
+            "data": {
+              "name": "Page",
+              "ratio": "16:9"
+            },
+            "handles": []
+          },
+          {
+            "id": "edition",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 52,
+              "y": 38
+            },
+            "size": {
+              "width": 460,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "LIBRARY   /   DESIGN NOTES",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 49,
+              "y": 91
+            },
+            "size": {
+              "width": 1180,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "One book, two confirmations",
+              "textPx": 52,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "heading",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "Heading"
+            },
+            "group": {
+              "nodeIdList": [
+                "edition",
+                "title"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "first-tile",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 52,
+              "y": 202
+            },
+            "size": {
+              "width": 779,
+              "height": 224
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  99.947,
+                  0
+                ],
+                [
+                  86.544,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "first-id",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 87,
+              "y": 240
+            },
+            "size": {
+              "width": 580,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "READER   A     /     10:00:00.101",
+              "textPx": 18,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "first-check",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 85,
+              "y": 303
+            },
+            "size": {
+              "width": 640,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "One copy available",
+              "textPx": 43,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "first",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "First reader"
+            },
+            "group": {
+              "nodeIdList": [
+                "first-tile",
+                "first-id",
+                "first-check"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "second-tile",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 52,
+              "y": 438
+            },
+            "size": {
+              "width": 779,
+              "height": 224
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  86.544,
+                  0
+                ],
+                [
+                  99.947,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "second-id",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 87,
+              "y": 473
+            },
+            "size": {
+              "width": 580,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "READER   B     /     10:00:00.102",
+              "textPx": 18,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "second-check",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 85,
+              "y": 536
+            },
+            "size": {
+              "width": 640,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "One copy available",
+              "textPx": 43,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "second",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "Second reader"
+            },
+            "group": {
+              "nodeIdList": [
+                "second-tile",
+                "second-id",
+                "second-check"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "trace",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "The two requests"
+            },
+            "group": {
+              "nodeIdList": [
+                "first",
+                "second"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "end-top",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 739,
+              "y": 202
+            },
+            "size": {
+              "width": 489,
+              "height": 224
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#FAE9BDB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  21.436,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0.085,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "end-bottom",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 739,
+              "y": 438
+            },
+            "size": {
+              "width": 489,
+              "height": 224
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CBE9DEB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0.085,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  21.436,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "one",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 836,
+              "y": 281
+            },
+            "size": {
+              "width": 382,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Hold confirmed",
+              "textPx": 36,
+              "weight": "bold",
+              "align": "center",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "two",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 836,
+              "y": 516
+            },
+            "size": {
+              "width": 382,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Hold confirmed",
+              "textPx": 36,
+              "weight": "bold",
+              "align": "center",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "warning",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 927,
+              "y": 396
+            },
+            "size": {
+              "width": 202,
+              "height": 72
+            },
+            "depth": 1,
+            "style": {
+              "fill": "#FAD9D9",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "rect",
+              "strokeWidth": 0,
+              "radius": 0
+            },
+            "handles": []
+          },
+          {
+            "id": "error",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 927,
+              "y": 416
+            },
+            "size": {
+              "width": 202,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "OVERBOOKED",
+              "textPx": 19,
+              "weight": "bold",
+              "align": "center",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "conflict",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "Conflicting holds"
+            },
+            "group": {
+              "nodeIdList": [
+                "end-top",
+                "end-bottom",
+                "one",
+                "two",
+                "warning",
+                "error"
+              ]
+            },
+            "handles": []
+          }
+        ]
+      }
+    },
+    {
+      "path": "/rule",
+      "label": "One promise",
+      "isTitleHidden": true,
+      "slide": {
+        "note": "The server accepts a hold only while the copy is still free. The availability check and change happen in one operation."
+      },
+      "diagram": {
+        "nodes": [
+          {
+            "id": "page",
+            "renderer": {
+              "type": "scene-box"
+            },
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "size": {
+              "width": 1280,
+              "height": 720
+            },
+            "isPositionLocked": true,
+            "data": {
+              "name": "Page",
+              "ratio": "16:9"
+            },
+            "handles": []
+          },
+          {
+            "id": "edition",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 52,
+              "y": 38
+            },
+            "size": {
+              "width": 460,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "LIBRARY   /   DESIGN NOTES",
+              "textPx": 17,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "title",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 49,
+              "y": 91
+            },
+            "size": {
+              "width": 1180,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Reserve first, then confirm",
+              "textPx": 52,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "heading",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "Heading"
+            },
+            "group": {
+              "nodeIdList": [
+                "edition",
+                "title"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "rule-tile",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 52,
+              "y": 202
+            },
+            "size": {
+              "width": 637,
+              "height": 460
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#DFD5F5B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  99.994,
+                  0
+                ],
+                [
+                  78.575,
+                  100
+                ],
+                [
+                  0,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "rule-tag",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 88,
+              "y": 254
+            },
+            "size": {
+              "width": 390,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "THE RULE",
+              "textPx": 18,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "rule-head",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 83,
+              "y": 314
+            },
+            "size": {
+              "width": 503,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Check and reserve\nin one step.",
+              "textPx": 46,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "rule-explain",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 87,
+              "y": 498
+            },
+            "size": {
+              "width": 450,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "Only the request that reserves\nthe copy gets a confirmation.",
+              "textPx": 25,
+              "weight": "normal",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "rule",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "Reservation rule"
+            },
+            "group": {
+              "nodeIdList": [
+                "rule-tile",
+                "rule-tag",
+                "rule-head",
+                "rule-explain"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "accept",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 642,
+              "y": 202
+            },
+            "size": {
+              "width": 586,
+              "height": 243
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CBE9DEB8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  10.15,
+                  0
+                ],
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  99.803
+                ],
+                [
+                  0.148,
+                  81.311
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "accept-tag",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 729,
+              "y": 243
+            },
+            "size": {
+              "width": 450,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "READER   A",
+              "textPx": 18,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "accept-message",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 726,
+              "y": 294
+            },
+            "size": {
+              "width": 490,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "“It’s on hold for you.”",
+              "textPx": 36,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "winner",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "First request"
+            },
+            "group": {
+              "nodeIdList": [
+                "accept",
+                "accept-tag",
+                "accept-message"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "wait",
+            "renderer": {
+              "type": "shape"
+            },
+            "position": {
+              "x": 565,
+              "y": 411
+            },
+            "size": {
+              "width": 663,
+              "height": 251
+            },
+            "depth": -1,
+            "style": {
+              "fill": "#CEE4F6B8",
+              "stroke": "none"
+            },
+            "data": {
+              "shape": "hexagon",
+              "strokeWidth": 0,
+              "pointList": [
+                [
+                  11.218,
+                  0.141
+                ],
+                [
+                  100,
+                  18.15
+                ],
+                [
+                  100,
+                  100
+                ],
+                [
+                  0.006,
+                  100
+                ]
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "wait-tag",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 663,
+              "y": 494
+            },
+            "size": {
+              "width": 450,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "READER   B",
+              "textPx": 18,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "wait-message",
+            "renderer": {
+              "type": "text"
+            },
+            "position": {
+              "x": 660,
+              "y": 546
+            },
+            "size": {
+              "width": 549,
+              "height": "auto"
+            },
+            "depth": 3,
+            "data": {
+              "text": "“Join the waiting list?”",
+              "textPx": 36,
+              "weight": "bold",
+              "align": "left",
+              "textColor": "#393651"
+            },
+            "handles": []
+          },
+          {
+            "id": "next",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "Second request"
+            },
+            "group": {
+              "nodeIdList": [
+                "wait",
+                "wait-tag",
+                "wait-message"
+              ]
+            },
+            "handles": []
+          },
+          {
+            "id": "outcomes",
+            "renderer": {
+              "type": "group"
+            },
+            "data": {
+              "name": "What each reader sees"
+            },
+            "group": {
+              "nodeIdList": [
+                "winner",
+                "next"
+              ]
+            },
+            "handles": []
+          }
+        ]
+      }
+    }
+  ]
+}

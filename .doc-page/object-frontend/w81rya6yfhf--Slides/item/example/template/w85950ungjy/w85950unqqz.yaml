@@ -1,0 +1,340 @@
+{
+  "formatVersion": 2,
+  "label": "Open book",
+  "description": "",
+  "folder": "Library/Illustrations",
+  "aspect": "16:9",
+  "pageWidth": 1280,
+  "pageList": [],
+  "objects": {
+    "nodes": [
+      {
+        "id": "left-page",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 611,
+          "y": 238
+        },
+        "size": {
+          "width": 304,
+          "height": 379
+        },
+        "depth": -1,
+        "style": {
+          "fill": "#DFD5F5B8",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              14.672,
+              0.12
+            ],
+            [
+              99.924,
+              28.993
+            ],
+            [
+              94.903,
+              99.986
+            ],
+            [
+              0.237,
+              65.816
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "right-page",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 911,
+          "y": 192
+        },
+        "size": {
+          "width": 313,
+          "height": 424
+        },
+        "depth": -1,
+        "style": {
+          "fill": "#FAE9BDB8",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              5.049,
+              36.701
+            ],
+            [
+              92.609,
+              0.187
+            ],
+            [
+              99.894,
+              59.348
+            ],
+            [
+              0.193,
+              99.885
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "left-fold",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 689,
+          "y": 239
+        },
+        "size": {
+          "width": 192,
+          "height": 82
+        },
+        "depth": -1,
+        "style": {
+          "fill": "#CEE4F6B8",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              0.077,
+              0.724
+            ],
+            [
+              51.412,
+              11.966
+            ],
+            [
+              99.793,
+              99.306
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "right-fold",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 955,
+          "y": 194
+        },
+        "size": {
+          "width": 219,
+          "height": 124
+        },
+        "depth": -1,
+        "style": {
+          "fill": "#CBE9DEB8",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              0.375,
+              99.547
+            ],
+            [
+              47.441,
+              15.807
+            ],
+            [
+              99.736,
+              0.413
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "bookmark",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 1054,
+          "y": 252
+        },
+        "size": {
+          "width": 48,
+          "height": 160
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              0,
+              15
+            ],
+            [
+              87.5,
+              0
+            ],
+            [
+              100,
+              85.625
+            ],
+            [
+              56.25,
+              79.375
+            ],
+            [
+              12.5,
+              100
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "leaves",
+        "renderer": {
+          "type": "group"
+        },
+        "data": {
+          "name": "Pages and bookmark"
+        },
+        "group": {
+          "nodeIdList": [
+            "left-page",
+            "right-page",
+            "left-fold",
+            "right-fold",
+            "bookmark"
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "left-base",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 589,
+          "y": 498
+        },
+        "size": {
+          "width": 310,
+          "height": 167
+        },
+        "depth": -1,
+        "style": {
+          "fill": "#CBE9DEB8",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              5.834,
+              0.31
+            ],
+            [
+              100,
+              78.97
+            ],
+            [
+              100,
+              99.821
+            ],
+            [
+              0.013,
+              15.87
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "right-base",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 911,
+          "y": 455
+        },
+        "size": {
+          "width": 329,
+          "height": 209
+        },
+        "depth": -1,
+        "style": {
+          "fill": "#CEE4F6B8",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              0,
+              83.514
+            ],
+            [
+              96.122,
+              0.176
+            ],
+            [
+              99.765,
+              12.658
+            ],
+            [
+              0,
+              99.906
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "book",
+        "renderer": {
+          "type": "group"
+        },
+        "data": {
+          "name": "Open book"
+        },
+        "group": {
+          "nodeIdList": [
+            "leaves",
+            "left-base",
+            "right-base"
+          ]
+        },
+        "handles": []
+      }
+    ],
+    "connections": []
+  }
+}

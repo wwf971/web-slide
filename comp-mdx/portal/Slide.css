@@ -1,0 +1,221 @@
+/* The portal Slides (SlidePortal.jsx): its own layout; every control is the Material UI kit's */
+
+/* the paper of a page wherever one is drawn: white, or the ground of the page in its dark mode (what stands on
+   a page takes the colors of the page it is shown in, unless it says its own) */
+:root { --slide-paper: #fff; }
+.dark { --slide-paper: var(--color-fd-background, #0b0d10); }
+/* a page is drawn in the font the app brings, not the system's: its lines break at the same words on every
+   machine (doc/slide-deck.md#the-font). On every place a page is drawn at; a sheet says it itself, since it
+   is taken out of the window */
+.slide-play, .slide-viewer, .slide-editor-canvas, .slide-still, .slide-sheet { --doc-vis-font: var(--font-sans, ui-sans-serif, system-ui, sans-serif); }
+
+/* ---------- the desk ---------- */
+/* a place that fills the window (the editor, a deck read): no room around it, nothing scrolling but its own parts */
+.slide-desk.is-fill .desk-kit-main { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.slide-desk .desk-kit-place { min-width: 0; }
+
+/* ---------- home ---------- */
+.slide-home { display: flex; flex-direction: column; gap: 28px; padding: 22px 28px 40px; }
+.slide-home-section { display: flex; flex-direction: column; gap: 12px; }
+.slide-home-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.slide-home-actions { display: inline-flex; align-items: center; gap: 8px; }
+.slide-home-empty { margin: 0; color: var(--mui-palette-text-secondary); font-size: 0.875rem; }
+.slide-gallery { display: flex; flex-wrap: wrap; gap: 16px; }
+.slide-tile-box { position: relative; width: 250px; }
+.slide-tile { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 3px; width: 250px; padding: 0; text-align: left; border-radius: 8px; }
+.slide-tile-still { display: block; width: 248px; border: 1px solid var(--mui-palette-divider); border-radius: 6px; overflow: hidden; background: var(--slide-paper); pointer-events: none; }
+.slide-tile:hover .slide-tile-still, .slide-tile:focus-visible .slide-tile-still { border-color: var(--mui-palette-primary-main); box-shadow: 0 0 0 2px color-mix(in srgb, var(--mui-palette-primary-main) 22%, transparent); }
+.slide-still-empty { background: repeating-linear-gradient(45deg, #f4f4f5, #f4f4f5 8px, #fafafa 8px, #fafafa 16px); }
+.slide-tile-name { display: flex; align-items: baseline; gap: 6px; padding: 4px 30px 0 2px; font-size: 0.875rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slide-tile-name em { font-style: normal; font-weight: 400; font-size: 0.7rem; color: var(--mui-palette-text-secondary); border: 1px solid var(--mui-palette-divider); border-radius: 999px; padding: 0 6px; }
+.slide-tile-note { padding: 0 2px; font-size: 0.75rem; color: var(--mui-palette-text-secondary); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* a page drawn still is a picture: none of its words is selected, a press on it is the tile's */
+.slide-still *, .slide-overview-tile .doc-switch-still * { pointer-events: none !important; user-select: none !important; -webkit-user-select: none !important; }
+.slide-tile, .slide-template-still { user-select: none; -webkit-user-select: none; }
+.slide-table .MuiTableCell-root { padding-top: 4px; padding-bottom: 4px; vertical-align: middle !important; }
+.slide-row-name { display: flex; align-items: center; gap: 8px; font-weight: 500; min-width: 0; }
+.slide-row-name > svg { flex: none; color: var(--mui-palette-text-secondary); }
+.slide-row-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slide-row-name em { flex: none; font-style: normal; font-weight: 400; font-size: 0.7rem; color: var(--mui-palette-text-secondary); border: 1px solid var(--mui-palette-divider); border-radius: 999px; padding: 0 6px; }
+.slide-row-more { margin: -3px 0 !important; }
+.slide-template-body { display: flex; flex-direction: column; gap: 12px; }
+.slide-template-still { border: 1px solid var(--mui-palette-divider); border-radius: 6px; overflow: hidden; background: var(--slide-paper); width: fit-content; }
+.slide-tile-more { position: absolute !important; right: 0; top: 146px; }
+.slide-tile-problem { margin-top: 4px; font-size: 0.75rem; }
+.slide-missing { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px; }
+
+/* ---------- a deck read ---------- */
+.slide-viewer-room { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.slide-viewer-note { border-radius: 0; flex: none; }
+.slide-viewer-place { position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+.slide-viewer { flex: 1 1 0; min-height: 0; height: auto !important; margin: 0; }
+.slide-viewer-message { padding: 24px; }
+/* read, a page stands on its paper: no dots of a canvas being drawn on */
+.slide-viewer .doc-switch-viewport, .slide-viewer .react-flow { background: var(--slide-paper) !important; }
+.slide-viewer .react-flow__background { display: none !important; }
+
+/* ---------- the editor ---------- */
+.slide-editor { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; height: 100%; }
+.slide-editor-bar { display: flex; align-items: center; gap: 8px; flex: none; min-height: 44px; padding: 0 10px; border-bottom: 1px solid var(--mui-palette-divider); background: var(--mui-palette-background-paper); }
+.slide-editor-title { max-width: 30ch; font-size: 0.875rem; font-weight: 600; }
+.slide-editor-title.is-typed { font: inherit; font-size: 0.875rem; font-weight: 600; color: inherit; background: none; border: 1px solid transparent; border-radius: 5px; padding: 3px 6px; outline: none; min-width: 8ch; }
+.slide-editor-title.is-typed:hover { background: var(--mui-palette-action-hover); }
+.slide-editor-title.is-typed:focus { border-color: var(--mui-palette-primary-main); background: var(--mui-palette-background-default); }
+.slide-editor-dirty { font-size: 0.75rem; color: var(--mui-palette-text-secondary); min-width: 9.5ch; white-space: nowrap; }
+.slide-editor-dirty.is-dirty { color: var(--mui-palette-warning-main); }
+.slide-editor-float { display: inline-flex; align-items: center; min-width: 0; }
+.slide-editor-space { flex: 1 1 auto; }
+.slide-editor-message { max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slide-editor-body { display: flex; flex: 1 1 0; min-height: 0; }
+.slide-editor-tree { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; overflow: auto; border-right: 1px solid var(--mui-palette-divider); }
+/* the canvas fills its column: the editor of the framework, as tall as the room (as in a popup) */
+.slide-editor-canvas { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; position: relative; background: var(--mui-palette-background-default); }
+.slide-editor-canvas > .doc-vis-edit { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.slide-editor-canvas .doc-er-diagram { flex: 1 1 0; min-height: 0; height: auto; margin: 0; display: flex; flex-direction: column; border-radius: 0; border: 0; }
+
+/* the bar of the canvas, in the bar of the editor: what the page is and its own undo; saving is the deck's */
+.slide-editor-float .doc-edit-panel { position: static; margin: 0; box-shadow: none; border: 0; background: none; padding: 0; }
+.slide-editor-float .doc-edit-actions, .slide-editor-float .doc-vis-save-target, .slide-editor-float .doc-vis-dirty { display: none; }
+/* the boxes of a page while it is edited: the page a thin frame, a state a dashed one, neither tinted; a click
+   inside one reaches what stands in it (a box is taken by its name) */
+.slide-editor-canvas .react-flow__node:has(> .doc-vis-node .doc-vis-scene-box) { pointer-events: none !important; }
+.slide-editor-canvas .doc-vis-scene-box { background: none; border: 1.5px dashed #2563eb; border-radius: 0; }
+/* the paper lies under everything a page holds, what is drawn behind its cards too (a block of color, a node of a
+   depth below 0): its node is the lowest of the canvas */
+.slide-editor-canvas .react-flow__node[data-id='page'] { z-index: -1000000 !important; }
+.slide-editor-canvas .react-flow__node[data-id='page'] .doc-vis-scene-box { background: var(--slide-paper); border: 1px solid #94a3b8; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.6), 0 2px 10px rgb(15 23 42 / 0.08); }
+.slide-editor-canvas .doc-vis-scene-box-label { pointer-events: auto; cursor: pointer; background: #2563eb; }
+.slide-editor-canvas .react-flow__node[data-id='page'] .doc-vis-scene-box-label { background: #64748b; }
+
+/* ---------- the edit panel ---------- */
+.slide-panel { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; border-left: 1px solid var(--mui-palette-divider); background: var(--mui-palette-background-paper); }
+.slide-panel-tabs { flex: none; min-height: 36px !important; border-bottom: 1px solid var(--mui-palette-divider); }
+.slide-panel-tabs .MuiTab-root { min-height: 36px; min-width: 0; padding: 6px 12px; text-transform: none; font-size: 0.8125rem; }
+.slide-panel-body { flex: 1 1 0; min-height: 0; overflow: auto; }
+.slide-panel-form { padding: 14px 12px 28px; }
+.slide-panel-empty { margin: 14px 12px; }
+.slide-panel-card { height: 100%; }
+.slide-panel-fact { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 0.8125rem; }
+.slide-panel-fact > span:first-child { color: var(--mui-palette-text-secondary); }
+.slide-panel-fact > span:last-child { text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.slide-panel-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--mui-palette-divider); }
+.slide-panel-head .MuiTypography-caption { display: block; line-height: 1.35; }
+.slide-panel-row { display: flex; align-items: center; gap: 8px; }
+.slide-panel-row-note { font-size: 0.7rem; color: var(--mui-palette-text-secondary); white-space: nowrap; }
+.slide-panel-animation { display: flex; flex-direction: column; gap: 8px; padding: 8px; border: 1px solid var(--mui-palette-divider); border-radius: 6px; }
+.slide-panel-step-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.slide-panel-step { display: flex; align-items: flex-start; gap: 6px; }
+.slide-panel-step-fields { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; padding-top: 2px; }
+.slide-panel-step-times { display: flex; gap: 8px; }
+.slide-panel-step-times > * { flex: 1; min-width: 0; }
+.slide-panel-step-number { width: 1.4em; padding-top: 9px; text-align: right; font-size: 0.75rem; color: var(--mui-palette-text-secondary); font-variant-numeric: tabular-nums; }
+.slide-panel-feature { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.slide-panel-feature-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 8px; border-bottom: 1px solid var(--mui-palette-divider); }
+
+/* ---------- the export ---------- */
+.slide-export-body { display: flex; flex-direction: column; gap: 10px; background: var(--mui-palette-action-hover); }
+.slide-export-head { flex: none; }
+.slide-export-sheets { zoom: 0.42; }
+.slide-export-sheets .doc-page-label { font-size: 1.7rem; }
+
+/* ---------- the play ---------- */
+.slide-play-layer { position: fixed; inset: 0; z-index: 1300; }
+.slide-play { position: absolute; inset: 0; display: grid; place-items: center; background: #0b0d10; outline: none; overflow: hidden; }
+.slide-play-stage { width: min(100vw, calc(100vh * var(--slide-ratio, 1.7778))); height: min(100vh, calc(100vw / var(--slide-ratio, 1.7778))); background: var(--slide-paper); position: relative; overflow: hidden; }
+.slide-play:fullscreen .slide-play-stage { width: min(100vw, calc(100vh * var(--slide-ratio, 1.7778))); height: min(100vh, calc(100vw / var(--slide-ratio, 1.7778))); }
+.slide-play-figure { height: 100% !important; margin: 0; border: 0 !important; border-radius: 0 !important; position: relative; }
+.slide-play-figure .doc-switch-stage { flex: 1 1 0; min-height: 0; }
+.slide-play-figure, .slide-play-figure .doc-switch-viewport, .slide-play-figure .react-flow { background: var(--slide-paper) !important; }
+.slide-play-figure .react-flow__attribution, .slide-play-figure .react-flow__controls, .slide-play-figure .react-flow__background { display: none !important; }
+/* played, nothing of a page shows the frame of the keyboard's focus: the keys are the play's */
+.slide-play-figure .react-flow__node:focus, .slide-play-figure .react-flow__node:focus-visible, .slide-play-figure .react-flow__node *:focus-visible { outline: none !important; box-shadow: none !important; }
+.slide-play-path { position: absolute; left: 0; right: 0; top: 0; z-index: 30; background: color-mix(in srgb, var(--color-fd-background, #fff) 88%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid rgb(15 23 42 / 0.12); }
+.slide-play-control { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: rgb(30 41 59 / 0.92); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22); color: #fff; opacity: 0; transition: opacity 0.25s; z-index: 40; }
+.slide-play[data-control] .slide-play-control, .slide-play-control:hover, .slide-play-control:focus-within { opacity: 1; }
+.slide-play-button { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 999px; background: none; color: inherit; cursor: pointer; font: inherit; }
+.slide-play-button:hover { background: rgb(255 255 255 / 0.16); }
+.slide-play-button[aria-pressed='true'] { background: rgb(255 255 255 / 0.26); }
+.slide-play-count { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 6ch; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.slide-play-page { box-sizing: content-box; height: 22px; padding: 0 3px; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 5px; background: rgb(255 255 255 / 0.08); color: inherit; font: inherit; font-variant-numeric: inherit; text-align: center; outline: none; cursor: text; }
+.slide-play-page:hover { border-color: rgb(255 255 255 / 0.5); }
+.slide-play-page:focus { border-color: #60a5fa; background: rgb(255 255 255 / 0.16); }
+.slide-play-gap { width: 10px; }
+.slide-play-message { color: #fff; }
+.slide-overview { position: absolute; inset: 0; z-index: 35; overflow: auto; background: rgb(11 13 16 / 0.94); padding: 28px 32px 80px; }
+.slide-overview-grid { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+.slide-overview-section { flex: 0 0 100%; margin: 10px 0 0; color: rgb(255 255 255 / 0.7); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em; }
+.slide-overview-tile { display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; text-align: left; font: inherit; }
+.slide-overview-tile .doc-switch-still { background: var(--slide-paper); color: var(--color-fd-foreground); outline: 2px solid transparent; outline-offset: 2px; pointer-events: none; }
+.slide-overview-tile:hover .doc-switch-still { outline-color: rgb(255 255 255 / 0.5); }
+.slide-overview-tile[aria-current] .doc-switch-still { outline-color: #3b82f6; }
+.slide-overview-label { display: flex; gap: 8px; font-size: 0.8125rem; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slide-overview-number { opacity: 0.6; font-variant-numeric: tabular-nums; }
+/* over a deck read: on the ground of the app */
+.slide-overview.is-read { background: var(--mui-palette-background-default); padding: 16px 20px 32px; }
+.slide-overview.is-read .slide-overview-section { color: var(--mui-palette-text-secondary); }
+.slide-overview.is-read .slide-overview-tile { color: var(--mui-palette-text-primary); }
+.slide-overview.is-read .doc-switch-still { outline: 1px solid var(--mui-palette-divider); outline-offset: 0; }
+.slide-overview.is-read .slide-overview-tile:hover .doc-switch-still { outline-color: var(--mui-palette-text-secondary); }
+.slide-overview.is-read .slide-overview-tile[aria-current] .doc-switch-still { outline: 2px solid #3b82f6; outline-offset: 2px; }
+
+/* A local camera over one part of a page. The rest of the slide stays live. */
+.slide-play-focus { position: absolute; z-index: 3; overflow: hidden; transform-origin: top left; background: var(--slide-paper); }
+.slide-play-focus > button { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-out; }
+.slide-play-focus > button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.slide-focus-world { transform-origin: top left; transform: translate(0, 0) scale(1); clip-path: inset(0); transition: transform 420ms ease-in-out, clip-path 420ms ease-in-out; }
+@starting-style {
+	.slide-play-focus .slide-focus-world { transform: translate(0, 0) scale(1) !important; clip-path: inset(0) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .slide-focus-world { transition: none; } }
+
+/* A build target shares the editor's history and resource tree. */
+.slide-build { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 12px 14px; overflow: auto; background: var(--mui-palette-background-default); }
+.slide-build header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.slide-build header > div { min-width: 0; }
+.slide-build header svg { display: inline-block; vertical-align: middle; }
+.slide-build header button { flex-shrink: 0; }
+.slide-build-columns { display: grid; flex: 1; grid-template-columns: clamp(195px, 22%, 288px) minmax(310px, 1fr); gap: 16px; min-height: 260px; }
+.slide-build-columns section { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--mui-palette-divider); border-radius: 8px; padding: 14px; background: var(--mui-palette-background-paper); }
+.slide-build-columns header { flex-wrap: wrap; min-height: 32px; }
+.slide-build-list { overflow: auto; }
+.slide-build-list button { width: 100%; padding: 8px; display: flex; align-items: center; gap: 12px; text-align: start; font-size: 14px; border-radius: 4px; cursor: pointer; background: transparent; border: 0; color: inherit; }
+.slide-build-list button:hover { background: var(--mui-palette-action-hover); }
+.slide-build-list button[aria-pressed=true] svg { color: var(--mui-palette-primary-main); }
+.slide-build-list button svg { flex: none; }
+.slide-build-list button span, .slide-build-list small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.slide-build-list small, .slide-build-index { color: var(--mui-palette-text-secondary); }
+.slide-build-index { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; min-width: 42px; cursor: grab; }
+.slide-build-warnings { max-height: 145px; overflow: auto; flex-shrink: 0; }
+.slide-build-warnings summary { cursor: pointer; }
+
+.slide-build-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.slide-build-tools [aria-pressed=true] { color: var(--mui-palette-primary-main); background: var(--mui-palette-action-selected); }
+.slide-size { width: clamp(70px, 8vw, 144px); accent-color: var(--mui-palette-primary-main); }
+.slide-build-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile)), var(--tile))); gap: 12px 16px; align-content: start; overflow: auto; padding: 5px 7px; }
+.slide-build-tile { display: flex; position: relative; min-width: 0; cursor: grab; }
+.slide-build-tile[data-drop]::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--mui-palette-primary-main); }
+.slide-build-tile[data-drop=before]::after { left: -6px; }
+.slide-build-tile[data-drop=after]::after { right: -6px; }
+.slide-build-open { background: transparent; text-align: left; border: none; color: inherit; font: inherit; padding: 0; width: 100%; cursor: pointer; }
+.slide-thumb { display: grid; place-items: center; position: relative; background: var(--mui-palette-action-hover); overflow: hidden; border-radius: 4px; outline: 1px solid var(--mui-palette-divider); }
+.slide-thumb-art { position: absolute; inset: 0; pointer-events: none; background: white; }
+.slide-thumb-art * { pointer-events: none !important; }
+.slide-build-open:hover .slide-thumb, .slide-build-open:focus-visible .slide-thumb { outline: 2px solid var(--mui-palette-primary-main); }
+.slide-thumb-title { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; font-size: 13px; }
+.slide-thumb-title b { color: var(--mui-palette-text-secondary); font-variant-numeric: tabular-nums; }
+.slide-thumb-title span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.slide-thumb-actions { position: absolute; top: 4px; right: 4px; display: flex; border-radius: 5px; background: var(--mui-palette-background-paper); box-shadow: 0 1px 5px #0002; }
+@media (hover: hover) {
+	.slide-build-tile:not(:hover):not(:focus-within) .slide-thumb-actions { opacity: 0; pointer-events: none; }
+}
+
+
+.slide-picture-dialog[open] {
+	display: flex; flex-direction: column; align-items: center; gap: 1vh; cursor: zoom-out;
+	margin: auto; border: none; background: white; padding: 2vh 3vw;
+	box-sizing: border-box; width: 96vw; height: 94vh; max-width: none; max-height: none;
+}
+.slide-picture-dialog::backdrop { background: #101023bc; }
+.slide-picture-dialog img { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+.slide-picture-dialog p { margin: 0; color: #44435a; font-size: clamp(13px, 1.3vw, 24px); }
+.slide-picture-dialog .slide-play-button { position: absolute; right: 6px; top: 6px; background: #343449; color: white; border-radius: 50%; }

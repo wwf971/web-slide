@@ -1,0 +1,347 @@
+{
+  "formatVersion": 2,
+  "label": "Paper in flight",
+  "description": "",
+  "folder": "Library/Illustrations",
+  "aspect": "16:9",
+  "pageWidth": 1280,
+  "pageList": [],
+  "objects": {
+    "nodes": [
+      {
+        "id": "wing",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 577,
+          "y": 116
+        },
+        "size": {
+          "width": 613,
+          "height": 241
+        },
+        "depth": -1,
+        "style": {
+          "fill": "#CEE4F6B8",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              0.025,
+              70.572
+            ],
+            [
+              99.952,
+              0.01
+            ],
+            [
+              40.294,
+              99.783
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "wing-fold",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 835,
+          "y": 119
+        },
+        "size": {
+          "width": 372,
+          "height": 366
+        },
+        "depth": -1,
+        "style": {
+          "fill": "#DFD5F5B8",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              0.068,
+              66.787
+            ],
+            [
+              99.84,
+              0.111
+            ],
+            [
+              41.224,
+              99.744
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "tail",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 823,
+          "y": 374
+        },
+        "size": {
+          "width": 100,
+          "height": 172
+        },
+        "depth": -1,
+        "style": {
+          "fill": "#CBE9DEB8",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              7.518,
+              0.573
+            ],
+            [
+              99.927,
+              42.901
+            ],
+            [
+              0.609,
+              99.49
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "plane",
+        "renderer": {
+          "type": "group"
+        },
+        "data": {
+          "name": "Paper plane"
+        },
+        "group": {
+          "nodeIdList": [
+            "wing",
+            "wing-fold",
+            "tail"
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "spark-a",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 633,
+          "y": 117
+        },
+        "size": {
+          "width": 48,
+          "height": 90
+        },
+        "depth": 0,
+        "style": {
+          "fill": "#FAE9BDB8",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              0,
+              50
+            ],
+            [
+              50,
+              0
+            ],
+            [
+              100,
+              50
+            ],
+            [
+              50,
+              100
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "spark-b",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 731,
+          "y": 101
+        },
+        "size": {
+          "width": 20,
+          "height": 36
+        },
+        "depth": 0,
+        "style": {
+          "fill": "#CBE9DEB8",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              0,
+              50
+            ],
+            [
+              50,
+              0
+            ],
+            [
+              100,
+              50
+            ],
+            [
+              50,
+              100
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "spark-c",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 1107,
+          "y": 504
+        },
+        "size": {
+          "width": 26,
+          "height": 46
+        },
+        "depth": 0,
+        "style": {
+          "fill": "#DFD5F5B8",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              0,
+              50
+            ],
+            [
+              50,
+              0
+            ],
+            [
+              100,
+              50
+            ],
+            [
+              50,
+              100
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "spark-d",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 1144,
+          "y": 416
+        },
+        "size": {
+          "width": 42,
+          "height": 76
+        },
+        "depth": 0,
+        "style": {
+          "fill": "#FAE9BDB8",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              0,
+              50
+            ],
+            [
+              50,
+              0
+            ],
+            [
+              100,
+              50
+            ],
+            [
+              50,
+              100
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "sparks",
+        "renderer": {
+          "type": "group"
+        },
+        "data": {
+          "name": "Light"
+        },
+        "group": {
+          "nodeIdList": [
+            "spark-a",
+            "spark-b",
+            "spark-c",
+            "spark-d"
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "flight",
+        "renderer": {
+          "type": "group"
+        },
+        "data": {
+          "name": "Paper in flight"
+        },
+        "group": {
+          "nodeIdList": [
+            "plane",
+            "sparks"
+          ]
+        },
+        "handles": []
+      }
+    ],
+    "connections": []
+  }
+}

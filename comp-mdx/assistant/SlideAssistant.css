@@ -1,0 +1,23 @@
+/* The assistant of Slides (SlideAssistant.jsx, doc/slide-assistant.md). The panel, its box and its bar are
+   ai-utils'; here: how they stand in the portal (Material UI in the look of the page, whose variables
+   ai-utils draws with already), and the button that shows the panel. */
+
+/* beside what the portal shows: as tall as the row, its own inside scrolling */
+.ai-assistant-side.slide-assistant-surface {
+	font-size: 14px;
+	line-height: 1.5;
+	border-left: 1px solid var(--mui-palette-divider);
+}
+
+.slide-assistant-surface .ai-chat-panel-head {
+	padding-left: 12px;
+}
+
+/* ---------- the button that shows the panel (the bar of the portal, the bar of the editor) ---------- */
+.slide-assistant-toggle.MuiToggleButton-root {
+	gap: 6px;
+	padding: 3px 10px;
+	text-transform: none;
+	white-space: nowrap;
+	line-height: 1.5;
+}

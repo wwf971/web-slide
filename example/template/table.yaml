@@ -1,0 +1,26 @@
+# A page template of the app Slides (kind template): a page kept to make pages of any deck from.
+# In the editor: New page from a template. Its words are placeholders, typed over where they stand.
+# Written into the object of the app by script-page/example-write.mjs.
+formatVersion: 1
+folder: Visual
+label: Comparison table
+description: 'A table card (rows and columns typed in the editor), drawn larger by its scale, with what to read from it beside it.'
+aspect: '16:9'
+pageWidth: 1280
+scene:
+  label: Comparison table
+  diagram:
+    nodes:
+      - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+      - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Title of the comparison, textPx: 40, weight: bold }, handles: [] }
+      - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+      - { id: table-card, renderer: { type: table }, position: { x: 80, y: 168 }, size: { width: 600, height: auto }, scale: 1.6, data: { name: Options compared, fields: [{ id: criterion, label: Criterion }, { id: a, label: Option A }, { id: b, label: Option B }], rows: [{ id: cost, criterion: Cost, a: low, b: medium }, { id: speed, criterion: Speed, a: medium, b: high }, { id: effort, criterion: Effort to start, a: a day, b: a week }, { id: risk, criterion: Risk, a: known, b: new }] }, handles: [] }
+      - { id: head, renderer: { type: text }, position: { x: 744, y: 168 }, size: { width: 456, height: auto }, data: { text: What the table says, textPx: 28, weight: bold }, handles: [] }
+      - { id: point-dot-1, renderer: { type: shape }, position: { x: 744, y: 233 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+      - { id: point-1, renderer: { type: text }, position: { x: 774, y: 224 }, size: { width: 426, height: auto }, data: { text: The row that decides, textPx: 22 }, handles: [] }
+      - { id: point-dot-2, renderer: { type: shape }, position: { x: 744, y: 280 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+      - { id: point-2, renderer: { type: text }, position: { x: 774, y: 271 }, size: { width: 426, height: auto }, data: { text: What the two have in common, textPx: 22 }, handles: [] }
+      - { id: point-dot-3, renderer: { type: shape }, position: { x: 744, y: 327 }, size: { width: 12, height: 12 }, style: { fill: '#2563eb', stroke: none }, data: { shape: ellipse, strokeWidth: 0 }, handles: [] }
+      - { id: point-3, renderer: { type: text }, position: { x: 774, y: 318 }, size: { width: 426, height: auto }, data: { text: 'The choice, and why', textPx: 22 }, handles: [] }
+      - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+      - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }

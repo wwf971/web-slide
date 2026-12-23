@@ -1,0 +1,22 @@
+# A page template of the app Slides (kind template): a page kept to make pages of any deck from.
+# In the editor: New page from a template. Its words are placeholders, typed over where they stand.
+# Written into the object of the app by script-page/example-write.mjs.
+formatVersion: 1
+folder: Visual
+label: Picture with caption
+description: "A picture at the left with its caption, and what to see in it at the right. Replace the picture in the editor: Picture from a file…"
+aspect: '16:9'
+pageWidth: 1280
+scene:
+  label: Picture with caption
+  diagram:
+    nodes:
+      - { id: page, renderer: { type: scene-box }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: Page, ratio: '16:9' }, handles: [] }
+      - { id: title, renderer: { type: text }, position: { x: 80, y: 52 }, size: { width: 1120, height: auto }, data: { text: Title of the page, textPx: 40, weight: bold }, handles: [] }
+      - { id: title-bar, renderer: { type: shape }, position: { x: 80, y: 116 }, size: { width: 64, height: 12 }, style: { fill: none, stroke: blue }, data: { shape: rect, radius: 0, sideList: [top], strokeWidth: 4 }, handles: [] }
+      - { id: picture, renderer: { type: card-image }, position: { x: 80, y: 168 }, size: { width: 608, height: 380 }, data: { src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'><rect width='480' height='300' fill='%23e2e8f0'/><circle cx='372' cy='84' r='34' fill='%23f8fafc'/><path d='M0 250 L130 120 L215 200 L300 96 L480 262 L480 300 L0 300Z' fill='%2394a3b8'/><path d='M0 278 L96 206 L176 262 L262 190 L480 290 L480 300 L0 300Z' fill='%2364748b'/></svg>", alt: A placeholder picture }, handles: [] }
+      - { id: caption, renderer: { type: text }, position: { x: 80, y: 562 }, size: { width: 608, height: auto }, data: { text: 'Figure 1: what the picture shows (a placeholder: put your own picture here)', textPx: 18, tone: slate }, handles: [] }
+      - { id: head, renderer: { type: text }, position: { x: 736, y: 168 }, size: { width: 464, height: auto }, data: { text: What to see in it, textPx: 28, weight: bold }, handles: [] }
+      - { id: words, renderer: { type: text }, position: { x: 736, y: 222 }, size: { width: 464, height: auto }, data: { text: 'Two or three sentences on what the picture shows and why it matters here. Keep them short: the picture carries the page.', textPx: 22 }, handles: [] }
+      - { id: footer-path, renderer: { type: slide-path }, position: { x: 80, y: 668 }, size: { width: 800, height: 28 }, data: { textPx: 16 }, handles: [] }
+      - { id: footer-number, renderer: { type: slide-number }, position: { x: 1000, y: 668 }, size: { width: 200, height: 28 }, data: { align: right, textPx: 16 }, handles: [] }

@@ -1,0 +1,242 @@
+{
+  "formatVersion": 2,
+  "label": "AI agent icon",
+  "description": "",
+  "folder": "Library/Icons",
+  "aspect": "16:9",
+  "pageWidth": 1280,
+  "pageList": [],
+  "objects": {
+    "nodes": [
+      {
+        "id": "agent-2",
+        "renderer": {
+          "type": "group"
+        },
+        "data": {
+          "name": "AI agent icon"
+        },
+        "group": {
+          "nodeIdList": [
+            "agent-2-aerial",
+            "agent-2-signal",
+            "agent-2-ear-left",
+            "agent-2-ear-right",
+            "agent-2-head",
+            "agent-2-eye-left",
+            "agent-2-eye-right"
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-aerial",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 1027,
+          "y": 301
+        },
+        "size": {
+          "width": 12,
+          "height": 40
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "rect",
+          "strokeWidth": 0,
+          "radius": 0
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-signal",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 1016,
+          "y": 277
+        },
+        "size": {
+          "width": 34,
+          "height": 34
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "diamond",
+          "strokeWidth": 0
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-ear-left",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 939,
+          "y": 359
+        },
+        "size": {
+          "width": 18,
+          "height": 38
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "rect",
+          "strokeWidth": 0,
+          "radius": 0
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-ear-right",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 1109,
+          "y": 359
+        },
+        "size": {
+          "width": 18,
+          "height": 38
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "rect",
+          "strokeWidth": 0,
+          "radius": 0
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-head",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 964,
+          "y": 327
+        },
+        "size": {
+          "width": 138,
+          "height": 108
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              13.768,
+              0
+            ],
+            [
+              86.232,
+              0
+            ],
+            [
+              100,
+              17.593
+            ],
+            [
+              100,
+              82.407
+            ],
+            [
+              86.232,
+              100
+            ],
+            [
+              13.768,
+              100
+            ],
+            [
+              0,
+              82.407
+            ],
+            [
+              0,
+              17.593
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-eye-left",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 997,
+          "y": 361
+        },
+        "size": {
+          "width": 21,
+          "height": 37
+        },
+        "depth": 2,
+        "style": {
+          "fill": "#FFF2CF",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "rect",
+          "strokeWidth": 0,
+          "radius": 0
+        },
+        "handles": []
+      },
+      {
+        "id": "agent-2-eye-right",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 1048,
+          "y": 361
+        },
+        "size": {
+          "width": 21,
+          "height": 37
+        },
+        "depth": 2,
+        "style": {
+          "fill": "#FFF2CF",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "rect",
+          "strokeWidth": 0,
+          "radius": 0
+        },
+        "handles": []
+      }
+    ],
+    "connections": []
+  }
+}

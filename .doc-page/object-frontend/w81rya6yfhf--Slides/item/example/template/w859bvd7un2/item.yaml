@@ -1,0 +1,27 @@
+itemId: w859bvd7un2
+name: ""
+lang: yaml
+contentType: text/yaml
+fileExt: yaml
+owner:
+  ref: frontend:w81rya6yfhf
+versionIdHead: w859bvd7o8w
+isDeleted: false
+isLocked: false
+timeCreated: 20261221_21505855+09
+versionList:
+  - versionId: w859bvd7o8w
+    versionIdPrevList: []
+    time: 20261221_21505855+09
+    note: the example template paper-flight written again (example-write.mjs)
+    size: 6358
+    hash: 67ffeb716407c33c683db1bb652082a0c997bbbe
+    isLocked: false
+    dependencyList: []
+eventList:
+  - eventType: create
+    time: 20261221_21505855+09
+    versionId: w859bvd7o8w
+  - eventType: updateInPlace
+    time: 20261221_22345101+09
+    versionId: w859bvd7o8w

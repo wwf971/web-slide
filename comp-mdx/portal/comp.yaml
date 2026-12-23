@@ -1,0 +1,6 @@
+# The portal of the package slide (doc/slide-portal.md; react-doc: main/doc_page_impl_portal.md): a component
+# rendered by the host of a portal in the placement portal, in the whole window, never written as a block.
+compList:
+  - tagName: SlidePortal
+    entry: ./slide-portal-comp.js
+    export: SlidePortalDefine

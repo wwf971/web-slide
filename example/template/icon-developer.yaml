@@ -1,0 +1,198 @@
+{
+  "formatVersion": 2,
+  "label": "Developer icon",
+  "description": "",
+  "folder": "Library/Icons",
+  "aspect": "16:9",
+  "pageWidth": 1280,
+  "pageList": [],
+  "objects": {
+    "nodes": [
+      {
+        "id": "developer-2",
+        "renderer": {
+          "type": "group"
+        },
+        "data": {
+          "name": "Developer icon"
+        },
+        "group": {
+          "nodeIdList": [
+            "developer-2-head",
+            "developer-2-shoulders",
+            "developer-2-computer",
+            "developer-2-key",
+            "developer-2-base"
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "developer-2-head",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 598,
+          "y": 279
+        },
+        "size": {
+          "width": 84,
+          "height": 84
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "ellipse",
+          "strokeWidth": 0
+        },
+        "handles": []
+      },
+      {
+        "id": "developer-2-shoulders",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 558,
+          "y": 379
+        },
+        "size": {
+          "width": 164,
+          "height": 66
+        },
+        "depth": 1,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              0,
+              100
+            ],
+            [
+              0,
+              63.636
+            ],
+            [
+              19.512,
+              0
+            ],
+            [
+              80.488,
+              0
+            ],
+            [
+              100,
+              63.636
+            ],
+            [
+              100,
+              100
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "developer-2-computer",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 561,
+          "y": 369
+        },
+        "size": {
+          "width": 158,
+          "height": 68
+        },
+        "depth": 2,
+        "style": {
+          "fill": "#FFFFFF",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "hexagon",
+          "strokeWidth": 0,
+          "pointList": [
+            [
+              0,
+              0
+            ],
+            [
+              100,
+              0
+            ],
+            [
+              90.506,
+              100
+            ],
+            [
+              9.494,
+              100
+            ]
+          ]
+        },
+        "handles": []
+      },
+      {
+        "id": "developer-2-key",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 626,
+          "y": 390
+        },
+        "size": {
+          "width": 28,
+          "height": 28
+        },
+        "depth": 3,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "diamond",
+          "strokeWidth": 0
+        },
+        "handles": []
+      },
+      {
+        "id": "developer-2-base",
+        "renderer": {
+          "type": "shape"
+        },
+        "position": {
+          "x": 549,
+          "y": 444
+        },
+        "size": {
+          "width": 182,
+          "height": 13
+        },
+        "depth": 2,
+        "style": {
+          "fill": "#393651",
+          "stroke": "none"
+        },
+        "data": {
+          "shape": "rect",
+          "strokeWidth": 0,
+          "radius": 0
+        },
+        "handles": []
+      }
+    ],
+    "connections": []
+  }
+}
