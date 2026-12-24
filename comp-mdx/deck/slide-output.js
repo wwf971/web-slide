@@ -1,3 +1,5 @@
+import { slidePictureSrcIsOwn } from './slide-picture-hold.js';
+
 // The editable diagram stays intact. A popup is a picture on that diagram,
 // referenced by id, never a second copy of its bytes on the button.
 export function slideOutputScene(scene, format = 'play') {
@@ -47,7 +49,8 @@ export function slidePopupImage(scene, link) {
 	if (typeof link !== 'string' || !link.startsWith('picture:')) return null;
 	const node = scene?.diagram?.nodes?.find(n => n.id === link.slice(8));
 	const src = node?.data?.src;
-	if (node?.renderer?.type !== 'card-image' || typeof src !== 'string' || !/^data:image\//i.test(src)) return null;
+	// a picture the deck holds itself: as it is kept, or held aside while it is edited
+	if (node?.renderer?.type !== 'card-image' || !slidePictureSrcIsOwn(src)) return null;
 	return { src, alt: node.data.alt || node.id, caption: node.slideCaption || '' };
 }
 

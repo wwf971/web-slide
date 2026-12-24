@@ -7,7 +7,9 @@ import { parse } from 'yaml';
 import { observable, runInAction } from 'mobx';
 import { slidePageListGet } from '../deck/slide-deck.js';
 import { SLIDE_EXAMPLE_LIST } from './slide-example.js';
-import { SlideLibraryStore, slideTextParse } from './SlideLibraryStore.js';
+import { SlideLibraryStore, slideTextBuild, slideTextParse } from './SlideLibraryStore.js';
+import { slidePictureHold, slidePictureTextHold, slidePictureValueHold } from '../deck/slide-picture-hold.js';
+import { templateBuild } from '../deck/slide-template.js';
 
 // The library with nothing to write to (a page of its own, no storage), and the examples a new deck is made from.
 
@@ -239,3 +241,57 @@ test('citation stacks number across the page, support manual labels and keep URL
 	for (const unsafe of ['javascript:alert(1)', 'data:text/html,hello', 'text']) assert.equal(citationUrl(unsafe), '');
 	assert.throws(() => citationCheck({ entries:[] }));
 });
+
+// ---------- pictures held aside while a deck is edited (doc/slide-deck.md#pictures-held-aside) ----------
+
+test('whatever the library takes is kept with its pictures written back, and never without one', () => {
+	const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+	let saved;
+	Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: () => saved, setItem: (_key, text) => { saved = text; } } });
+	const library = new SlideLibraryStore();
+	try {
+		const photo = `data:image/jpeg;base64,${Buffer.from('a photograph '.repeat(4000)).toString('base64')}`;
+		const deck = {
+			version: 1, title: 'Photos', slide: { aspect: '16:9', pageWidth: 1280 },
+			sceneList: [{ path: '/a', label: 'A', diagram: { nodes: [
+				{ id: 'page', renderer: { type: 'scene-box' }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, data: { name: 'Page', ratio: '16:9' }, handles: [] },
+				{ id: 'picture', renderer: { type: 'card-image' }, position: { x: 40, y: 40 }, size: { width: 300, height: 200 }, data: { src: photo, alt: 'a photograph' }, handles: [] },
+			] } }],
+		};
+		const text = slideTextBuild(deck);
+		// the deck as an editor holds it: short, the photograph named by a url of the page
+		const held = slidePictureTextHold(text);
+		assert.ok(held.length < 2000 && held.includes('blob:'));
+		// a deck saved from an editor
+		const id = library.deckCreate({ title: 'Photos' });
+		assert.ok(library.deckSave(id, held));
+		assert.deepEqual(slideTextParse(library.deckGet(id).text).data, deck);
+		assert.ok(!saved.includes('blob:'), 'what the browser keeps names no held picture');
+		assert.ok(JSON.parse(saved).deckList[0].text.includes(photo));
+		// a deck given whole, as held
+		const made = library.deckCreateFromText(held);
+		assert.equal(made.code, 0);
+		assert.deepEqual(slideTextParse(library.deckGet(made.data.id).text).data, deck);
+		// a template kept from a deck being edited (its values as the editor holds them)
+		const templateId = library.templateCreate(templateBuild(slidePictureValueHold(deck), { label: 'With a photo', paths: ['/a'] }));
+		assert.ok(templateId);
+		assert.ok(library.templateGet(templateId).text.includes(photo));
+		assert.ok(!library.templateGet(templateId).text.includes(slidePictureHold(photo)));
+		// a picture held nowhere (the page that held it is gone): not kept, the deck as it was, the reason said
+		const kept = library.deckGet(id).text;
+		const lost = held.replace(/blob:[^\s"']+/, 'blob:nodedata:00000000-0000-0000-0000-000000000000');
+		assert.equal(library.deckSave(id, lost), false);
+		assert.equal(library.deckGet(id).text, kept);
+		assert.match(library.deckFailures.get(id), /no longer held by this page/);
+		assert.equal(library.deckCreateFromText(lost).code, -1);
+		assert.ok(!saved.includes('blob:'));
+		// saved again as it should be: the failure is gone
+		assert.ok(library.deckSave(id, held));
+		assert.equal(library.deckFailures.size, 0);
+	} finally {
+		library.dispose();
+		if (previous) Object.defineProperty(globalThis, 'localStorage', previous);
+		else delete globalThis.localStorage;
+	}
+});
+

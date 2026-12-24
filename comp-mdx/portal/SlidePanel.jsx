@@ -39,7 +39,7 @@ export const SlidePanel = observer(function SlidePanel({ editor, ui }) {
 				{tabId === 'deck' ? <PanelDeck editor={editor} /> : null}
 				{featureTab ? <div className="slide-panel-feature doc-vis-panel-body is-card-floating">{featureTab.Head ? <div className="slide-panel-feature-head"><featureTab.Head panel={panel} /></div> : null}<featureTab.Body panel={panel} /></div> : null}
 			</div>
-			{tabId === 'selection' && panel.card && <OutputField canvas={panel.card.editor} />}
+			{tabId === 'selection' ? <PanelOutput panel={panel} /> : null}
 		</aside>
 	);
 });
@@ -63,6 +63,13 @@ const SelectionForm = observer(function SelectionForm({ card }) {
 			{card ? <DiagramEditCardContent editor={card.editor} model={card.model} onClose={null} headActionList={card.headActionList ?? []} /> : <p className="doc-note slide-panel-empty">{t('Select something on the page: its properties are edited here.')}</p>}
 		</div>
 	);
+});
+
+// what is shown of the selection in what is taken away (read here, so the panel around it is not drawn again
+// whenever the card of the selection is made anew)
+const PanelOutput = observer(function PanelOutput({ panel }) {
+	const canvas = panel.card?.editor;
+	return canvas ? <OutputField canvas={canvas} /> : null;
 });
 
 const OutputField = observer(function OutputField({ canvas }) {
@@ -101,7 +108,7 @@ const PanelPage = observer(function PanelPage({ editor }) {
 	const stateList = editor.stateList;
 	return (
 		<Stack spacing={1.5} className="slide-panel-form">
-			<TextField {...fieldProps} label={t('Name of the page')} value={page.label} disabled={isLocked} onChange={event => editor.pageLabelSet(page.path, event.target.value)} />
+			<TextCommit label={t('Name of the page')} value={page.label} disabled={isLocked} onCommit={name => editor.pageLabelSet(page.path, name)} />
 			<div className="slide-panel-fact"><span>{t('Path')}</span><span>{page.path}</span></div>
 			<div className="slide-panel-fact"><span>{t('Page number')}</span><span>{slideNumberTextGet(editor.value, page.path) || t('none')}</span></div>
 			<FormControlLabel control={<Switch size="small" checked={page.isCounted} disabled={isLocked} onChange={event => editor.pageSlideSet(page.path, 'number.isCounted', event.target.checked ? '' : false)} />} label={t('Counted in the page numbers')} />
@@ -194,15 +201,17 @@ const PanelDeck = observer(function PanelDeck({ editor }) {
 });
 
 // a name typed and kept when the field is left (or Enter): a name written into the page at every letter would
-// draw the page again at every letter
-function TextCommit({ value, onCommit, disabled, ariaLabel }) {
+// draw the page again at every letter, and a name is kept without the spaces around it, so one written at
+// every letter could never have a space typed at its end (the name of a page lost the space before its next word).
+// label: a field with its label over it, as the others of the form; without one, a line of a row
+function TextCommit({ value, onCommit, disabled, ariaLabel, label }) {
 	const [draft, draftSet] = useState(null);
 	const commit = () => {
 		const text = String(draft ?? '').trim();
 		if (draft !== null && text && text !== value) onCommit(text);
 		draftSet(null);
 	};
-	return <TextField size="small" variant="standard" value={draft ?? value} disabled={disabled} aria-label={ariaLabel} sx={{ flex: 1 }}
+	return <TextField {...(label ? { ...fieldProps, label } : { size: 'small', variant: 'standard', 'aria-label': ariaLabel, sx: { flex: 1 } })} value={draft ?? value} disabled={disabled}
 		onChange={event => draftSet(event.target.value)} onBlur={commit}
 		onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.querySelector('input')?.blur(); else if (event.key === 'Escape') { event.stopPropagation(); draftSet(null); } }} />;
 }

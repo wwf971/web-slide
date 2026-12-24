@@ -227,6 +227,29 @@ The other fields are `formatVersion: 2`, `label`, `description`, `folder`, `aspe
 
 `slide-template.js` builds snapshots and copies. Pages adapt to the destination aspect and size through `slidePageFromTemplate`. Text keeps its font size. Loose objects keep their size. Home places loose objects on a separate page. The editor puts them on the active page. A copied page can record provenance in `slide.from`. Rendering and editing never require a lookup of the template.
 
+## Pictures held aside
+
+**A picture of a deck is kept in the deck itself, as text** (the `src` of a `card-image`: a data: url), so a deck is one text that needs nothing else wherever it goes. **While a deck is edited, its large pictures are held aside** (`deck/slide-picture-hold.js`): the deck the editor works on names each by a short url of the browser (a blob: url, which draws as any url does), and the deck that is kept, taken away or given to another place has them written back.
+
+<!--renderComp=DiagramText-->
+```text
+kept: the library, a file taken away              edited: the session of an editor
+src: data:image/jpeg;base64,/9j/4AAQ…  (7 MB)     src: blob:https://…/3c0e…  (60 letters)
+
+     a deck opened, read again, a template inserted, nodes given  ──►  held
+     held  ──►  Save, a template kept (the library), Export (valueWhole)
+```
+
+Why: a photograph is millions of letters of the text of its page, and the editor reads that text, writes it again, compares it and keeps a state of it for undo at every change. With the pictures in the text, one photograph of 7 MB made every change of its page freeze about 0.3 s and every change of page about 0.9 s; held aside, a page with photographs changes as any other.
+
+- **One table for the tab**, url to data: url and back, by content: the same picture twice is one url. A picture is held when it is a data: url of at least `SLIDE_PICTURE_HOLD_MIN` letters (4096): an icon stays where it is.
+- **What the session holds is the deck held**: `editor.value`, `editor.text` (what tells one state of the deck from another), the two histories, the clipboard of the tab. Everything this page draws from it (the canvas, a still, the play) draws the held picture.
+- **What comes in is held where it comes in** (`SlideEditorStore`): the deck as it opens and as it is read again after it was written elsewhere, a template inserted, a page made of nodes given (the assistant's), a picture chosen from a file (`pictureChoose`).
+- **What is kept is written back in ONE place**: every text the library takes passes `SlideLibraryStore.textKeptOf` (`itemAdd`, `deckSave`), whoever hands it over, so nothing kept names a held picture. A file taken away is made of `editor.buildValueWhole`.
+- **A deck is never written without a picture.** A url of a picture held nowhere (the tab that held it is gone) refuses the writing: Save fails with why, and the deck as last saved stays.
+- **Written back, a long text is on one line**: folded every eighty letters, a photograph was half as long again, and slow to read.
+- **Whether a `src` is a picture of the deck itself** (a button opening it larger, the choices of a link) is asked of `slidePictureSrcIsOwn`: a data: url of an image, or a picture held.
+
 ## Partitions
 
 A deck and a template are data items of an object of the type `slide.library` (`type.yaml`), in one of its partitions:

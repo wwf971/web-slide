@@ -3,6 +3,7 @@ import { parse as yamlParse, stringify as yamlStringify } from 'yaml';
 import { SLIDE_KIND_DECK, SLIDE_KIND_TEMPLATE, SLIDE_PARTITION_EXAMPLE, SLIDE_PARTITION_OWN } from '../slide-app.js';
 import { templateFolder, templateScenesBuild } from '../deck/slide-template.js';
 import { slideDeckInfoGet, slideDeckNew, slidePageListGet, slideTemplateRead } from '../deck/slide-deck.js';
+import { slidePictureTextRestore } from '../deck/slide-picture-hold.js';
 import { SLIDE_REASON } from './slide-reason.js';
 
 // The decks and the page templates there are (doc/slide-portal.md#what-is-kept): those the package brings
@@ -291,8 +292,19 @@ export class SlideLibraryStore {
 		}
 	}
 
-	itemAdd(kind, text, name) {
+	// The text of a deck or a template as it is kept: its pictures written back (deck/slide-picture-hold.js:
+	// an editor works on a deck whose large pictures are held aside). EVERY text the library takes passes
+	// here, so nothing kept names a held picture, whoever hands the text over. -> { text } or { message }
+	// (a picture held nowhere: the text is not kept without it)
+	textKeptOf(text) {
+		try { return { text: slidePictureTextRestore(text) }; } catch (error) { return { message: String(error?.message ?? error) }; }
+	}
+
+	itemAdd(kind, textGiven, name) {
 		if (this.isReadOnly) return '';
+		const kept = this.textKeptOf(textGiven);
+		if (kept.text === undefined) { this.keepProblem = { id: '', message: kept.message }; return ''; }
+		const { text } = kept;
 		const id = idNew();
 		const item = { id, text, isOwn: true, timeCreated: Date.now(), timeChanged: Date.now() };
 		if (kind === SLIDE_KIND_DECK) this.deckList.push(item); else this.templateList.push(item);
@@ -341,9 +353,12 @@ export class SlideLibraryStore {
 		return SLIDE_REASON.deckOfApp;
 	}
 
-	deckSave(id, text) {
+	deckSave(id, textGiven) {
 		const deck = this.deckGet(id);
 		if (!deck || this.deckChangeReasonGet(id)) return false;
+		const kept = this.textKeptOf(textGiven);
+		if (kept.text === undefined) { this.deckFailures.set(id, kept.message); return false; }
+		const { text } = kept;
 		// A failed remote write leaves the local copy available for a retry.
 		const retry = this.deckFailures.has(id) || this.keepProblem?.id === id;
 		if (deck.text === text && !retry) return true;

@@ -1,3 +1,4 @@
+import { slidePictureHold } from '../deck/slide-picture-hold.js';
 import { t } from '../i18n/slide-i18n.js';
 
 // The image kind supplies its own section inside the Node tab. A file may
@@ -19,6 +20,8 @@ export function pictureSectionListGet({ nodeId, editor, store, change }) {
 
 // Decode before making a history step so an unreadable file leaves the
 // previous picture intact. SVGs are images, never injected as markup.
+// What is handed on is the picture as an editor holds it: a large one held
+// aside (deck/slide-picture-hold.js), written back when the deck is kept.
 export function pictureChoose(onReady) {
 	const input = document.createElement('input');
 	input.type = 'file';
@@ -29,7 +32,7 @@ export function pictureChoose(onReady) {
 		const reader = new FileReader();
 		reader.onload = () => {
 			const image = new Image();
-			image.onload = () => onReady({ src: String(reader.result), alt: file.name }, image);
+			image.onload = () => onReady({ src: slidePictureHold(String(reader.result)), alt: file.name }, image);
 			image.src = String(reader.result);
 		};
 		reader.readAsDataURL(/\.svg$/i.test(file.name) ? file.slice(0, file.size, 'image/svg+xml') : file);

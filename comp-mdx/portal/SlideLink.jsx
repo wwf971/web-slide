@@ -3,6 +3,7 @@ import { observer } from 'mobx-react-lite';
 import { Link2, Unlink } from 'lucide-react';
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, MenuItem, TextField, Tooltip } from '../slide-kit.js';
 import { linkIconSource, linkSelection, linkSelectionSet } from '../deck/slide-link.js';
+import { slidePictureSrcIsOwn } from '../deck/slide-picture-hold.js';
 import { t } from '../i18n/slide-i18n.js';
 
 export function linkDialogOpen(editor, canvas = editor.session.panel.card?.editor) {
@@ -39,7 +40,7 @@ export const LinkDialog = observer(function LinkDialog({ editor }) {
 	};
 	const choices = [['page:first', t('First page')], ['page:prev', t('Previous page')], ['page:next', t('Next page')], ['page:last', t('Last page')],
 		['overview:', t('Every page at once (O)')],
-		...canvas.store.nodes.filter(node => node.renderer?.type === 'card-image' && node.data.src?.startsWith('data:image/'))
+		...canvas.store.nodes.filter(node => node.renderer?.type === 'card-image' && slidePictureSrcIsOwn(node.data.src))
 			.map(node => ['picture:' + node.id, t('Open picture') + ' · ' + node.id]),
 		...editor.pageList.map(page => [page.path, page.label + ' · ' + page.path])];
 	return <Dialog open onClose={editor.dialogClose} fullWidth maxWidth="sm">

@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+import { comparer, computed } from 'mobx';
 import { observer } from 'mobx-react-lite';
 import { Copy, FilePlus2, FolderPlus, Frame, ListOrdered, LayoutTemplate, Presentation, Trash2 } from 'lucide-react';
 import { IconButton, Tooltip, TreeView } from '../slide-kit.js';
@@ -19,6 +21,8 @@ const keyOfSection = path => `section:${path}`;
 const keyOfPage = path => `page:${path}`;
 const keyOfState = (path, id) => `state:${path}#${id}`;
 
+// text: what a row says at its end, of the deck (the number of a page, the pages a folder holds); what is
+// said in the language shown (a build target) is said where the row is drawn
 export function slideTreeItemListBuild(editor) {
 	const itemList = [];
 	const sectionSeen = new Set();
@@ -27,13 +31,13 @@ export function slideTreeItemListBuild(editor) {
 		const parent = path.slice(0, path.lastIndexOf('/'));
 		if (parent) sectionAdd(parent, editor.sectionList.find(section => section.path === parent)?.label ?? parent.slice(parent.lastIndexOf('/') + 1));
 		sectionSeen.add(path);
-		itemList.push({ id: keyOfSection(path), parentId: parent ? keyOfSection(parent) : null, name: label, isFolder: true, kind: 'section', path });
+		itemList.push({ id: keyOfSection(path), parentId: parent ? keyOfSection(parent) : null, name: label, isFolder: true, kind: 'section', path, text: String(editor.pageList.filter(page => inFolder(page.path, path)).length) });
 	};
 	const sectionLabelOf = path => editor.sectionList.find(section => section.path === path)?.label ?? path.slice(path.lastIndexOf('/') + 1);
 	for (const page of editor.pageList) {
 		sectionAdd(page.sectionPath, sectionLabelOf(page.sectionPath));
 		const stateList = slideStateListGet(page.scene).filter(state => !state.isDefault);
-		itemList.push({ id: keyOfPage(page.path), parentId: page.sectionPath ? keyOfSection(page.sectionPath) : null, name: page.label, isFolder: stateList.length > 0, kind: 'page', path: page.path, sectionPath: page.sectionPath });
+		itemList.push({ id: keyOfPage(page.path), parentId: page.sectionPath ? keyOfSection(page.sectionPath) : null, name: page.label, isFolder: stateList.length > 0, kind: 'page', path: page.path, sectionPath: page.sectionPath, text: slideNumberTextGet(editor.value, page.path, '{page}') });
 		for (const state of stateList) itemList.push({ id: keyOfState(page.path, state.id), parentId: keyOfPage(page.path), name: state.label, kind: 'state', path: page.path, stateId: state.id });
 	}
 	// a section holding no page yet
@@ -52,7 +56,11 @@ export function slideTreeItemListBuild(editor) {
 }
 
 export const SlideTree = observer(function SlideTree({ editor, ui }) {
-	const itemList = slideTreeItemListBuild(editor);
+	// The rows, compared by what they say: the deck is read again at every change made on the canvas, and
+	// almost none of them changes a row. The same rows are the same list, and the tree is not drawn again
+	// (doc/slide-portal.md#what-a-change-draws)
+	const itemListBox = useMemo(() => computed(() => slideTreeItemListBuild(editor), { equals: comparer.structural }), [editor]);
+	const itemList = itemListBox.get();
 	const isEditable = editor.isEditable;
 	const open = (item) => {
 		if (item.kind === 'build') editor.buildOpen(item.target.id);
@@ -150,7 +158,7 @@ export const SlideTree = observer(function SlideTree({ editor, ui }) {
 			isHeadSticky
 			searchPlaceholder={t('Find a resource')}
 			iconOf={item => (item.kind === 'build' ? <ListOrdered size={16} /> : item.kind === 'page' ? <Presentation size={15} /> : item.kind === 'state' ? <Frame size={14} /> : undefined)}
-			textOf={item => (item.kind === 'build' ? t('Build target') : item.kind === 'page' ? slideNumberTextGet(editor.value, item.path, '{page}') : item.kind === 'section' ? String(editor.pageList.filter(page => inFolder(page.path, item.path)).length) : '')}
+			textOf={item => (item.kind === 'build' ? t('Build target') : item.text ?? '')}
 			menuOf={menuOf}
 			spaceMenuOf={spaceMenuOf}
 			onRename={isEditable ? rename : undefined}

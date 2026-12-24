@@ -91,7 +91,7 @@ a command of the tree or the panel       a drawing on the canvas
 ```
 
 - **Every change of the document goes through the session's `docChange`**, so one history takes them all back, whatever was done on the canvas between them.
-- **The canvas keeps a history of its own** while a page is open. What it changed becomes one step of the deck's history when another page is opened, a command of the tree or the panel runs, or the deck's undo is pressed.
+- **The canvas keeps a history of its own** while a page is open. What it changed becomes one step of the deck's history when another page is opened, a command of the tree or the panel runs, the deck's undo is pressed, or the deck is saved.
 - **The histories are of the session**: kept while the portal is open, never written.
 
 ### The resource tree
@@ -122,7 +122,7 @@ The visual editor of the framework (`DiagramVisualEdit`) on the diagram of the p
 - **Its bar stands in the bar of the editor**, taking no room over the page.
 - **The edit card stands in the edit panel**, never floating beside what is selected (the session's panel is told to dock).
 - **A card of the slide series is told the deck and the page** (`SlideDeckContext`), and a card naming another page says its name as it is now.
-- **Picture from a file…** in the create panel: a picture of the person's is read from a file and **kept in the deck itself** (a data url of a `card-image`), so the deck needs nothing else wherever it goes. It is placed at most 480 wide, in its own proportions.
+- **Picture from a file…** in the create panel: a picture of the person's is read from a file and **kept in the deck itself** (a data url of a `card-image`), so the deck needs nothing else wherever it goes. It is placed at most 480 wide, in its own proportions. While the deck is edited a large picture is held aside ([slide-deck.md](slide-deck.md#pictures-held-aside)): it is in the deck again when the deck is saved.
 
 **Text and position.** Click a text box to select it, drag its words to move it, or double-click to type. Enter keeps the change and Escape cancels it. Under **Selection → Position**, X and Y show the top left in scene coordinates. An unlocked node with its own saved position can be moved by editing either number. A fitted group gets its coordinates from its members.
 
@@ -135,7 +135,7 @@ At the right of the canvas (`SlidePanel.jsx`), in tabs:
 | tab | holds |
 | --- | --- |
 | **Selection** | the edit card of the framework for what is selected on the canvas: how it is drawn and behaves. What a card says is still typed on the card |
-| **Page** | the page on the canvas, as a slide: its name, its path, its number as it reads now, *Counted in the page numbers*, *A number of its own*; its **states** (named, added, deleted); its **animations**; its **notes**; what of it does not fit the deck, each with what repairs it (*Give it a box*, *Fit*) |
+| **Page** | the page on the canvas, as a slide: its name (kept when the field is left or Enter is pressed, Escape gives the typing up), its path, its number as it reads now, *Counted in the page numbers*, *A number of its own*; its **states** (named, added, deleted); its **animations**; its **notes**; what of it does not fit the deck, each with what repairs it (*Give it a box*, *Fit*) |
 | **Deck** | the title, the *Shape of every page*, the count and the size of a page; **page numbers**: the format (chosen from a list, or typed) and the number of the first counted page; how many things of the deck do not fit it |
 | **Structure** | Expand named groups to select their members. Select several elements and press Ctrl/⌘ + G to group them. Groups can also contain other groups. |
 
@@ -144,6 +144,20 @@ On page 2 of *The last copy*, expand a role in **Structure** to edit its icon. T
 - **A new state** is a box of the shape of the deck, half as wide as the page, in its middle, named *State N* with the id `state-N`: to be placed over the part of the page to show.
 - **A new animation** walks through every state of the page and back to the page, started by a link; its name, how it starts, whether it loops, and each step (*Goes to*, *Way, seconds*, *Held, seconds*) are set there.
 - **Changing the shape of the deck** gives every box of every page the new shape, its width kept, as one step.
+
+### What a change draws
+
+**A change draws the thing changed, its properties, and the state of the bar; selecting draws the two things concerned and the edit panel.** Nothing else of the editor is drawn, and nothing of the size of the deck is done: the delay of a click, a drag or a property set does not grow with the number of pages.
+
+- **Each part of the editor reads what it shows** (`SlideEditor.jsx`): the bar (`SlideEditorBar`) whether the deck has changes and what the two undo buttons take back; the canvas (`SlideCanvas`) which page is on it; the dialogs their own; the editor around them only what lays the three columns out. A part reading more is drawn again whenever that changes: the editor reading the text of the page drew itself, the canvas and every card on it at every change.
+- **The canvas is given the same things from one drawing to the next**: its config, its handler and the text it opened on keep one identity while the page stays (`useMemo`, `useCallback`; the text is read once as the page opens). The framework draws every card again when it is given another config (`@react-doc/package/cloud-dev-vis/doc/card-diagram-impl.md#a-change-draws-what-it-changed`).
+- **Whether there is something to save never writes the deck.** `isDirty` asks the session whether a draft is pending and whether its document is the one saved; the text of the whole deck (`editor.text`) is written only to save, to play and to export. Written at every change to compare it, it cost a reading and a writing of the whole deck per change.
+- **The tree compares its rows** (`SlideTree`): the deck is read again at every change of the canvas and almost none changes a row (a name, a number, a count); the same rows are the same list, and the tree is not drawn.
+- **A yes or no is asked as a yes or no** (`hasPage`, `hasBuildTarget`, `hasBuildOpen` of the editor's store): the page, the list of build targets and the target open are made anew at every change, so whoever reads them to learn only whether there is one is drawn at every change.
+
+Checked by counting what React draws (a development build, the page *学歴* of the example *自己紹介の例*, 26 things): one step of *Size in px* drew 3,466 components in a long task of about 100 ms, and draws about 690 with none; ten frames of a drag about 9,600, now about 1,600; ten frames of a resize 8,164, now 983; a click about 320, now about 290 (the edit panel of another thing is what it draws).
+
+**A page holding photographs changes as any other.** A picture is kept in the deck as text (a data: url), and the editor reads and writes the text of the page on the canvas at every change of it; so while a deck is edited its large pictures are held aside, named in that text by a short url, and written back when the deck is saved or taken away ([slide-deck.md](slide-deck.md#pictures-held-aside)). With one photograph of 7 MB on a page, a change of that page froze about 0.3 s and a change of page about 0.9 s; with two, neither freezes now.
 
 ### Enlarging a picture during a presentation
 
@@ -157,8 +171,8 @@ After replacing a picture, use **Save** and wait for **Saved**. While **Saving�
 
 | | |
 | --- | --- |
-| **Save status** | The bar shows *Unsaved changes*, *Saving…*, *Saved* or *Save failed*. |
-| **Save**, Ctrl/⌘ + S | the text of the whole document is kept (`SlideLibraryStore.deckSave`); the editor of the canvas asking to save (its own keys) saves the deck too |
+| **Save status** | The bar shows *Unsaved changes*, *Saving…*, *Saved* or *Save failed*. *Unsaved changes*: something drawn on the canvas is not in the deck's document yet, or the document is not the one saved (`isDirty`). A press that changed nothing, and a change taken back, leave the deck *Saved* |
+| **Save**, Ctrl/⌘ + S | what was drawn on the canvas becomes a step of the deck (the canvas goes on from it, its own undo still taking back what was drawn), and the text of the whole document is kept, its pictures written back into it (`SlideLibraryStore.deckSave`); the editor of the canvas asking to save (its own keys) saves the deck too. A deck naming a picture this page no longer holds is not saved without it: *Save failed*, with why |
 | **back to the deck as saved** | the editor of the canvas asking to cancel: one step of the history (`revert`), so it can be taken back too |
 | **leaving with changes not saved** | is asked by the browser |
 | **a deck that is read** | *Read only* in the place of the state, with why; nothing is changed, Save is out of use |

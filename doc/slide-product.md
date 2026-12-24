@@ -114,7 +114,7 @@ python3 deploy_maintain.py call POST /address/create --user-id {operator} \
 
 The product is at **`https://slide.{domain}/`**.
 
-**Slide v16** went live on 2026-12-23 (+09) at **https://slide.mesospharo.link/**. It adds picture popups in Play and offline HTML, visibility settings for exports, and a retry action for failed saves. The deployment uses the role, sign-up policy and key group above. The sign-in redirect preserves the requested deck or build target address. Local browser checks covered picture replacement, interrupted saves, retries, refresh, playback and both exports. The live site showed the sign-in page. Signed-in browser actions and the assistant with a real model remain untested on the live site.
+**Slide v17** went live on 2026-12-24 (+09) at **https://slide.mesospharo.link/**. The editor answers without freezing: a change draws only what it changed, a press during which the pointer moves a little still selects, and large pictures are held aside while a deck is edited ([slide-portal.md](slide-portal.md#what-a-change-draws), [slide-deck.md](slide-deck.md#pictures-held-aside)). v16 (2026-12-23) added picture popups in Play and offline HTML, visibility settings for exports, and a retry action for failed saves. The deployment uses the role, sign-up policy and key group above. The sign-in redirect preserves the requested deck or build target address. Local browser checks covered picture replacement, interrupted saves, retries, refresh, playback and both exports. The live site showed the sign-in page. Signed-in browser actions and the assistant with a real model remain untested on the live site.
 
 ## Files
 
