@@ -142,8 +142,10 @@ export class SlideEditorStore {
 		// then the document of the session, and the canvas goes on from it
 		this.session.canvasCommit();
 		const textHeld = this.session.sourceBase;
+		// Folder storage can take the held preview directly. Only single
+		// documents require the complete image data back in the text.
 		let text;
-		try { text = slidePictureTextRestore(textHeld); } catch (error) { this.message = String(error?.message ?? error); return false; }
+		try { text = this.library.projectStore && this.isOwn ? textHeld : slidePictureTextRestore(textHeld); } catch (error) { this.message = String(error?.message ?? error); return false; }
 		if (!this.library.projectSave(this.projectId, text)) { this.message = this.library.projectFailures.get(this.projectId) || 'The project was not saved.'; return false; }
 		this.textSaved = text;
 		this.textSavedHeld = textHeld;

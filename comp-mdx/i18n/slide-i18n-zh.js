@@ -100,6 +100,8 @@ export const SLIDE_ZH = {
 	'Read only': '只读',
 	'This project comes with the app: start from a copy of it to change it.': '此项目随应用提供：如需修改，请从它的副本开始。',
 	'This link only reads': '此链接只能读取',
+	'Sign in to open your projects.': '登录后即可打开你的项目。',
+	'The project folders are not available yet.': '项目文件夹暂不可用。',
 	'This browser keeps nothing: what you make lasts until the page is closed.': '此浏览器不保存任何内容：你创建的内容只保留到页面关闭为止。',
 	'Unsaved changes': '有未保存的更改',
 	'Saved': '已保存',

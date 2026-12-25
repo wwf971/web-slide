@@ -5,6 +5,7 @@
   "type": "module",
   "description": "A react-doc package (doc-package.yaml is its config). Not an npm package; this file marks its .js modules as ES modules for node (tests).",
   "scripts": {
-    "test": "node --test comp-mdx/project/slide-project.test.js comp-mdx/project/slide-build.test.js comp-mdx/project/slide-output.test.js comp-mdx/project/slide-picture-hold.test.js comp-mdx/project/slide-folder.test.js comp-mdx/assistant/slide-assistant.test.js comp-mdx/i18n/slide-i18n.test.js comp-mdx/portal/slide-library.test.js"
+    "test": "node --test comp-mdx/project/slide-project.test.js comp-mdx/project/slide-build.test.js comp-mdx/project/slide-output.test.js comp-mdx/project/slide-picture-hold.test.js comp-mdx/project/slide-folder.test.js comp-mdx/assistant/slide-assistant.test.js comp-mdx/i18n/slide-i18n.test.js comp-mdx/portal/slide-library.test.js",
+    "test:souko": "node --test script-page/slide-souko.test.mjs"
   }
 }

@@ -100,7 +100,7 @@ export const SlideHome = observer(function SlideHome({ library, config, onProjec
 						{viewSwitch('own', t('Project view'))}
 					</span>
 				</header>
-				{library.projectOwnList.length === 0 ? <p className="slide-home-empty">{library.isLoading ? t('Reading your projects…') : t('Create a project or copy an example below.')}</p> : null}
+				{library.folderError ? <Alert severity="error">{library.folderError}</Alert> : library.projectOwnList.length === 0 ? <p className="slide-home-empty">{library.isLoading || library.isReadingFolders ? t('Reading your projects…') : t('Create a project or copy an example below.')}</p> : null}
 				{projectGallery(library.projectOwnList, true, 'own')}
 			</section>
 			<section className="slide-home-section">

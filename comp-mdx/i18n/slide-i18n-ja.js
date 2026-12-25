@@ -99,6 +99,8 @@ export const SLIDE_JA = {
 	'Read only': '読み取り専用',
 	'This project comes with the app: start from a copy of it to change it.': 'このプロジェクトはアプリに付属しています。変更するには、コピーから始めてください。',
 	'This link only reads': 'このリンクは読み取り専用です',
+	'Sign in to open your projects.': 'プロジェクトを開くにはサインインしてください。',
+	'The project folders are not available yet.': 'プロジェクトのフォルダーはまだ利用できません。',
 	'This browser keeps nothing: what you make lasts until the page is closed.': 'このブラウザーには何も保存されません。作成したものは、ページを閉じるまでしか残りません。',
 	'Unsaved changes': '未保存の変更あり',
 	'Saved': '保存済み',

@@ -11,6 +11,8 @@ description: >-
 #                   editor, scenes as pages (a PDF, one html file)
 #   ai-utils        the assistant of the editor: its panel, its dock, its conversations, the loop running
 #                   its tools, a picture of the page
+#   souko           the client for versioned project folders, enabled per portal
 packageDependList:
   - name: cloud-dev-vis
   - name: ai-utils
+  - name: souko

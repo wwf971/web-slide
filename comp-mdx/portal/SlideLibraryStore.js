@@ -99,6 +99,8 @@ export class SlideLibraryStore {
 	templateList = [];
 	isLoading = false;
 	isStorageAvailable = true;
+	isReadingFolders = false;
+	folderError = '';
 	// { id, message }: what was not kept, said where the project is
 	keepProblem = null;
 	// Remember failures per project. Saving a different project or renaming a
@@ -107,20 +109,35 @@ export class SlideLibraryStore {
 
 	// service: the api of the object providing the portal (config.objectFrontend); accessGet: () -> full |
 	// edit | read | none, what the reader may do as the account they act as
-	constructor({ service = null, accessGet } = {}) {
+	constructor({ service = null, accessGet, projectStore = null } = {}) {
 		this.service = service;
+		this.projectStore = projectStore;
 		this.accessGet = typeof accessGet === 'function' ? accessGet : () => 'full';
 		this.makingIdSet = new Set();
 		this.writingCountById = new Map();
 		this.keepChainById = new Map();
 		this.disposeList = [];
-		makeAutoObservable(this, { service: false, accessGet: false, makingIdSet: false, keepChainById: false, disposeList: false }, { autoBind: true });
+		makeAutoObservable(this, { service: false, projectStore: false, accessGet: false, makingIdSet: false, keepChainById: false, disposeList: false }, { autoBind: true });
 		this.disposeList.push(reaction(() => this.placeAsked, place => this.placeTake(place), { fireImmediately: true }));
+		if (projectStore && this.accessGet() !== 'none') this.foldersReady = this.foldersRead();
+	}
+
+	async foldersRead() {
+		this.isReadingFolders = true;
+		try {
+			const items = await this.projectStore.list();
+			runInAction(() => { this.projectList = [...this.projectExampleList, ...items]; });
+		} catch (error) {
+			runInAction(() => { this.folderError = String(error.message ?? error); });
+		} finally {
+			runInAction(() => { this.isReadingFolders = false; });
+		}
 	}
 
 	dispose() {
 		for (const dispose of this.disposeList) dispose();
 		this.disposeList = [];
+		this.projectStore?.dispose?.();
 	}
 
 	// ------------------------------------------------------------ where things are kept
@@ -141,18 +158,25 @@ export class SlideLibraryStore {
 
 	// whether what is kept is kept for an account (and not in files of this machine)
 	get isAccount() {
+		if (this.projectStore) return true;
 		const partition = (this.service?.partitionList ?? []).find(one => one.id === SLIDE_PARTITION_OWN);
 		return this.isObject && partition?.storage?.driverPlace === DRIVER_PLACE_PAGE;
 	}
 
 	// why nothing of the person's is kept now ('' when it is)
 	get readOnlyReason() {
+		if (this.projectStore) {
+			if (this.accessGet() === 'none') return SLIDE_REASON.signIn;
+			if (this.accessGet() === 'read') return SLIDE_REASON.linkReads;
+			if (this.isReadingFolders || this.folderError) return SLIDE_REASON.folderUnavailable;
+			return '';
+		}
 		if (!this.isObject) return this.isStorageAvailable ? '' : SLIDE_REASON.browserKeepsNothing;
 		if (this.accessGet() === 'read') return SLIDE_REASON.linkReads;
 		return this.service?.partitionWriteUnavailableReasonGet?.(SLIDE_PARTITION_OWN) || '';
 	}
 
-	get isReadOnly() { return this.isObject && this.readOnlyReason !== ''; }
+	get isReadOnly() { return (this.isObject || !!this.projectStore) && this.readOnlyReason !== ''; }
 
 	placeTake(place) {
 		if (!place || place === this.place) return;
@@ -162,7 +186,7 @@ export class SlideLibraryStore {
 		if (place === LIBRARY_PLACE_BROWSER) {
 			const stored = storageRead();
 			this.isStorageAvailable = stored.isAvailable;
-			this.ownTake(stored.projectList, stored.templateList);
+			this.ownTake(this.projectStore ? this.projectOwnList : stored.projectList, stored.templateList);
 		}
 		this.isLoading = true;
 		this.disposeList.push(reaction(() => this.objectAssetListGet(), list => this.objectTake(list), { fireImmediately: true, equals: comparer.structural }));
@@ -177,6 +201,7 @@ export class SlideLibraryStore {
 		if (!service) return [];
 		const partitionList = this.isObject ? [SLIDE_PARTITION_EXAMPLE, SLIDE_PARTITION_OWN] : [SLIDE_PARTITION_EXAMPLE];
 		return [SLIDE_KIND_PROJECT, SLIDE_KIND_TEMPLATE].flatMap(kind => (service.assetList(kind) ?? [])
+			.filter(asset => !this.projectStore || kind !== SLIDE_KIND_PROJECT || asset.partition === SLIDE_PARTITION_EXAMPLE)
 			.filter(asset => asset.status !== 'deleted' && partitionList.includes(asset.partition))
 			.map((asset) => {
 				const read = service.assetTextGet(asset.key);
@@ -190,7 +215,7 @@ export class SlideLibraryStore {
 			const list = [];
 			for (const one of listNow) {
 				// in the browser place, what is own is not in the object
-				if (one.isOwn && !this.isObject) { list.push(one); continue; }
+				if (one.isOwn && (!this.isObject || (this.projectStore && kind === SLIDE_KIND_PROJECT))) { list.push(one); continue; }
 				const asset = assetById.get(one.id);
 				if (!asset) { if (this.makingIdSet.has(one.id)) list.push(one); continue; }
 				assetById.delete(one.id);
@@ -277,9 +302,10 @@ export class SlideLibraryStore {
 		// with a filtered list missing the project that just grew.
 		const keepOf = list => list.filter(one => one.isOwn).map(({ id, text, timeCreated, timeChanged }) => ({ id, text, timeCreated, timeChanged }));
 		try {
-			globalThis.localStorage.setItem(STORAGE_KEY, JSON.stringify({ projectList: keepOf(this.projectList), templateList: keepOf(this.templateList) }));
+			const projectList = this.projectStore ? storageRead().projectList : keepOf(this.projectList);
+			globalThis.localStorage.setItem(STORAGE_KEY, JSON.stringify({ projectList, templateList: keepOf(this.templateList) }));
 			this.isStorageAvailable = true;
-			this.projectFailures.clear();
+			if (!this.projectStore) this.projectFailures.clear();
 			this.keepProblem = null;
 			return true;
 		} catch (error) {
@@ -292,22 +318,24 @@ export class SlideLibraryStore {
 		}
 	}
 
-	// The text of a project or a template as it is kept: its pictures written back (project/slide-picture-hold.js:
-	// an editor works on a project whose large pictures are held aside). EVERY text the library takes passes
-	// here, so nothing kept names a held picture, whoever hands the text over. -> { text } or { message }
-	// (a picture held nowhere: the text is not kept without it)
+	// Single documents and templates embed the bytes. The folder writer
+	// resolves held pictures to files directly from the editor's draft.
 	textKeptOf(text) {
 		try { return { text: slidePictureTextRestore(text) }; } catch (error) { return { message: String(error?.message ?? error) }; }
 	}
 
-	itemAdd(kind, textGiven, name) {
+	itemAdd(kind, textGiven, name, fromId) {
 		if (this.isReadOnly) return '';
-		const kept = this.textKeptOf(textGiven);
+		const kept = this.projectStore && kind === SLIDE_KIND_PROJECT ? { text: textGiven } : this.textKeptOf(textGiven);
 		if (kept.text === undefined) { this.keepProblem = { id: '', message: kept.message }; return ''; }
 		const { text } = kept;
 		const id = idNew();
 		const item = { id, text, isOwn: true, timeCreated: Date.now(), timeChanged: Date.now() };
 		if (kind === SLIDE_KIND_PROJECT) this.projectList.push(item); else this.templateList.push(item);
+		if (this.projectStore && kind === SLIDE_KIND_PROJECT) {
+			this.folderWrite(id, text, fromId, true);
+			return id;
+		}
 		this.persist(id);
 		if (this.isObject) {
 			void this.keepRun(id, service => service.assetCreate({
@@ -331,7 +359,7 @@ export class SlideLibraryStore {
 			value = slideProjectNew({ title: slideLabelFree(title || 'Untitled project', titleList), aspect: template.data.aspect });
 			value.sceneList = templateScenesBuild(template, slideProjectInfoGet(value), '', [], { objectsPage: true });
 		} else value = slideProjectNew({ title: slideLabelFree(title || 'Untitled project', titleList), aspect });
-		return this.itemAdd(SLIDE_KIND_PROJECT, slideTextBuild(value), value.title);
+		return this.itemAdd(SLIDE_KIND_PROJECT, slideTextBuild(value), value.title, fromId);
 	}
 
 	// a project given whole (a file taken in, the assistant's): { code, message, data: { id } }
@@ -353,10 +381,18 @@ export class SlideLibraryStore {
 		return SLIDE_REASON.projectOfApp;
 	}
 
+	folderWrite(id, text, fromId, isMaking = false) {
+		void this.keepRun(id, async () => {
+			await this.projectStore.write(id, text, fromId);
+			return { code: 0 };
+		}, { isMaking, isProjectSave: true });
+	}
+
 	projectSave(id, textGiven) {
 		const project = this.projectGet(id);
 		if (!project || this.projectChangeReasonGet(id)) return false;
-		const kept = this.textKeptOf(textGiven);
+		const inFolder = this.projectStore && project.isOwn;
+		const kept = inFolder ? { text: textGiven } : this.textKeptOf(textGiven);
 		if (kept.text === undefined) { this.projectFailures.set(id, kept.message); return false; }
 		const { text } = kept;
 		// A failed remote write leaves the local copy available for a retry.
@@ -364,7 +400,8 @@ export class SlideLibraryStore {
 		if (project.text === text && !retry) return true;
 		project.text = text;
 		project.timeChanged = Date.now();
-		if (this.isObject || !project.isOwn) {
+		if (inFolder) this.folderWrite(id, text);
+		else if (this.isObject || !project.isOwn) {
 			void this.keepRun(id, async service => {
 				const previous = service.assetTextGet(id);
 				const before = slideTextParse(previous.text).data;
@@ -396,6 +433,17 @@ export class SlideLibraryStore {
 		const list = kind === SLIDE_KIND_PROJECT ? this.projectList : this.templateList;
 		const index = list.findIndex(one => one.id === id && one.isOwn);
 		if (index < 0) return false;
+		if (this.projectStore && kind === SLIDE_KIND_PROJECT) {
+			void this.keepRun(id, async () => {
+				await this.projectStore.remove(id);
+				runInAction(() => {
+					this.projectList = this.projectList.filter(one => one.id !== id);
+					this.projectFailures.delete(id);
+				});
+				return { code: 0 };
+			});
+			return true;
+		}
 		list.splice(index, 1);
 		this.persist(id);
 		if (this.isObject) void this.keepRun(id, service => service.assetRemove(id));

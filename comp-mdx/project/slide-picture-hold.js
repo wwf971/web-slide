@@ -66,6 +66,32 @@ export function slidePictureHold(dataUrl) {
 	return url;
 }
 
+// Each named file gets its own URL, even when two files have identical
+// content. The library releases them together when leaving the account.
+export function slidePicturePreviews() {
+	const urls = new Set();
+	let disposed = false;
+	return {
+		add(dataUrl) {
+			if (disposed) throw new Error('The library was closed.');
+			const blob = blobOfData(dataUrl);
+			if (!blob) throw new Error('Invalid image preview.');
+			const url = URL.createObjectURL(blob);
+			urls.add(url);
+			table.dataByUrl.set(url, dataUrl);
+			return url;
+		},
+		dispose() {
+			disposed = true;
+			for (const url of urls) {
+				URL.revokeObjectURL(url);
+				table.dataByUrl.delete(url);
+			}
+			urls.clear();
+		},
+	};
+}
+
 // the data: url a held picture stands for; undefined for anything else
 export function slidePictureDataGet(url) { return table.dataByUrl.get(url); }
 export function slidePictureIsHeld(url) { return table.dataByUrl.has(url); }

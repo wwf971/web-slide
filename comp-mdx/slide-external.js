@@ -9,6 +9,7 @@
 export {
 	AnchoredPopover, AuthSessionLine, compDefine, compIconDefine, DocEditBlockFloatContext, DocMenu, docMenuEntryBuild, docMenuSeparatorBuild, EditValueInline, PanelPopup, PortalSwitcher, timeTextDisplay, useDocStores,
 } from '@wwf971/react-doc';
+export { soukoClientCreate } from '@react-doc-package/souko/comp-mdx/client/souko-client.js';
 
 // the framework: registries and kinds
 export { nodeRegistryBuild } from '@react-doc-package/cloud-dev-vis/comp-mdx/card-diagram/node-registry.js';

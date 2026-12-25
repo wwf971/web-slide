@@ -169,6 +169,8 @@ Checked by counting what React draws (a development build, the page *学歴* of 
 
 After replacing a picture, use **Save** and wait for **Saved**. While **Saving…** is shown, closing or refreshing the tab can interrupt the upload. If saving fails, the editor keeps your changes in memory. Fix the reported problem and choose **Retry save** in the same tab. Account saves that introduce a new picture request a new version of the project.
 
+The table below describes the default single-document storage. A portal can instead enable [versioned folders in Souko](slide-folder.md#editor-storage). In that mode every saved change produces one project version, with shared files across versions. The same Save command applies.
+
 | | |
 | --- | --- |
 | **Save status** | The bar shows *Unsaved changes*, *Saving…*, *Saved* or *Save failed*. *Unsaved changes*: something drawn on the canvas is not in the project's document yet, or the document is not the one saved (`isDirty`). A press that changed nothing, and a change taken back, leave the project *Saved* |
@@ -217,7 +219,7 @@ A page drawn still and small: the cover of a project on its tile, a template in 
 | **object**, account | the page keeps the partition `real` at a storage point it reaches itself (the product) | at the storage service, for the account signed in, on every device ([slide-product.md](slide-product.md)) |
 | **browser** | the page writes nowhere (a static site) | in this browser only (its local storage) |
 
-- **Project and template IDs.** The object store assigns each item a stable ID and uses the persisted kind from `type.yaml` in its storage path. The editor opens projects at `/project/{id}`.
+- **Project and template IDs.** The object store assigns each item a stable ID and uses the persisted kind from `type.yaml` in its storage path. The editor opens projects at `/project/{id}`. The [optional Souko backend](slide-folder.md#editor-storage) stores personal projects as versioned folders.
 - **Written one thing after another** for each project (`keepRun`): a save, then the name of the item when the title changed. What fails is said where the project is (`keepProblem`), and the project stays as it is in the page.
 - **What was written elsewhere is taken in** (another tab, another device of the account), unless the same project is being written here.
 - **Nothing is kept** says why, and what makes things is out of use: a link that only reads, a partition that cannot be written, a browser that keeps nothing.

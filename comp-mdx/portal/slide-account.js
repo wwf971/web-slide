@@ -11,12 +11,13 @@ import { SLIDE_PARTITION_OWN } from '../slide-app.js';
 // Every member is read from the stores when asked, so an observer follows a person signing in or out.
 const TEMPLATE_CONVERSATION = 'conversation';
 
-export function slideAccountBuild({ stores, serviceGet }) {
+export function slideAccountBuild({ stores, serviceGet, useSouko = false }) {
 	const authStore = stores?.authStore ?? null;
 	const serviceStore = stores?.serviceStore ?? null;
 	const account = {
 		get providerRef() {
 			if (!authStore) return '';
+			if (useSouko) return serviceStore?.providerRefOfTargetGet?.({ templateName: 'souko' }) || '';
 			const ofPartition = serviceGet()?.partitionProviderRefGet?.(SLIDE_PARTITION_OWN) || '';
 			if (ofPartition) return ofPartition;
 			return serviceStore?.requireGet?.(TEMPLATE_CONVERSATION) ? serviceStore.providerRefOfTargetGet?.({ templateName: TEMPLATE_CONVERSATION }) || '' : '';

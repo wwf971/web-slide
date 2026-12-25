@@ -17,6 +17,22 @@ import { templateBuild } from '../project/slide-template.js';
 const dirExample = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'example');
 const textOf = path => readFileSync(join(dirExample, path), 'utf8');
 
+test('an offline or signed-out folder store never falls through to ordinary storage', async () => {
+	let reads = 0;
+	const projectStore = { list: async () => { reads++; throw new Error('Offline'); } };
+	for (const access of ['none', 'full']) {
+		const library = new SlideLibraryStore({ projectStore, accessGet: () => access });
+		try {
+			assert.equal(library.projectCreate({}), '');
+			await library.foldersReady;
+			assert.equal(library.isReadOnly, true);
+			assert.equal(library.projectCreate({}), '');
+			assert.equal(library.folderError, access === 'none' ? '' : 'Offline');
+		} finally { library.dispose(); }
+	}
+	assert.equal(reads, 1);
+});
+
 test('replacement pictures survive failed or stale account saves and wait for the new head on retry', async () => {
 	const picture = src => JSON.stringify({ version: 1, title: 'Test', sceneList: [{ diagram: { nodes: [
 		{ renderer: { type: 'card-image' }, data: { src } },

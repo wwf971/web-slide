@@ -1,0 +1,27 @@
+# Slide virtual folders, doc/slide-folder.md. Register on the intended Souko
+# instance only. The existing Slide product still uses its storage partition.
+souko: 1
+app: slide
+label: Slide
+typeList:
+  - name: project
+    versionList:
+      - version: 1
+        model: composite
+        partList:
+          - { name: index, typeList: [slide.index], count: one }
+          - { name: file, typeList: [slide.file], count: many }
+  - name: index
+    versionList:
+      - version: 1
+        model: document
+        content: { form: text, contentType: application/json }
+        history: { saveMode: new }
+  - name: file
+    versionList:
+      - version: 1
+        model: record
+        content: { form: bytes }
+room:
+  partList:
+    - { name: project, typeList: [slide.project], count: many }

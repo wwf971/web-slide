@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { ArrowLeft, Copy, Download, Play } from 'lucide-react';
-import { AuthSessionLine, EditValueInline, useDocStores } from '../slide-external.js';
+import { AuthSessionLine, EditValueInline, soukoClientCreate, useDocStores } from '../slide-external.js';
 import { Button, MenuItem, TextField, DeskBar, DeskBarDivider, DeskBarSpace, DeskBarTitle, DeskDocPageButton, DeskLanguage, DeskShell, hostSet, IconButton, themeLanguageSet, Tooltip, Typography } from '../slide-kit.js';
 import { SlideAssistant, SlideAssistantToggle } from '../assistant/SlideAssistant.jsx';
 import { useSlideAssistant } from '../assistant/SlideAssistantStore.js';
@@ -12,6 +12,7 @@ import { SlideExport } from '../view/SlideExport.jsx';
 import { SlidePlay } from '../view/SlidePlay.jsx';
 import { SlideViewer } from '../view/SlideViewer.jsx';
 import { slideAccountBuild } from './slide-account.js';
+import { slideSoukoProjectStore } from './slide-souko.js';
 import { SlideEditor } from './SlideEditor.jsx';
 import { SlideEditorStore } from './SlideEditorStore.js';
 import { SlideHome } from './SlideHome.jsx';
@@ -39,15 +40,42 @@ function atRead(at) {
 }
 
 export const SlidePortal = observer(function SlidePortal({ data, config }) {
+	const stores = useDocStores();
+	const useSouko = (data?.param?.storageBackend ?? data?.param?.deckStorage) === 'souko';
+	const account = slideAccountBuild({ stores, serviceGet: () => config.objectFrontend, useSouko });
+	const sessionKey = () => {
+		if (!useSouko) return 'default';
+		const provider = account.providerRef;
+		const session = provider ? stores.authStore.sessionGet(provider) : null;
+		return JSON.stringify([provider, session?.identity?.subject, session?.timeSignedIn, account.access]);
+	};
+	const key = sessionKey();
+	return <SlideWorkspace key={key} data={data} config={config} useSouko={useSouko} sessionCurrent={() => sessionKey() === key} />;
+});
+
+// A new account gets a fresh set of editors and folder revisions.
+const SlideWorkspace = observer(function SlideWorkspace({ data, config, useSouko, sessionCurrent }) {
 	const portal = config.portal;
 	const service = config.objectFrontend;
 	const stores = useDocStores();
 	const serviceRef = useRef(service);
 	serviceRef.current = service;
-	const [account] = useState(() => slideAccountBuild({ stores, serviceGet: () => serviceRef.current }));
-	const [library] = useState(() => new SlideLibraryStore({ service, accessGet: () => account.access }));
+	const [account] = useState(() => slideAccountBuild({ stores, serviceGet: () => serviceRef.current, useSouko }));
+	const [library] = useState(() => {
+		const projectStore = useSouko ? slideSoukoProjectStore(soukoClientCreate({
+			transport: (api, params) => {
+				if (!sessionCurrent() || account.access === 'none') throw new Error('The account has changed.');
+				if (!stores.serviceStore?.requireGet?.('souko')) throw new Error('Missing Souko service declaration.');
+				return stores.serviceStore.apiCall({ templateName: 'souko' }, api, params);
+			},
+		})) : null;
+		return new SlideLibraryStore({ service, accessGet: () => account.access, projectStore });
+	});
 	const [editorById] = useState(() => new Map());
-	useEffect(() => () => library.dispose(), [library]);
+	useEffect(() => () => {
+		for (const editor of editorById.values()) editor.dispose();
+		library.dispose();
+	}, [library, editorById]);
 	// The write can still be in flight when the editor is closed for playback.
 	useEffect(() => {
 		const protect = event => {
@@ -143,7 +171,7 @@ export const SlidePortal = observer(function SlidePortal({ data, config }) {
 const MissingProject = observer(function MissingProject({ library, onBack }) {
 	return (
 		<div className="slide-missing">
-			<Typography variant="body1">{library.isLoading || library.place === '' ? t('Reading the project…') : t('Project not found.')}</Typography>
+			<Typography variant="body1">{library.folderError || (library.isLoading || library.isReadingFolders || library.place === '' ? t('Reading the project…') : t('Project not found.'))}</Typography>
 			<Button onClick={onBack}>{t('Back to projects')}</Button>
 		</div>
 	);
