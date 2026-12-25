@@ -229,6 +229,8 @@ The other fields are `formatVersion: 2`, `label`, `description`, `folder`, `aspe
 
 ## Pictures held aside
 
+This section describes the single-document editor. The [virtual folder format](slide-folder.md) stores media separately and refers to it by name.
+
 **A picture of a project is kept in the project itself, as text** (the `src` of a `card-image`: a data: url), so a project is one text that needs nothing else wherever it goes. **While a project is edited, its large pictures are held aside** (`project/slide-picture-hold.js`): the project the editor works on names each by a short url of the browser (a blob: url, which draws as any url does), and the project that is kept, taken away or given to another place has them written back.
 
 <!--renderComp=DiagramText-->

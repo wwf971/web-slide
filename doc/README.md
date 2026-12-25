@@ -35,7 +35,7 @@ Player  /build/{id}/{target}  Selected pages in output order
 - A **state** of a page is another bounding box of the page's diagram: what the camera shows there. The first box is the page itself, the **default state**; every other one is a state, at the path of the page and its id (`/method/how/zoom`). All of them have the shape of the project, so the way from one to another is a translation and a zoom of the camera, and nothing else moves.
 - An **animation** of a page is a way through its states, said beforehand: steps, each a state, how long the way there takes and how long it is held. It runs step by step at each *Next*, by itself when the page is shown, or when something of the page asks. It is not the animation layer of the framework, which moves the things of one diagram.
 - A **template** stores an ordered set of pages, selected objects or both. Insertions are independent copies. Use folders to organize templates across projects.
-- **Storage.** The default library stores each personal project as a single document. See [storage options](slide-portal.md#what-is-kept).
+- **Storage.** The default library stores each personal project as a single document. The [virtual folder format](slide-folder.md) separates pages and assets. See [storage options](slide-portal.md#what-is-kept).
 
 ## Two kinds of things on a page
 
@@ -129,6 +129,7 @@ node --import tsx --import ./src/lib/node-test-register.js {package}/script-page
 | document | about |
 | --- | --- |
 | [slide-project.md](slide-project.md) | the data: a project as a document of scenes, its paths, sections, the box of a page, states, animations, links, page numbers, templates, partitions, what is checked |
+| [slide-folder.md](slide-folder.md) | Virtual folder format, media assets, parsing rules and local conversion |
 | [slide-kind.md](slide-kind.md) | the slide series: the six kinds, their data, what a click does, what a card is told, the registry, adding a kind |
 | [slide-portal.md](slide-portal.md) | the portal: its places and its address, Home, the editor (resource tree, canvas, edit panel), saving, templates, stills, what is kept and where, languages, its stores |
 | [slide-play.md](slide-play.md) | the play mode: the stage, the keys, Next and Back, animations, every page at once, the path bar over the stage and the path bar on a page; a project read without being changed |

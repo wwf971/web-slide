@@ -4,6 +4,8 @@ A **project** holds pages, assets and build targets. Each **page** is a canvas y
 
 Slide uses the card diagram framework in the react-doc package `cloud-dev-vis`. See the [package guide](doc/README.md) for the editor, assistant and project format.
 
+The [virtual folder format](doc/slide-folder.md) separates page files and binary assets. It includes a local converter.
+
 ## Running it
 
 The package is served as a doc page by react-doc's development server; its address opens the app (the portal Slides).
