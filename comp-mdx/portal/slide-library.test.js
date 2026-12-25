@@ -5,13 +5,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { observable, runInAction } from 'mobx';
-import { slidePageListGet } from '../deck/slide-deck.js';
+import { slideNodeCurrent, slidePageListGet } from '../project/slide-project.js';
+import { slideEditSource } from './slide-edit-source.js';
 import { SLIDE_EXAMPLE_LIST } from './slide-example.js';
 import { SlideLibraryStore, slideTextBuild, slideTextParse } from './SlideLibraryStore.js';
-import { slidePictureHold, slidePictureTextHold, slidePictureValueHold } from '../deck/slide-picture-hold.js';
-import { templateBuild } from '../deck/slide-template.js';
+import { slidePictureHold, slidePictureTextHold, slidePictureValueHold } from '../project/slide-picture-hold.js';
+import { templateBuild } from '../project/slide-template.js';
 
-// The library with nothing to write to (a page of its own, no storage), and the examples a new deck is made from.
+// The library with nothing to write to (a page of its own, no storage), and the examples a new project is made from.
 
 const dirExample = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'example');
 const textOf = path => readFileSync(join(dirExample, path), 'utf8');
@@ -31,16 +32,16 @@ test('replacement pictures survive failed or stale account saves and wait for th
 	};
 	const library = new SlideLibraryStore({ service });
 	const save = () => {
-		assert.ok(library.deckSave('test', next));
+		assert.ok(library.projectSave('test', next));
 		return library.keepChainById.get('test');
 	};
 	try {
 		await save();
-		assert.equal(library.deckFailures.get('test'), 'Interrupted');
+		assert.equal(library.projectFailures.get('test'), 'Interrupted');
 		service.assetWrite = async () => ({ code: 0, data: { versionId: 'b' } });
 		await save();
-		assert.match(library.deckFailures.get('test'), /does not match/);
-		assert.equal(library.deckGet('test').text, next);
+		assert.match(library.projectFailures.get('test'), /does not match/);
+		assert.equal(library.projectGet('test').text, next);
 		service.assetWrite = async (id, text, opts) => {
 			assert.equal(text, next);
 			assert.equal(opts.mode, 'newVersion');
@@ -53,31 +54,67 @@ test('replacement pictures survive failed or stale account saves and wait for th
 		runInAction(() => head.set({ status: 'done', text: next, versionId: 'b' }));
 		assert.equal((await writing).code, 0);
 		assert.equal(library.writingCountById.get('test'), 0);
-		assert.equal(library.deckFailures.size, 0);
+		assert.equal(library.projectFailures.size, 0);
 		const reopened = new SlideLibraryStore({ service });
-		assert.equal(reopened.deckGet('test').text, next);
+		assert.equal(reopened.projectGet('test').text, next);
 		reopened.dispose();
 	} finally { library.dispose(); }
 });
 
-test('a large browser deck is saved whole or reports quota failure without dropping the last good copy', () => {
+test('old page settings reach the inspector and templates without changing authored text', () => {
+	const nodes = [
+		{ renderer: { type: 'slide-path' }, data: { isDeckShown: false } },
+		{ renderer: { type: 'slide-toc' }, data: { scope: 'deck' } },
+		{ renderer: { type: 'text' }, data: { text: 'scope: deck', isDeckShown: false } },
+	];
+	const source = JSON.stringify({ sceneList: [{ diagram: { nodes } }] });
+	const current = slideEditSource(source);
+	const edited = JSON.parse(current).sceneList[0].diagram.nodes;
+	assert.deepEqual(edited, nodes.map(slideNodeCurrent));
+	assert.deepEqual(edited.map(node => node.data), [{ isProjectShown: false }, { scope: 'project' }, nodes[2].data]);
+	assert.equal(slideEditSource(current), current);
+	const yaml = '# isDeckShown\nsceneList:\n  - diagram:\n      nodes:\n        - renderer: { type: slide-path }\n          data: { isDeckShown: false }\n';
+	assert.equal(slideEditSource(yaml), yaml.replace('{ isDeckShown:', '{ "isProjectShown":'));
+});
+
+test('existing browser projects stay available when the library is saved in the new format', t => {
+	const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+	const item = { id: 'kept', text: textOf('project/tour.yaml'), timeCreated: 12, timeChanged: 23 };
+	let saved = JSON.stringify({ deckList: [item], templateList: [] });
+	const storage = { getItem: () => saved, setItem: (_key, text) => { saved = text; } };
+	Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage });
+	t.after(() => {
+		if (previous) Object.defineProperty(globalThis, 'localStorage', previous);
+		else delete globalThis.localStorage;
+	});
+	const library = new SlideLibraryStore();
+	t.after(() => library.dispose());
+	assert.equal(library.projectGet(item.id).text, item.text);
+	assert.ok(library.projectCreate({ title: 'Another project' }));
+	const result = JSON.parse(saved);
+	assert.equal(result.projectList.length, 2);
+	assert.deepEqual(result.projectList.find(one => one.id === item.id), item);
+	assert.equal('deckList' in result, false);
+});
+
+test('a large browser project is saved whole or reports quota failure without dropping the last good copy', () => {
 	const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
 	let saved;
 	const storage = { getItem: () => saved, setItem: (_key, text) => { saved = text; } };
 	Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage });
 	const library = new SlideLibraryStore();
 	try {
-		const id = library.deckCreate({ title: 'Photos' });
+		const id = library.projectCreate({ title: 'Photos' });
 		const original = saved;
 		const text = JSON.stringify({ title: 'Photos', sceneList: [], image: 'x'.repeat(2100000) });
 		storage.setItem = () => { throw new Error('Storage full'); };
-		assert.equal(library.deckSave(id, text), false);
+		assert.equal(library.projectSave(id, text), false);
 		assert.equal(saved, original);
-		assert.equal(library.deckFailures.get(id), 'Storage full');
+		assert.equal(library.projectFailures.get(id), 'Storage full');
 		storage.setItem = (_key, value) => { saved = value; };
-		assert.ok(library.deckSave(id, text));
-		assert.equal(JSON.parse(saved).deckList[0].text, text);
-		assert.equal(library.deckFailures.size, 0);
+		assert.ok(library.projectSave(id, text));
+		assert.equal(JSON.parse(saved).projectList[0].text, text);
+		assert.equal(library.projectFailures.size, 0);
 	} finally {
 		library.dispose();
 		if (previous) Object.defineProperty(globalThis, 'localStorage', previous);
@@ -85,27 +122,27 @@ test('a large browser deck is saved whole or reports quota failure without dropp
 	}
 });
 
-test('the examples a new deck is made from are those of example/deck, in their order, by their titles', () => {
-	assert.deepEqual(SLIDE_EXAMPLE_LIST.map(example => example.key), parse(textOf('order.yaml')).deck);
-	for (const example of SLIDE_EXAMPLE_LIST) assert.equal(example.title, parse(textOf(`deck/${example.key}.yaml`)).title);
+test('the examples a new project is made from are those of example/project, in their order, by their titles', () => {
+	assert.deepEqual(SLIDE_EXAMPLE_LIST.map(example => example.key), parse(textOf('order.yaml')).project);
+	for (const example of SLIDE_EXAMPLE_LIST) assert.equal(example.title, parse(textOf(`project/${example.key}.yaml`)).title);
 });
 
-test('a new deck from the text of an example: whole, its own, its title free', () => {
+test('a new project from the text of an example: whole, its own, its title free', () => {
 	const library = new SlideLibraryStore();
-	const text = textOf('deck/tour.yaml');
-	const idList = [library.deckCreate({ fromText: text }), library.deckCreate({ fromText: text })];
-	assert.deepEqual(idList.map(id => library.deckSummaryGet(id).title), ['A tour of Slides', 'A tour of Slides 2']);
-	const value = slideTextParse(library.deckGet(idList[0]).text).data;
+	const text = textOf('project/tour.yaml');
+	const idList = [library.projectCreate({ fromText: text }), library.projectCreate({ fromText: text })];
+	assert.deepEqual(idList.map(id => library.projectSummaryGet(id).title), ['A tour of Slides', 'A tour of Slides 2']);
+	const value = slideTextParse(library.projectGet(idList[0]).text).data;
 	assert.deepEqual(value.sceneList, parse(text).sceneList);
-	assert.equal(library.deckGet(idList[0]).isOwn, true);
-	assert.equal(library.deckCreate({ fromText: '- a list: [' }), '');
+	assert.equal(library.projectGet(idList[0]).isOwn, true);
+	assert.equal(library.projectCreate({ fromText: '- a list: [' }), '');
 	library.dispose();
 });
 
-test('a new deck from a page template: one page, in the shape of the template', () => {
+test('a new project from a page template: one page, in the shape of the template', () => {
 	const library = new SlideLibraryStore();
 	const data = parse(textOf('template/big-number.yaml'));
-	const value = slideTextParse(library.deckGet(library.deckCreate({ template: { id: 'x', name: data.label, data: { ...data, aspect: '4:3', pageWidth: 1280 } } })).text).data;
+	const value = slideTextParse(library.projectGet(library.projectCreate({ template: { id: 'x', name: data.label, data: { ...data, aspect: '4:3', pageWidth: 1280 } } })).text).data;
 	const pageList = slidePageListGet(value);
 	assert.equal(pageList.length, 1);
 	assert.equal(pageList[0].label, data.scene.label);
@@ -116,9 +153,9 @@ test('a new deck from a page template: one page, in the shape of the template', 
 });
 
 test('a mixed template is independent after reuse, moving folders and deleting the original', async () => {
-	const { templateBuild, templateFolder, templateObjectsGet } = await import('../deck/slide-template.js');
+	const { templateBuild, templateFolder, templateObjectsGet } = await import('../project/slide-template.js');
 	const library = new SlideLibraryStore();
-	const source = parse(textOf('deck/last-copy.yaml'));
+	const source = parse(textOf('project/last-copy.yaml'));
 	const objects = templateObjectsGet(source.sceneList[0].diagram, ['node:flight']);
 	const kit = templateBuild(source, { label: 'Kit', folder: '/Library / Favorites//', paths: ['/rule', '/race'], objects });
 	assert.equal(kit.folder, 'Library/Favorites');
@@ -128,21 +165,21 @@ test('a mixed template is independent after reuse, moving folders and deleting t
 	assert.ok(!objects.nodes.some(node => node.id === 'title' || node.id === 'page'));
 	const id = library.templateCreate(kit);
 	assert.ok(id);
-	const deckId = library.deckCreate({ template: { id, name: 'Kit', data: library.templateDataGet(id) } });
-	const text = library.deckGet(deckId).text;
+	const projectId = library.projectCreate({ template: { id, name: 'Kit', data: library.templateDataGet(id) } });
+	const text = library.projectGet(projectId).text;
 	const pages = parse(text).sceneList;
 	assert.deepEqual(pages.map(page => page.label), ['Kit', 'Two promises', 'One promise']);
 	assert.equal(pages[0].diagram.nodes[0].id, 'page');
 	assert.ok(library.templateEdit(id, 'Renamed', 'Work/Icons'));
 	assert.equal(library.templateDataGet(id).folder, 'Work/Icons');
 	assert.ok(library.templateDelete(id));
-	assert.equal(library.deckGet(deckId).text, text);
+	assert.equal(library.projectGet(projectId).text, text);
 	library.dispose();
 });
 
 test('an object template remaps nested members, internal lines and free endpoints without touching the source', async () => {
-	const { templateObjectsGet, templateObjectsPlace } = await import('../deck/slide-template.js');
-	const diagram = parse(textOf('deck/project-talk.yaml')).sceneList.find(scene => scene.path === '/approach/design').diagram;
+	const { templateObjectsGet, templateObjectsPlace } = await import('../project/slide-template.js');
+	const diagram = parse(textOf('project/project-talk.yaml')).sceneList.find(scene => scene.path === '/approach/design').diagram;
 	const objects = templateObjectsGet(diagram, ['node:set-search-system']);
 	assert.ok(objects.connections.length > 0);
 	const placed = templateObjectsPlace(objects, diagram, { x: 500, y: 300 });
@@ -160,12 +197,12 @@ test('an object template remaps nested members, internal lines and free endpoint
 });
 
 test('page series get collision-free paths and their internal links follow the copies', async () => {
-	const { templateScenesBuild } = await import('../deck/slide-template.js');
-	const { slideDeckInfoGet } = await import('../deck/slide-deck.js');
+	const { templateScenesBuild } = await import('../project/slide-template.js');
+	const { slideProjectInfoGet } = await import('../project/slide-project.js');
 	const data = parse(textOf('template/two-outcomes.yaml'));
 	data.pageList[0].diagram.nodes[1].link = '/rule/detail';
 	const placed = { nodes: [{ link: '/rule' }, { link: '/other' }] };
-	const scenes = templateScenesBuild({ data }, slideDeckInfoGet({}), '/intro', ['/intro/one-promise'], { placed });
+	const scenes = templateScenesBuild({ data }, slideProjectInfoGet({}), '/intro', ['/intro/one-promise'], { placed });
 	assert.deepEqual(placed.nodes.map(node => node.link), ['/intro/one-promise-2', '/other']);
 	assert.equal(scenes[1].path, '/intro/one-promise-2');
 	assert.equal(scenes[0].diagram.nodes[1].link, '/intro/one-promise-2/detail');
@@ -173,9 +210,9 @@ test('page series get collision-free paths and their internal links follow the c
 });
 
 test('clipboard duplicates a group in place with a fresh offset and preserves container coordinates', async () => {
-	const { templateObjectsPlace } = await import('../deck/slide-template.js');
+	const { templateObjectsPlace } = await import('../project/slide-template.js');
 	const { slideCopy, slidePaste } = await import('./slide-clipboard.js');
-	const value = parse(textOf('deck/last-copy.yaml'));
+	const value = parse(textOf('project/last-copy.yaml'));
 	const objects = { nodes: [
 		{ id: 'parent', position: { x: 200, y: 100 }, contain: { nodeIdList: ['label'] } },
 		{ id: 'label', position: { x: 3, y: 4 }, data: { text: 'Words' } },
@@ -200,11 +237,11 @@ test('clipboard duplicates a group in place with a fresh offset and preserves co
 });
 
 test('page clipboard keeps the scene and targets a new path with no template dependency', async () => {
-	const { templateScenesBuild } = await import('../deck/slide-template.js');
-	const { slideDeckInfoGet } = await import('../deck/slide-deck.js');
-	const value = parse(textOf('deck/self-jp.yaml'));
+	const { templateScenesBuild } = await import('../project/slide-template.js');
+	const { slideProjectInfoGet } = await import('../project/slide-project.js');
+	const value = parse(textOf('project/self-jp.yaml'));
 	const source = value.sceneList[1];
-	const [copy] = templateScenesBuild({ data: { pageList: [source] } }, slideDeckInfoGet(value), '/self-jp', [source.path], { isCopy: true });
+	const [copy] = templateScenesBuild({ data: { pageList: [source] } }, slideProjectInfoGet(value), '/self-jp', [source.path], { isCopy: true });
 	assert.notEqual(copy.path, source.path);
 	assert.equal(copy.slide.from, undefined);
 	assert.deepEqual(copy.diagram, source.diagram);
@@ -213,18 +250,18 @@ test('page clipboard keeps the scene and targets a new path with no template dep
 });
 
 test('a copy near the bottom right is offset back onto the page', async () => {
-	const { templateObjectsPlace } = await import('../deck/slide-template.js');
-	const diagram = parse(textOf('deck/last-copy.yaml')).sceneList[0].diagram;
+	const { templateObjectsPlace } = await import('../project/slide-template.js');
+	const diagram = parse(textOf('project/last-copy.yaml')).sceneList[0].diagram;
 	const objects = { nodes: [{ id: 'tile', position: { x: 1200, y: 650 }, size: { width: 80, height: 70 } }] };
 	const placed = templateObjectsPlace(objects, diagram, { x: 640, y: 360 }, 20);
 	assert.deepEqual(placed.nodes[0].position, { x: 1180, y: 630 });
 });
 
 test('citation stacks number across the page, support manual labels and keep URL targets safe', async () => {
-	const { citationStart, citationRow, citationUrl, citationCheck } = await import('../deck/slide-citation.js');
-	const deck = parse(textOf('deck/self-jp.yaml'));
+	const { citationStart, citationRow, citationUrl, citationCheck } = await import('../project/slide-citation.js');
+	const project = parse(textOf('project/self-jp.yaml'));
 	for (const key of ['undergraduate','graduate']) {
-		const scene = deck.sceneList.find(page => page.path === '/self-jp/' + key);
+		const scene = project.sceneList.find(page => page.path === '/self-jp/' + key);
 		assert.ok(scene.diagram.nodes.some(n => n.renderer.type === 'card-image'));
 		const refs = scene.diagram.nodes.find(n => n.renderer.type === 'slide-citations');
 		assert.equal(citationCheck(refs.data).entries.length, 2);
@@ -242,7 +279,7 @@ test('citation stacks number across the page, support manual labels and keep URL
 	assert.throws(() => citationCheck({ entries:[] }));
 });
 
-// ---------- pictures held aside while a deck is edited (doc/slide-deck.md#pictures-held-aside) ----------
+// ---------- pictures held aside while a project is edited (doc/slide-project.md#pictures-held-aside) ----------
 
 test('whatever the library takes is kept with its pictures written back, and never without one', () => {
 	const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
@@ -251,43 +288,43 @@ test('whatever the library takes is kept with its pictures written back, and nev
 	const library = new SlideLibraryStore();
 	try {
 		const photo = `data:image/jpeg;base64,${Buffer.from('a photograph '.repeat(4000)).toString('base64')}`;
-		const deck = {
+		const project = {
 			version: 1, title: 'Photos', slide: { aspect: '16:9', pageWidth: 1280 },
 			sceneList: [{ path: '/a', label: 'A', diagram: { nodes: [
 				{ id: 'page', renderer: { type: 'scene-box' }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, data: { name: 'Page', ratio: '16:9' }, handles: [] },
 				{ id: 'picture', renderer: { type: 'card-image' }, position: { x: 40, y: 40 }, size: { width: 300, height: 200 }, data: { src: photo, alt: 'a photograph' }, handles: [] },
 			] } }],
 		};
-		const text = slideTextBuild(deck);
-		// the deck as an editor holds it: short, the photograph named by a url of the page
+		const text = slideTextBuild(project);
+		// the project as an editor holds it: short, the photograph named by a url of the page
 		const held = slidePictureTextHold(text);
 		assert.ok(held.length < 2000 && held.includes('blob:'));
-		// a deck saved from an editor
-		const id = library.deckCreate({ title: 'Photos' });
-		assert.ok(library.deckSave(id, held));
-		assert.deepEqual(slideTextParse(library.deckGet(id).text).data, deck);
+		// a project saved from an editor
+		const id = library.projectCreate({ title: 'Photos' });
+		assert.ok(library.projectSave(id, held));
+		assert.deepEqual(slideTextParse(library.projectGet(id).text).data, project);
 		assert.ok(!saved.includes('blob:'), 'what the browser keeps names no held picture');
-		assert.ok(JSON.parse(saved).deckList[0].text.includes(photo));
-		// a deck given whole, as held
-		const made = library.deckCreateFromText(held);
+		assert.ok(JSON.parse(saved).projectList[0].text.includes(photo));
+		// a project given whole, as held
+		const made = library.projectCreateFromText(held);
 		assert.equal(made.code, 0);
-		assert.deepEqual(slideTextParse(library.deckGet(made.data.id).text).data, deck);
-		// a template kept from a deck being edited (its values as the editor holds them)
-		const templateId = library.templateCreate(templateBuild(slidePictureValueHold(deck), { label: 'With a photo', paths: ['/a'] }));
+		assert.deepEqual(slideTextParse(library.projectGet(made.data.id).text).data, project);
+		// a template kept from a project being edited (its values as the editor holds them)
+		const templateId = library.templateCreate(templateBuild(slidePictureValueHold(project), { label: 'With a photo', paths: ['/a'] }));
 		assert.ok(templateId);
 		assert.ok(library.templateGet(templateId).text.includes(photo));
 		assert.ok(!library.templateGet(templateId).text.includes(slidePictureHold(photo)));
-		// a picture held nowhere (the page that held it is gone): not kept, the deck as it was, the reason said
-		const kept = library.deckGet(id).text;
+		// a picture held nowhere (the page that held it is gone): not kept, the project as it was, the reason said
+		const kept = library.projectGet(id).text;
 		const lost = held.replace(/blob:[^\s"']+/, 'blob:nodedata:00000000-0000-0000-0000-000000000000');
-		assert.equal(library.deckSave(id, lost), false);
-		assert.equal(library.deckGet(id).text, kept);
-		assert.match(library.deckFailures.get(id), /no longer held by this page/);
-		assert.equal(library.deckCreateFromText(lost).code, -1);
+		assert.equal(library.projectSave(id, lost), false);
+		assert.equal(library.projectGet(id).text, kept);
+		assert.match(library.projectFailures.get(id), /no longer held by this page/);
+		assert.equal(library.projectCreateFromText(lost).code, -1);
 		assert.ok(!saved.includes('blob:'));
 		// saved again as it should be: the failure is gone
-		assert.ok(library.deckSave(id, held));
-		assert.equal(library.deckFailures.size, 0);
+		assert.ok(library.projectSave(id, held));
+		assert.equal(library.projectFailures.size, 0);
 	} finally {
 		library.dispose();
 		if (previous) Object.defineProperty(globalThis, 'localStorage', previous);

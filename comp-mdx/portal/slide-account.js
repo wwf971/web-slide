@@ -1,7 +1,7 @@
 import { SLIDE_PARTITION_OWN } from '../slide-app.js';
 
-// Whose decks the page shows (doc/slide-product.md#accounts): the account the reader acts as, on a page
-// that keeps the decks of a person at a storage point it reaches itself, or asks its assistant through a
+// Whose projects the page shows (doc/slide-product.md#accounts): the account the reader acts as, on a page
+// that keeps the projects of a person at a storage point it reaches itself, or asks its assistant through a
 // service of a backend. A page with neither (the package served on this machine, a static site) has no
 // accounts: everything is the reader's.
 //

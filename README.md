@@ -1,8 +1,8 @@
-# slide
+# Slide
 
-Decks of slides drawn on a canvas: a react-doc package built on the card diagram framework (react-doc's package `cloud-dev-vis`). Every page of a deck is a diagram with a path; a page is zoomed into through its states; a deck is edited with a resource tree and an edit panel, played in the whole window, made with an assistant, and taken away as a PDF or as one html file.
+A **project** holds pages, assets and build targets. Each **page** is a canvas you can edit. A **build target** selects and orders pages for playback or export to PDF or HTML. You can create several build targets from the same project.
 
-The design, the concepts and the folders of the package: **[doc/README.md](doc/README.md)**.
+Slide uses the card diagram framework in the react-doc package `cloud-dev-vis`. See the [package guide](doc/README.md) for the editor, assistant and project format.
 
 ## Running it
 
@@ -10,10 +10,10 @@ The package is served as a doc page by react-doc's development server; its addre
 
 ```sh
 node {react-doc}/main/frontend/cli/doc-cli.js dev {this folder} --port 45264
-npm test        # the tests of the deck format (node --test)
+npm test        # the tests of the project format (node --test)
 ```
 
-Decks made there are files of the partition `real` of the package's object, which git ignores. With the assistant reaching a conversation service, and as a product of a remote backend where people sign in: [doc/README.md](doc/README.md#running-it-on-this-machine), [doc/slide-product.md](doc/slide-product.md).
+Projects made there are files of the partition `real` of the package's object, which git ignores. With the assistant reaching a conversation service, and as a product of a remote backend where people sign in: [doc/README.md](doc/README.md#running-it-on-this-machine), [doc/slide-product.md](doc/slide-product.md).
 
 ## legacy/
 

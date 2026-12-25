@@ -1,14 +1,14 @@
 // node script-page/self-jp.mjs [map.svg hobby.json [editor.png map-styles.json]]
 // Only the fictional sample is included in the built-in library.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { SLIDE_ICON_INK as ink, slidePolygonBuild, slideShapeBuild } from '../comp-mdx/deck/slide-icon.js';
+import { SLIDE_ICON_INK as ink, slidePolygonBuild, slideShapeBuild } from '../comp-mdx/project/slide-icon.js';
 import { figureSrc, route, corner } from './research-figures.mjs';
 import { searchExample } from './route-search.mjs';
-import { templateBuild } from '../comp-mdx/deck/slide-template.js';
+import { templateBuild } from '../comp-mdx/project/slide-template.js';
 
 const lilac = '#DFD5F5B8', gold = '#FAE9BDB8', blue = '#CEE4F6B8', green = '#CBE9DEB8', rose = '#F6B4B0';
 const dim = '#63637E';
-const deck = { version: 1, title: '自己紹介の例', featureList: ['parametric-canvas'], slide: { formatVersion: 1, aspect: '16:9', pageWidth: 1280, sectionList: [{ path: '/self-jp', label: 'self-jp' }] }, sceneList: [] };
+const project = { version: 1, title: '自己紹介の例', featureList: ['parametric-canvas'], slide: { formatVersion: 1, aspect: '16:9', pageWidth: 1280, sectionList: [{ path: '/self-jp', label: 'self-jp' }] }, sceneList: [] };
 let nodes;
 function add(node) {
 	if (nodes.some(item => item.id === node.id)) throw new Error('Duplicate node ' + node.id);
@@ -24,8 +24,8 @@ const poly = (id, fill, points) => add(slidePolygonBuild(id, fill, points, -1));
 const gem = (id, color, x, y, r) => poly(id, color, [[x-r,y],[x,y-r*1.6],[x+r,y],[x,y+r*1.6]]);
 function page(key, label, title, real = false, detail = false) {
 	nodes = [{ id: 'page', renderer: { type: 'scene-box' }, position: { x: 0, y: 0 }, size: { width: 1280, height: 720 }, isPositionLocked: true, data: { name: 'Page', ratio: '16:9' }, handles: [] }];
-	const n = deck.sceneList.length + 1;
-	deck.sceneList.push({ path: (real ? '/self-jp-real/' : '/self-jp/') + key, label, isTitleHidden: true,
+	const n = project.sceneList.length + 1;
+	project.sceneList.push({ path: (real ? '/self-jp-real/' : '/self-jp/') + key, label, isTitleHidden: true,
 		slide: { note: real ? '地図は日本百名山の登山記録を表した模式図です。' : '架空の自己紹介例です。ご自身の経歴や体験に合わせて書き換えてください。' }, diagram: { nodes } });
 	group('heading', '見出し',
 		gem('start', lilac, 80, detail ? 46 : 68, 9),
@@ -158,9 +158,9 @@ group('diary','手帳に残すこと',
 	words('sketch-title','手帳の記録',67,501,167,21,true,dim),
 	words('sketch-body','歩いた道順、匂い、聞こえた音、小さな発見。',220,501,481,20));
 const write = (path, data) => writeFileSync(new URL('../example/' + path + '.yaml', import.meta.url), JSON.stringify(data,null,2)+'\n');
-write('deck/self-jp', deck);
-for (const scene of deck.sceneList) write('template/jp-'+scene.path.split('/').pop(),
-	templateBuild(deck, { label: scene.label, paths: [scene.path], folder: 'self-jp' }));
+write('project/self-jp', project);
+for (const scene of project.sceneList) write('template/jp-'+scene.path.split('/').pop(),
+	templateBuild(project, { label: scene.label, paths: [scene.path], folder: 'self-jp' }));
 
 if (process.argv[2]) {
 	const { whitePennantSvg, planLoopSvg } = await import('../../react-doc-map-styles/main/script-data/icon-map-symbols.mjs');
@@ -171,7 +171,7 @@ if (process.argv[2]) {
 	page('hobby', '趣味', '登山・自然とのふれあい', true);
 	const report = 'https://www.data.jma.go.jp/vois/data/report/activity_info/index.html';
 	const bulletins = ['108','306','503','551'].map(id => 'https://www.data.jma.go.jp/vois/data/report/volinfo/VK20261218160000_'+id+'.html');
-	deck.sceneList.at(-1).slide.note += '\n白い三角旗は登頂済みの山、丸印は登山を予定している日光白根山と男体山を示します。\n煙の印は、気象庁が2026年12月18日に火山の状況に関する解説情報を発表した十勝岳、浅間山、阿蘇山、霧島山（新燃岳）です。噴火の有無や現在の警戒レベルを示すものではありません。\n'+bulletins.join('\n');
+	project.sceneList.at(-1).slide.note += '\n白い三角旗は登頂済みの山、丸印は登山を予定している日光白根山と男体山を示します。\n煙の印は、気象庁が2026年12月18日に火山の状況に関する解説情報を発表した十勝岳、浅間山、阿蘇山、霧島山（新燃岳）です。噴火の有無や現在の警戒レベルを示すものではありません。\n'+bulletins.join('\n');
 	const peak = '<path d="M-10 7L-4 1L0 -6L4 1L10 7Z" fill="#607C83"/>';
 	function legendItem(id, label, x, symbol) {
 		return group(id, label,
@@ -189,7 +189,7 @@ if (process.argv[2]) {
 		words('volcano-source','煙の印　 /　 気象庁の火山解説情報（2026年12月18日）',273,638,456,15,false,dim),
 		words('source','地図　 /　 Map Styles　日本百名山（模式図）',740,638,470,15,false,dim,'right'));
 	nodes.find(n => n.id === 'volcano-source').link = report;
-	writeFileSync(process.argv[3],JSON.stringify(deck.sceneList.at(-1)));
+	writeFileSync(process.argv[3],JSON.stringify(project.sceneList.at(-1)));
 }
 
 // Personal screenshots stay in the requested output file, outside the example partition.
@@ -205,7 +205,7 @@ if (process.argv[4]) {
 	category.data.text = '自己紹介　 /　 自己研鑽　 /　 02　個人開発';
 	category.size.width = 456;
 	category.link = '/self-jp-real/practice/projects/intro';
-	deck.sceneList.at(-1).slide.note = '個人で開発している地図・模式図エディタです。図形と表示スタイルを別々に管理し、同じデータを複数の用途に使えるようにしました。画面は山手線を題材にした作図例です。公開版のAIアシスタントはBYOK専用で、利用者自身のClaude APIキーが必要です。\n'+site+'\n'+github;
+	project.sceneList.at(-1).slide.note = '個人で開発している地図・模式図エディタです。図形と表示スタイルを別々に管理し、同じデータを複数の用途に使えるようにしました。画面は山手線を題材にした作図例です。公開版のAIアシスタントはBYOK専用で、利用者自身のClaude APIキーが必要です。\n'+site+'\n'+github;
 	nodes.find(n => n.id === 'title').size.width = 260;
 	nodes.find(n => n.id === 'heading').group.nodeIdList.push(
 		words('subtitle','地図・模式図エディタの個人開発',342,92,532,25,true,dim));
@@ -240,5 +240,5 @@ if (process.argv[4]) {
 			add(slidePolygonBuild('arrow','#70639D',[[1103,132],[1111,132],[1111,169],[1119,169],[1107,185],[1095,169],[1103,169]],3)),
 			words('assistant-label','AI アシスタント',985,61,245,22,true,'#595387','center'),
 			words('assistant-detail','対話だけで図の作成から修正まで可能',934,98,346,16,false,dim,'center')));
-	writeFileSync(process.argv[5], JSON.stringify(deck.sceneList.at(-1)));
+	writeFileSync(process.argv[5], JSON.stringify(project.sceneList.at(-1)));
 }

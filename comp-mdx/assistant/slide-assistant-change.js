@@ -1,4 +1,4 @@
-import { SLIDE_ANIMATION_START_LIST, SLIDE_BOX_TYPE, SLIDE_SECOND_DEFAULT } from '../deck/slide-deck.js';
+import { SLIDE_ANIMATION_START_LIST, SLIDE_BOX_TYPE, SLIDE_SECOND_DEFAULT } from '../project/slide-project.js';
 
 // What stands on a page changed by a list of operations (doc/slide-assistant.md#changing-a-page): what
 // the assistant writes a page with. Pure: the nodes of a page's diagram in, its nodes out, and a report of

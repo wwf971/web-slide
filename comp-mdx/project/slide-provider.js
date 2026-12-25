@@ -1,9 +1,9 @@
 import { slideGroupLinks } from './slide-link.js';
 import { slideOutputScene } from './slide-output.js';
 import { switchDocNormalize, switchProviderFromDoc } from '../slide-external.js';
-import { slidePageListGet, slidePathLast, slidePathNormalize, slidePathParent, slideStateListGet } from './slide-deck.js';
+import { slidePageListGet, slidePathLast, slidePathNormalize, slidePathParent, slideStateListGet } from './slide-project.js';
 
-// The scenes of a deck, as the switch layer asks for them (doc/slide-deck.md#the-paths): the scenes of the
+// The scenes of a project, as the switch layer asks for them (doc/slide-project.md#the-paths): the scenes of the
 // document as they are written, and below each page ITS STATES, scenes made here and never written:
 //
 //   /intro/how          the page: its diagram, the camera on its first box
@@ -14,10 +14,10 @@ import { slidePageListGet, slidePathLast, slidePathNormalize, slidePathParent, s
 // scene to everything else: it has a path, a link goes to it, the path bar lists it under its page, the
 // history goes back from it.
 //
-//   value          the deck, parsed (a document of scenes with its `slide`)
+//   value          the project, parsed (a document of scenes with its `slide`)
 //   transitionGet  () => { secondMorph, ... }: how long a step lasts now (a play walking an animation says
 //                  the seconds of each of its steps here)
-// -> { provider, spec, message }: provider null with the reason when the deck does not read
+// -> { provider, spec, message }: provider null with the reason when the project does not read
 export function slideProviderBuild(value, { signature, transitionGet = null, onBoxSave = null } = {}) {
 	let spec;
 	try {
@@ -74,7 +74,7 @@ export function slideProviderBuild(value, { signature, transitionGet = null, onB
 			return [...base.childListGet(path), ...stateList];
 		},
 		// what a card of the slide series reads (kind/SlideContext.js)
-		slideDeckGet: () => value,
+		slideProjectGet: () => value,
 	};
 	if (transitionGet) Object.defineProperty(provider, 'transition', { get: () => ({ ...(base.transition ?? {}), ...(transitionGet() ?? {}) }), enumerable: true });
 	return { provider, spec, message: '' };

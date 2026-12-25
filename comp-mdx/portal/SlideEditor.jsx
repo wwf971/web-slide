@@ -7,8 +7,8 @@ import { DiagramERView, DiagramVisualEdit, DocEditBlockFloatContext, SwitchScene
 import { Alert, Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, PanelSplit, TextField, Tooltip, Typography } from '../slide-kit.js';
 import { pictureChoose } from './slide-picture.js';
 import { slideClipboardBind } from './slide-clipboard.js';
-import { slideIconBuild } from '../deck/slide-icon.js';
-import { SlideDeckContext } from '../kind/SlideContext.js';
+import { slideIconBuild } from '../project/slide-icon.js';
+import { SlideProjectContext } from '../kind/SlideContext.js';
 import { slideSwitchRegistry } from '../kind/slide-registry.js';
 import { SlideExport } from '../view/SlideExport.jsx';
 import { SlidePlay } from '../view/SlidePlay.jsx';
@@ -19,30 +19,30 @@ import { ResourceDialog, SaveStatus, SlideBuild } from './SlideBuild.jsx';
 import { SlideTree } from './SlideTree.jsx';
 import { SlideEditorUiStore } from './SlideUiStore.js';
 
-// The editor of a deck (doc/slide-portal.md#the-editor): a bar, and under it three columns, as an editor of
+// The editor of a project (doc/slide-portal.md#the-editor): a bar, and under it three columns, as an editor of
 // drawings has them:
 //
-//   [← Decks]  the name of the deck   unsaved · undo redo · Save            Play  Export  (the host's)
+//   [← Projects]  the name of the project   unsaved · undo redo · Save            Play  Export  (the host's)
 //   ┌ resource tree ──┬ the page on the canvas ───────────────────┬ edit panel ────────────┐
-//   │ sections        │ the visual editor of the card diagram     │ Selection | Page | Deck │
+//   │ sections        │ the visual editor of the card diagram     │ Selection | Page | Project │
 //   │   pages         │ framework, on the diagram of one page:    │ the properties of what  │
 //   │     states      │ its tools, its cards typed where they     │ is selected, of the     │
-//   │                 │ stand, its own undo                       │ page, of the deck       │
+//   │                 │ stand, its own undo                       │ page, of the project       │
 //   └─────────────────┴───────────────────────────────────────────┴────────────────────────┘
 //
-// What is on the canvas is one page; the session (SlideEditorStore.session) keeps the whole deck, and its
+// What is on the canvas is one page; the session (SlideEditorStore.session) keeps the whole project, and its
 // history takes back whatever was done on any page.
 //
 // **Each part reads what it shows, and nothing more** (doc/slide-portal.md#what-a-change-draws): the bar reads
-// whether the deck has changes and what undo takes back; the canvas reads which page is on it; the tree, the
+// whether the project has changes and what undo takes back; the canvas reads which page is on it; the tree, the
 // panel and the dialogs read their own. SlideEditor itself reads only what lays the three columns out, so a
 // change on the canvas draws the thing changed, its properties and the state of the bar, and not the editor.
 
-// a picture of the person's own put on the page: read from a file, kept in the deck itself (a data url),
-// so the deck needs nothing else wherever it goes
+// a picture of the person's own put on the page: read from a file, kept in the project itself (a data url),
+// so the project needs nothing else wherever it goes
 function pictureActionBuild() {
 	return {
-		id: 'slide-picture', label: t('Picture from a file…'), description: t('SVG maps and other pictures are embedded in the deck'), keywordList: ['image', 'picture', 'photo', 'file', 'svg', 'map'], targetKindList: ['canvas'],
+		id: 'slide-picture', label: t('Picture from a file…'), description: t('SVG maps and other pictures are embedded in the project'), keywordList: ['image', 'picture', 'photo', 'file', 'svg', 'map'], targetKindList: ['canvas'],
 		start: ({ position, editor }) => {
 			pictureChoose((data, image) => {
 				const width = Math.min(480, image.naturalWidth || 480);
@@ -93,7 +93,7 @@ export const SlideEditor = observer(function SlideEditor({ editor, config, onBac
 	// read when a key is pressed, never while drawing
 	const keyDown = (event) => {
 		// The canvas owns its pending steps. Once it has none, the same shortcut
-		// reaches the deck history (including a template inserted across pages).
+		// reaches the project history (including a template inserted across pages).
 		const key = event.key.toLowerCase();
 		if (key === 'k' && (event.ctrlKey || event.metaKey) && !editor.dialog && !editor.build && !event.target.closest('input,textarea,[contenteditable=true]')) {
 			event.preventDefault();
@@ -115,7 +115,7 @@ export const SlideEditor = observer(function SlideEditor({ editor, config, onBac
 		}
 		if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 's') { event.preventDefault(); event.stopPropagation(); editor.save(); }
 	};
-	if (!editor.isReadable || !session.target) return <div className="slide-editor"><Alert severity="error" action={<Button onClick={onBack}>{t('Back')}</Button>}>{t('This deck cannot be edited: {reason}', { reason: session.message || t('it does not read') })}</Alert></div>;
+	if (!editor.isReadable || !session.target) return <div className="slide-editor"><Alert severity="error" action={<Button onClick={onBack}>{t('Back')}</Button>}>{t('This project cannot be edited: {reason}', { reason: session.message || t('it does not read') })}</Alert></div>;
 	// a build target open stands where the canvas and the edit panel are
 	const build = editor.build;
 	return (
@@ -145,16 +145,16 @@ const SlideClipboard = observer(function SlideClipboard({ editor, rootRef }) {
 	return null;
 });
 
-// The bar: back, the name of the deck, its state, the two histories, Save, the bar of the canvas, and what
-// is done with the whole deck
+// The bar: back, the name of the project, its state, the two histories, Save, the bar of the canvas, and what
+// is done with the whole project
 const SlideEditorBar = observer(function SlideEditorBar({ editor, onBack, floatSlotSet, barEnd }) {
 	const session = editor.session;
 	const isEditable = editor.isEditable;
 	const isBuild = editor.hasBuildOpen;
 	return (
 		<header className="slide-editor-bar">
-			<Tooltip title={t('Back to the decks')}><IconButton size="small" aria-label={t('Back to the decks')} onClick={onBack}><ArrowLeft size={17} /></IconButton></Tooltip>
-			<DeckTitle editor={editor} />
+			<Tooltip title={t('Back to projects')}><IconButton size="small" aria-label={t('Back to projects')} onClick={onBack}><ArrowLeft size={17} /></IconButton></Tooltip>
+			<ProjectTitle editor={editor} />
 			{!isBuild && (editor.readOnlyReason ? <Chip size="small" label={t('Read only')} title={t(editor.readOnlyReason)} /> : <SaveStatus editor={editor} />)}
 			<Tooltip title={session.undoLabel ? t('Undo: {what}', { what: session.undoLabel }) : t('Undo')}><span><IconButton size="small" aria-label={t('Undo')} disabled={!isEditable || !editor.canUndo} onClick={editor.undo}><Undo2 size={16} /></IconButton></span></Tooltip>
 			<Tooltip title={session.redoLabel ? t('Redo: {what}', { what: session.redoLabel }) : t('Redo')}><span><IconButton size="small" aria-label={t('Redo')} disabled={!isEditable || !editor.canRedo} onClick={editor.redo}><Redo2 size={16} /></IconButton></span></Tooltip>
@@ -179,14 +179,14 @@ const SlideSaveAlert = observer(function SlideSaveAlert({ editor }) {
 });
 
 // The page on the canvas: the visual editor of the framework on the diagram of ONE page. It is drawn again
-// when another page opens (session.editToken) or the deck becomes changeable or not, and never for a change
+// when another page opens (session.editToken) or the project becomes changeable or not, and never for a change
 // made on it: what it is given (its config, its handlers, the text it opens on) keeps one identity meanwhile,
 // since the framework draws every card again when it is given another config.
 const SlideCanvas = observer(function SlideCanvas({ editor, config, floatSlot }) {
 	const session = editor.session;
 	// the names the cards of the page call the other pages by, read while they draw
 	const [sceneNames] = useState(() => ({ labelGet: path => session.treeModel.itemGet(sceneKeyOf(path))?.label ?? '' }));
-	const [deckContext] = useState(() => ({ valueGet: () => editor.value, pathGet: () => editor.pagePath }));
+	const [projectContext] = useState(() => ({ valueGet: () => editor.value, pathGet: () => editor.pagePath }));
 	const createActionList = useMemo(() => [
 		{ id: 'slide-template', label: t('Insert template'), targetKindList: ['canvas'], keywordList: ['template'],
 			start: ({ position }) => editor.dialogOpen('template', { position }) },
@@ -207,7 +207,7 @@ const SlideCanvas = observer(function SlideCanvas({ editor, config, floatSlot })
 	const isEditable = editor.isEditable;
 	const editToken = session.editToken;
 	const editLabel = t('Page');
-	// the features the deck names (a new list whenever the document is read again: told apart by what it holds)
+	// the features the project names (a new list whenever the document is read again: told apart by what it holds)
 	const featureKey = (session.featureList ?? []).join('|');
 	const configScene = useMemo(() => ({
 		...config,
@@ -217,7 +217,7 @@ const SlideCanvas = observer(function SlideCanvas({ editor, config, floatSlot })
 		...(featureKey ? { featureList: [...(config.featureList ?? []), ...featureKey.split('|')] } : {}),
 		panel: session.panel,
 		sceneEdit: session,
-		sourcePath: `slide:${editor.deckId}`, blockIndex: 0, instanceId: `slide-${editor.deckId}`,
+		sourcePath: `slide:${editor.projectId}`, blockIndex: 0, instanceId: `slide-${editor.projectId}`,
 		createActionList,
 	}), [config, editLabel, featureKey, session, editor, createActionList]);
 	// a report of the canvas is of one page: the session holds it as the draft of that page (the page this
@@ -245,9 +245,9 @@ const SlideCanvas = observer(function SlideCanvas({ editor, config, floatSlot })
 		<div className="slide-editor-canvas">
 			<DocEditBlockFloatContext.Provider value={floatSlot}>
 				<SwitchSceneNameContext.Provider value={sceneNames}>
-					<SlideDeckContext.Provider value={deckContext}>
+					<SlideProjectContext.Provider value={projectContext}>
 						<DiagramVisualEdit key={`${editToken}|${isEditable}`} data={data} config={configScene} onEvent={onEventScene} kind="diagram" registry={slideSwitchRegistry} isInPopup renderContent={renderContent} />
-					</SlideDeckContext.Provider>
+					</SlideProjectContext.Provider>
 				</SwitchSceneNameContext.Provider>
 			</DocEditBlockFloatContext.Provider>
 		</div>
@@ -271,17 +271,17 @@ const SlideEditorDialogs = observer(function SlideEditorDialogs({ editor, config
 	</>;
 });
 
-// the name of the deck, typed where it stands
-const DeckTitle = observer(function DeckTitle({ editor }) {
+// the name of the project, typed where it stands
+const ProjectTitle = observer(function ProjectTitle({ editor }) {
 	const [draft, draftSet] = useState(null);
-	const title = editor.info.title || t('Untitled deck');
+	const title = editor.info.title || t('Untitled project');
 	if (!editor.isEditable) return <Typography variant="subtitle2" noWrap className="slide-editor-title">{title}</Typography>;
 	const commit = () => {
 		const text = String(draft ?? '').trim();
-		if (draft !== null && text && text !== title) editor.deckSet('title', text);
+		if (draft !== null && text && text !== title) editor.projectSet('title', text);
 		draftSet(null);
 	};
-	return <input className="slide-editor-title is-typed" aria-label={t('Title of the deck')} value={draft ?? title} size={Math.max(8, (draft ?? title).length)}
+	return <input className="slide-editor-title is-typed" aria-label={t('Project title')} value={draft ?? title} size={Math.max(8, (draft ?? title).length)}
 		onChange={event => draftSet(event.target.value)} onBlur={commit}
 		onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur(); else if (event.key === 'Escape') { draftSet(null); event.currentTarget.blur(); } }} />;
 });

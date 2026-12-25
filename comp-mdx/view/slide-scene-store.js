@@ -1,18 +1,18 @@
 import { useEffect, useId, useMemo, useRef } from 'react';
 import { SwitchStore, useSwitchResolve } from '../slide-external.js';
-import { slideProviderBuild } from '../deck/slide-provider.js';
+import { slideProviderBuild } from '../project/slide-provider.js';
 import { slideSwitchRegistry } from '../kind/slide-registry.js';
 
-// The store of the scenes of a deck (the switch layer's SwitchStore), for whoever draws them: stills of
-// its pages (thumbnails, the sheets of an export), the play. One per place drawing the deck, kept while
-// that place is there; its scenes are made anew when the deck changes (signature: the text of the deck),
+// The store of the scenes of a project (the switch layer's SwitchStore), for whoever draws them: stills of
+// its pages (thumbnails, the sheets of an export), the play. One per place drawing the project, kept while
+// that place is there; its scenes are made anew when the project changes (signature: the text of the project),
 // the store staying at the page it shows while that page is still there.
 //
-//   value          the deck, parsed
-//   signature      what says the deck is the same (its text)
+//   value          the project, parsed
+//   signature      what says the project is the same (its text)
 //   pathInitial    the page it opens on (the first page without one)
 //   transitionRef  { current: { secondMorph, ... } | null }: how long a step lasts now, set by a play
-// -> { store, message }: store null with the reason while the deck does not read
+// -> { store, message }: store null with the reason while the project does not read
 export function useSlideSceneStore(value, signature, { pathInitial = '', transitionRef = null } = {}) {
 	const resolve = useSwitchResolve();
 	const scope = `.doc-switch-slide${useId().replace(/[^a-zA-Z0-9]/g, '')}`;

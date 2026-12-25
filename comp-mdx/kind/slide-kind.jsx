@@ -1,8 +1,8 @@
 import { citationNodeKind } from './SlideCitations.jsx';
 import { observer } from 'mobx-react-lite';
 import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, Hash, LayoutGrid, ListTree, Milestone, Play, Presentation, Route, SquareStack } from 'lucide-react';
-import { slideAnimationListGet, slideDeckInfoGet, slideLinkResolve, slidePageListGet, slidePlaceRead, slideSectionListGet, slideStateListGet } from '../deck/slide-deck.js';
-import { slideNumberTextGet } from '../deck/slide-number.js';
+import { slideAnimationListGet, slideProjectInfoGet, slideLinkResolve, slideNodeDataCurrent, slidePageListGet, slidePlaceRead, slideSectionListGet, slideStateListGet } from '../project/slide-project.js';
+import { slideNumberTextGet } from '../project/slide-number.js';
 import { useSlideHere } from './SlideContext.js';
 import './SlideKind.css';
 
@@ -13,13 +13,13 @@ import './SlideKind.css';
 // of the page held by a card (card-comp), and works in any diagram.
 //
 //   slide-number     the number of the page, in a format                 data: { format?, align?, textPx?, textColor? }
-//   slide-path       where the page is, as the path bar says it          data: { isDeckShown?, isStateShown?, textPx?, textColor? }
+//   slide-path       where the page is, as the path bar says it          data: { isProjectShown?, isStateShown?, textPx?, textColor? }
 //   slide-nav        buttons to the pages beside it                      data: { buttonList?, size? }
-//   slide-progress   how far the deck is gone through, as a bar          data: { isSectionMarked?, color? }
+//   slide-progress   how far the project is gone through, as a bar          data: { isSectionMarked?, color? }
 //   slide-toc        the sections (or the pages of this one), the current marked    data: { scope?, isNumbered?, textPx?, textColor? }
 //   slide-state      the states of the page, and its animations, as buttons  data: { isAnimationShown?, textPx? }
 //
-// Each is a delegate (card-diagram.md): it shows what the deck says and passes a click on as a link
+// Each is a delegate (card-diagram.md): it shows what the project says and passes a click on as a link
 // (data-switch-link), which the viewport gives to whoever holds the scenes. None changes anything. What is
 // pressed is drawn as a span with the role of a button, never a button element: the canvas keeps a click
 // inside a button element for the card's own controls and passes no link on from it.
@@ -73,22 +73,22 @@ export const slideNumberNodeKind = {
 	schema: null,
 	Card: SlideNumberCard,
 	create: {
-		description: 'The number of the page it stands on, in the format of the deck or one of its own ({page} / {pageCount}, {section}.{pageInSection}).', icon: Hash, keywordList: ['page', 'number', 'count', 'folio'],
+		description: 'The number of the page it stands on, in the format of the project or one of its own ({page} / {pageCount}, {section}.{pageInSection}).', icon: Hash, keywordList: ['page', 'number', 'count', 'folio'],
 		nodeCreate: idNext => ({ id: idNext('number'), renderer: { type: 'slide-number' }, size: { width: 160, height: 28 }, data: { align: 'right' }, handles: [] }),
 	},
 };
 
 // ---------------------------------------------------------------- where the page is
 
-// the segments of the page shown: the deck (its first page), each section above it (its first page), the page,
+// the segments of the page shown: the project (its first page), each section above it (its first page), the page,
 // the state shown
-function pathSegmentListGet(value, path, { isDeckShown, isStateShown }) {
+function pathSegmentListGet(value, path, { isProjectShown, isStateShown }) {
 	const place = slidePlaceRead(value, path);
 	if (!place.page) return [];
 	const pageList = slidePageListGet(value);
 	const sectionList = slideSectionListGet(value);
 	const segmentList = [];
-	if (isDeckShown) segmentList.push({ key: 'deck', label: slideDeckInfoGet(value).title || 'Deck', link: 'page:first', title: 'The first page' });
+	if (isProjectShown) segmentList.push({ key: 'project', label: slideProjectInfoGet(value).title || 'Project', link: 'page:first', title: 'The first page' });
 	const chain = [];
 	for (let section = place.page.sectionPath; section; section = section.slice(0, section.lastIndexOf('/'))) chain.unshift(section);
 	for (const sectionPath of chain) {
@@ -104,10 +104,13 @@ function pathSegmentListGet(value, path, { isDeckShown, isStateShown }) {
 	return segmentList;
 }
 
+// Read-only previews can still receive the original saved fields.
+const pathData = data => slideNodeDataCurrent('slide-path', data);
+
 export const SlidePathCard = observer(function SlidePathCard({ node, editor, nodeId }) {
 	const { value, path } = useSlideHere();
-	const data = dataOf(node, editor, nodeId);
-	const segmentList = value ? pathSegmentListGet(value, path, { isDeckShown: data.isDeckShown !== false, isStateShown: data.isStateShown !== false }) : [];
+	const data = pathData(dataOf(node, editor, nodeId));
+	const segmentList = value ? pathSegmentListGet(value, path, { isProjectShown: data.isProjectShown !== false, isStateShown: data.isStateShown !== false }) : [];
 	return (
 		<nav data-node-id={nodeId} className="slide-kind slide-path" aria-label="Where this page is" style={styleOf(data, 14)} onClick={selectOf(editor, nodeId)}>
 			{segmentList.length === 0 && editor ? <span className="slide-kind-ghost">Path of the page</span> : null}
@@ -128,9 +131,9 @@ export const slidePathNodeKind = {
 	label: 'Path bar of the page',
 	contract: {
 		isScaleFixed: true, anchorListGet: () => [{ id: 'body', sideList: sideAllList }], sizeDefault: { width: 520, height: 26 }, sizeMin: { width: 60, height: 14 },
-		dataNormalize: data => commonCheck(data, 'a path bar'),
+		dataNormalize: data => commonCheck(pathData(data), 'a path bar'),
 		propertyList: [
-			{ id: 'isDeckShown', label: 'Starts with the deck', kind: 'bool', valueDefault: true },
+			{ id: 'isProjectShown', label: 'Starts with the project', kind: 'bool', valueDefault: true },
 			{ id: 'isStateShown', label: 'Ends with the state', kind: 'bool', valueDefault: true },
 			textPxProperty, textColorProperty,
 		],
@@ -138,7 +141,7 @@ export const slidePathNodeKind = {
 	schema: null,
 	Card: SlidePathCard,
 	create: {
-		description: 'Where the page is: the deck, its section, the page and the state shown, each segment a way there. The path bar, on the page.', icon: Route, keywordList: ['path', 'breadcrumb', 'section', 'where', 'bar'],
+		description: 'Where the page is: the project, its section, the page and the state shown, each segment a way there. The path bar, on the page.', icon: Route, keywordList: ['path', 'breadcrumb', 'section', 'where', 'bar'],
 		nodeCreate: idNext => ({ id: idNext('path'), renderer: { type: 'slide-path' }, size: { width: 520, height: 26 }, data: {}, handles: [] }),
 	},
 };
@@ -191,7 +194,7 @@ export const slideNavNodeKind = {
 	},
 };
 
-// ---------------------------------------------------------------- how far the deck is gone through
+// ---------------------------------------------------------------- how far the project is gone through
 
 export const SlideProgressCard = observer(function SlideProgressCard({ node, editor, nodeId }) {
 	const { value, path } = useSlideHere();
@@ -212,7 +215,7 @@ export const SlideProgressCard = observer(function SlideProgressCard({ node, edi
 
 export const slideProgressNodeKind = {
 	type: 'slide-progress',
-	label: 'Progress of the deck',
+	label: 'Progress of the project',
 	contract: {
 		isScaleFixed: true, anchorListGet: () => [{ id: 'body', sideList: sideAllList }], sizeDefault: { width: 1280, height: 6 }, sizeMin: { width: 40, height: 2 },
 		dataNormalize: (data) => {
@@ -224,14 +227,14 @@ export const slideProgressNodeKind = {
 	schema: null,
 	Card: SlideProgressCard,
 	create: {
-		description: 'A bar filled as far as the deck is gone through, a mark where each section begins.', icon: SquareStack, keywordList: ['progress', 'bar', 'position'],
+		description: 'A bar filled as far as the project is gone through, a mark where each section begins.', icon: SquareStack, keywordList: ['progress', 'bar', 'position'],
 		nodeCreate: idNext => ({ id: idNext('progress'), renderer: { type: 'slide-progress' }, size: { width: 640, height: 6 }, data: {}, handles: [] }),
 	},
 };
 
 // ---------------------------------------------------------------- the contents
 
-export const SLIDE_TOC_SCOPE_LIST = ['deck', 'section'];
+export const SLIDE_TOC_SCOPE_LIST = ['project', 'section'];
 
 export const SlideTocCard = observer(function SlideTocCard({ node, editor, nodeId }) {
 	const { value, path } = useSlideHere();
@@ -239,7 +242,7 @@ export const SlideTocCard = observer(function SlideTocCard({ node, editor, nodeI
 	const place = value ? slidePlaceRead(value, path) : null;
 	const pageList = value ? slidePageListGet(value) : [];
 	const isSection = data.scope === 'section';
-	// the deck: its sections (those with a name), each leading to its first page; the section: its pages
+	// the project: its sections (those with a name), each leading to its first page; the section: its pages
 	const rowList = !value ? []
 		: isSection
 			? pageList.filter(page => page.sectionPath === (place?.page?.sectionPath ?? '')).map(page => ({ key: page.path, label: page.label, link: page.path, isCurrent: page.path === place?.pagePath, number: slideNumberTextGet(value, page.path, '{page}') }))
@@ -249,7 +252,7 @@ export const SlideTocCard = observer(function SlideTocCard({ node, editor, nodeI
 			});
 	return (
 		<ol data-node-id={nodeId} className="slide-kind slide-toc" style={styleOf(data, 20)} onClick={selectOf(editor, nodeId)}>
-			{rowList.length === 0 && editor ? <li className="slide-kind-ghost">{isSection ? 'The pages of this section' : 'The sections of the deck'}</li> : null}
+			{rowList.length === 0 && editor ? <li className="slide-kind-ghost">{isSection ? 'The pages of this section' : 'The sections of the project'}</li> : null}
 			{rowList.map(row => (
 				<li key={row.key} className={`slide-toc-row${row.isCurrent ? ' is-current' : ''}`} data-switch-link={editor ? undefined : row.link}>
 					<span className="slide-toc-label">{row.label}</span>
@@ -266,11 +269,12 @@ export const slideTocNodeKind = {
 	contract: {
 		isScaleFixed: true, anchorListGet: () => [{ id: 'body', sideList: sideAllList }], sizeDefault: { width: 420, height: 240 }, sizeMin: { width: 80, height: 30 },
 		dataNormalize: (data) => {
+			data = slideNodeDataCurrent('slide-toc', data);
 			if (data.scope !== undefined && !SLIDE_TOC_SCOPE_LIST.includes(data.scope)) throw new Error(`The contents list the ${SLIDE_TOC_SCOPE_LIST.join(' or the ')} (scope).`);
 			return commonCheck(data, 'the contents');
 		},
 		propertyList: [
-			{ id: 'scope', label: 'Lists', kind: 'enum', valueDefault: 'deck', values: SLIDE_TOC_SCOPE_LIST, valueLabels: { deck: 'The sections of the deck', section: 'The pages of this section' } },
+			{ id: 'scope', label: 'Lists', kind: 'enum', valueDefault: 'project', values: SLIDE_TOC_SCOPE_LIST, valueLabels: { project: 'The sections of the project', section: 'The pages of this section' } },
 			{ id: 'isNumbered', label: 'With page numbers', kind: 'bool', valueDefault: true },
 			textPxProperty, textColorProperty,
 		],
@@ -278,8 +282,8 @@ export const slideTocNodeKind = {
 	schema: null,
 	Card: SlideTocCard,
 	create: {
-		description: 'The sections of the deck (or the pages of this section), the current one marked, each a way to it.', icon: ListTree, keywordList: ['contents', 'toc', 'outline', 'agenda', 'sections'],
-		nodeCreate: idNext => ({ id: idNext('toc'), renderer: { type: 'slide-toc' }, size: { width: 420, height: 240 }, data: { scope: 'deck' }, handles: [] }),
+		description: 'The sections of the project (or the pages of this section), the current one marked, each a way to it.', icon: ListTree, keywordList: ['contents', 'toc', 'outline', 'agenda', 'sections'],
+		nodeCreate: idNext => ({ id: idNext('toc'), renderer: { type: 'slide-toc' }, size: { width: 420, height: 240 }, data: { scope: 'project' }, handles: [] }),
 	},
 };
 

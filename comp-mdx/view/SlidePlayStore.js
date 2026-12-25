@@ -1,9 +1,9 @@
 import { makeAutoObservable, runInAction } from 'mobx';
-import { slideAnimationListGet, slideLinkResolve, slidePageListGet, slidePlaceRead, slideStatePathOf } from '../deck/slide-deck.js';
+import { slideAnimationListGet, slideLinkResolve, slidePageListGet, slidePlaceRead, slideStatePathOf } from '../project/slide-project.js';
 
-// A deck being played (doc/slide-play.md): where it is, and what the keys, the buttons and the links of
+// A project being played (doc/slide-play.md): where it is, and what the keys, the buttons and the links of
 // its pages do. It drives the store of the scenes (the switch layer's SwitchStore: pathSet), and knows what
-// a deck adds: the order of its pages, the states of a page, its animations.
+// a project adds: the order of its pages, the states of a page, its animations.
 //
 //   Next   the next step of the animation of the page that goes by Next, when it has one and is not through;
 //          else the next page
@@ -52,7 +52,7 @@ export class SlidePlayStore {
 	// the animation of the page shown that goes by Next
 	get walk() { return this.place.page ? slideAnimationListGet(this.place.page.scene).find(animation => animation.start === 'next' && animation.stepList.length > 0) ?? null : null; }
 
-	// to a path of the deck, the step lasting its seconds (null: the layer's own)
+	// to a path of the project, the step lasting its seconds (null: the layer's own)
 	async go(path, { second = null, isAnimation = false } = {}) {
 		this.pictureClose();
 		this.focus = null;
@@ -159,7 +159,7 @@ export class SlidePlayStore {
 
 	// ------------------------------------------------------------ links, and what is shown over the page
 
-	// a link of a page that is no path of the scenes: true when the deck took it (the host of the viewport)
+	// a link of a page that is no path of the scenes: true when the project took it (the host of the viewport)
 	linkOpen(link) {
 		const found = slideLinkResolve(this.value, this.path, link);
 		if (!found) return false;

@@ -1,33 +1,34 @@
 import { makeAutoObservable, observable, reaction, runInAction } from 'mobx';
-import { templateBuild, templateObjectsGet, templateObjectsPlace, templateScenesBuild } from '../deck/slide-template.js';
-import { buildDraftApply, buildEntriesAdd, buildId, buildResolve, buildTargets, inFolder } from '../deck/slide-build.js';
+import { templateBuild, templateObjectsGet, templateObjectsPlace, templateScenesBuild } from '../project/slide-template.js';
+import { buildDraftApply, buildEntriesAdd, buildId, buildResolve, buildTargets, inFolder } from '../project/slide-build.js';
 import { sceneKeyOf, switchDocPathMove, SwitchSceneEditStore } from '../slide-external.js';
-import { slidePictureTextHold, slidePictureTextRestore, slidePictureValueHold, slidePictureValueRestore } from '../deck/slide-picture-hold.js';
+import { slideEditSource } from './slide-edit-source.js';
+import { slidePictureTextRestore, slidePictureValueHold, slidePictureValueRestore } from '../project/slide-picture-hold.js';
 import {
-	SLIDE_BOX_TYPE, slideAnimationListGet, slideBoxFitGet, slideDeckInfoGet, slideDeckProblemListGet, slidePageBlankNodeListBuild, slidePageBoxBuild, slidePageDiagramBuild, slidePageGet, slidePageListGet, slidePathJoin,
+	SLIDE_BOX_TYPE, slideAnimationListGet, slideBoxFitGet, slideNodeCurrent, slideProjectInfoGet, slideProjectProblemListGet, slidePageBlankNodeListBuild, slidePageBoxBuild, slidePageDiagramBuild, slidePageGet, slidePageListGet, slidePathJoin,
 	slidePathLast, slidePathNormalize, slidePathParent, slideSectionListGet, slideSegmentFree, slideSegmentOf, slideStateListGet,
-} from '../deck/slide-deck.js';
+} from '../project/slide-project.js';
 
-// One deck being edited (doc/slide-portal.md#the-editor): the SESSION of the card diagram framework over
+// One project being edited (doc/slide-portal.md#the-editor): the SESSION of the card diagram framework over
 // its document (SwitchSceneEditStore: the document, the page on the canvas, the history of the block, the
-// panel of the editor), and over it what is a deck's own: pages made (blank, from a template, a copy),
+// panel of the editor), and over it what is a project's own: pages made (blank, from a template, a copy),
 // moved and removed, sections, states, animations, the numbers of pages, saving.
 //
 // Every change of the document goes through the session's docChange, so one history takes them all back,
 // whatever was done on the canvas between them; a change is the editor's until it is saved (Save, Ctrl/⌘ +
-// S): the library keeps the deck as last saved.
+// S): the library keeps the project as last saved.
 //
-// **The session works on the deck with its large pictures held aside** (deck/slide-picture-hold.js,
-// doc/slide-deck.md#pictures-held-aside): a photograph is millions of letters of the text of its page, and
+// **The session works on the project with its large pictures held aside** (project/slide-picture-hold.js,
+// doc/slide-project.md#pictures-held-aside): a photograph is millions of letters of the text of its page, and
 // the session reads, writes and keeps states of that text at every change. So what is of the session
 // (value, text, the history) names a held picture by a short url, which draws wherever this page draws it
 // (the canvas, the play, a still); what leaves the page has its pictures written back (save: the library
 // does it for every text it takes; a file taken away: valueWhole, buildValueWhole), and what comes in from
-// where decks are kept has them held (a deck opened or read again, a template inserted, nodes given).
+// where projects are kept has them held (a project opened or read again, a template inserted, nodes given).
 //
-//   new SlideEditorStore({ library, deckId })
+//   new SlideEditorStore({ library, projectId })
 export class SlideEditorStore {
-	// the deck as last saved: as the library keeps it, and as the session holds it (its pictures held aside)
+	// the project as last saved: as the library keeps it, and as the session holds it (its pictures held aside)
 	textSaved = '';
 	textSavedHeld = '';
 	message = '';
@@ -40,26 +41,26 @@ export class SlideEditorStore {
 	dialog = '';
 	dialogParam = null;
 
-	constructor({ library, deckId }) {
+	constructor({ library, projectId }) {
 		this.library = library;
-		this.deckId = deckId;
-		const deck = library.deckGet(deckId);
-		this.textSaved = deck?.text ?? '';
-		this.textSavedHeld = slidePictureTextHold(this.textSaved);
-		this.isOwn = Boolean(deck?.isOwn);
+		this.projectId = projectId;
+		const project = library.projectGet(projectId);
+		this.textSaved = project?.text ?? '';
+		this.textSavedHeld = slideEditSource(this.textSaved);
+		this.isOwn = Boolean(project?.isOwn);
 		this.session = new SwitchSceneEditStore(this.textSavedHeld);
-		makeAutoObservable(this, { library: false, deckId: false, isOwn: false, session: false, buildSteps: observable.ref, dialogParam: observable.ref, dispose: false }, { autoBind: true });
-		// the deck written elsewhere (another tab, another device of the account) while it is open here: taken
+		makeAutoObservable(this, { library: false, projectId: false, isOwn: false, session: false, buildSteps: observable.ref, dialogParam: observable.ref, dispose: false }, { autoBind: true });
+		// the project written elsewhere (another tab, another device of the account) while it is open here: taken
 		// in where nothing was changed here; where something was, said, and the changes here stay
-		this.dispose = reaction(() => library.deckGet(deckId)?.text, text => this.savedTake(text));
+		this.dispose = reaction(() => library.projectGet(projectId)?.text, text => this.savedTake(text));
 	}
 
 	savedTake(text) {
 		if (typeof text !== 'string' || text === this.textSaved) return;
 		const isDirty = this.isDirty;
 		this.textSaved = text;
-		this.textSavedHeld = slidePictureTextHold(text);
-		if (isDirty) { this.message = 'This deck was saved somewhere else meanwhile: saving here replaces that.'; return; }
+		this.textSavedHeld = slideEditSource(text);
+		if (isDirty) { this.message = 'This project was saved somewhere else meanwhile: saving here replaces that.'; return; }
 		this.buildReset();
 		this.session.canvasCommit();
 		this.session.sourceSet(this.textSavedHeld);
@@ -68,34 +69,34 @@ export class SlideEditorStore {
 	// ------------------------------------------------------------ read
 
 	get isReadable() { return this.session.isReadable; }
-	// the deck as the session holds it (large pictures held aside): what this page draws and changes
+	// the project as the session holds it (large pictures held aside): what this page draws and changes
 	get value() { return this.session.value; }
-	// its text as the session holds it: what tells one state of the deck from another (never what is kept)
+	// its text as the session holds it: what tells one state of the project from another (never what is kept)
 	get text() { return this.session.sourceDraft; }
-	// the deck with its pictures written back, for what leaves the page (a file taken away)
+	// the project with its pictures written back, for what leaves the page (a file taken away)
 	get valueWhole() { return slidePictureValueRestore(this.value); }
-	get info() { return slideDeckInfoGet(this.value); }
+	get info() { return slideProjectInfoGet(this.value); }
 	get pageList() { return slidePageListGet(this.value); }
 	get sectionList() { return slideSectionListGet(this.value); }
-	get problemList() { return slideDeckProblemListGet(this.value); }
-	get isSaving() { return Boolean(this.library.writingCountById.get(this.deckId)); }
+	get problemList() { return slideProjectProblemListGet(this.value); }
+	get isSaving() { return Boolean(this.library.writingCountById.get(this.projectId)); }
 	get saveError() {
-		return this.library.deckFailures.get(this.deckId) || (this.library.keepProblem?.id === this.deckId ? this.library.keepProblem.message : '');
+		return this.library.projectFailures.get(this.projectId) || (this.library.keepProblem?.id === this.projectId ? this.library.keepProblem.message : '');
 	}
 	get saveFailed() { return Boolean(this.saveError) && !this.isSaving; }
-	// Whether the deck has changes not saved: something of the canvas not committed (the session keeps a
+	// Whether the project has changes not saved: something of the canvas not committed (the session keeps a
 	// draft only of a page that differs from the document), or a document other than the one saved. Asked
-	// at every change, so it never writes the text of the deck (this.text does, for Save and the play)
+	// at every change, so it never writes the text of the project (this.text does, for Save and the play)
 	get isDirty() { return this.buildDirty || this.session.isDraftPending || this.session.sourceBase !== this.textSavedHeld || this.saveFailed; }
-	// why the deck is not changed here ('' when it is)
-	get readOnlyReason() { return this.library.deckChangeReasonGet(this.deckId); }
+	// why the project is not changed here ('' when it is)
+	get readOnlyReason() { return this.library.projectChangeReasonGet(this.projectId); }
 	get isEditable() { return this.isReadable && this.readOnlyReason === ''; }
 
 	// the page on the canvas
 	get pagePath() { return this.session.target?.path ?? ''; }
 	get page() { return this.pageList.find(page => page.path === this.pagePath) ?? null; }
 	// yes or no, for what only asks that (the page, the list of targets and the target open are made anew at
-	// every change of the deck: who reads them is drawn again at every change)
+	// every change of the project: who reads them is drawn again at every change)
 	get hasPage() { return Boolean(this.page); }
 	get hasBuildTarget() { return this.buildList.length > 0; }
 	get hasBuildOpen() { return Boolean(this.buildSource); }
@@ -137,27 +138,26 @@ export class SlideEditorStore {
 		if (!this.isEditable) { this.message = this.readOnlyReason; return false; }
 		if (!this.isDirty) return true;
 		if (!this.buildCommit()) return false;
-		// what was drawn on the canvas since its last commit becomes a step of the deck: the document saved is
+		// what was drawn on the canvas since its last commit becomes a step of the project: the document saved is
 		// then the document of the session, and the canvas goes on from it
 		this.session.canvasCommit();
 		const textHeld = this.session.sourceBase;
-		// as it is kept: its pictures written back (a picture held nowhere refuses it, with why)
 		let text;
 		try { text = slidePictureTextRestore(textHeld); } catch (error) { this.message = String(error?.message ?? error); return false; }
-		if (!this.library.deckSave(this.deckId, text)) { this.message = this.library.deckFailures.get(this.deckId) || 'The deck was not saved.'; return false; }
+		if (!this.library.projectSave(this.projectId, text)) { this.message = this.library.projectFailures.get(this.projectId) || 'The project was not saved.'; return false; }
 		this.textSaved = text;
 		this.textSavedHeld = textHeld;
 		this.message = '';
 		return true;
 	}
 
-	// back to the deck as last saved: one step of the history, so it can be taken back too
+	// back to the project as last saved: one step of the history, so it can be taken back too
 	revert() {
 		if (!this.isDirty) return;
 		this.buildReset();
 		this.session.canvasCommit();
 		const before = this.session.sourceBase;
-		this.session.history.record({ source: before, label: 'Revert to the deck as saved' }, { source: this.textSavedHeld, label: 'Revert to the deck as saved' });
+		this.session.history.record({ source: before, label: 'Revert to the project as saved' }, { source: this.textSavedHeld, label: 'Revert to the project as saved' });
 		this.session.sourceSet(this.textSavedHeld);
 	}
 
@@ -173,21 +173,21 @@ export class SlideEditorStore {
 		return !this.buildAt && this.session.redo();
 	}
 
-	// ------------------------------------------------------------ the deck
+	// ------------------------------------------------------------ the project
 
-	// a value of the deck by its path of keys (title; slide.aspect; slide.numbering.format …); '' takes it away
-	deckSet(keyPath, value, { groupKey = null } = {}) {
+	// a value of the project by its path of keys (title; slide.aspect; slide.numbering.format …); '' takes it away
+	projectSet(keyPath, value, { groupKey = null } = {}) {
 		const path = keyPath.split('.');
 		return this.run(() => this.session.docChange((document) => {
 			if (value === '' || value === null || value === undefined) { if (document.hasIn(path)) document.deleteIn(path); } else document.setIn(path, document.createNode(value));
-		}, { label: `Deck: ${keyPath}`, groupKey }));
+		}, { label: `Project: ${keyPath}`, groupKey }));
 	}
 
 	// the shape of every page: every box of every page takes it (its width kept)
 	aspectSet(aspect) {
 		return this.run(() => this.session.docChange((document, value) => {
 			document.setIn(['slide', 'aspect'], aspect);
-			const ratio = slideDeckInfoGet({ slide: { aspect } }).ratio;
+			const ratio = slideProjectInfoGet({ slide: { aspect } }).ratio;
 			(value.sceneList ?? []).forEach((scene, sceneIndex) => (scene?.diagram?.nodes ?? []).forEach((node, nodeIndex) => {
 				if (node?.renderer?.type !== SLIDE_BOX_TYPE || !Number.isFinite(node.size?.width)) return;
 				const at = ['sceneList', sceneIndex, 'diagram', 'nodes', nodeIndex];
@@ -237,7 +237,7 @@ export class SlideEditorStore {
 		const normalized = slidePathNormalize(path);
 		return this.run(() => this.session.docChange((document, value) => {
 			const indexList = (value.sceneList ?? []).map((scene, index) => [slidePathNormalize(scene.path), index]).filter(([item]) => item.startsWith(`${normalized}/`)).map(([, index]) => index);
-			if (indexList.length >= (value.sceneList ?? []).length) throw new Error('A deck keeps at least one page.');
+			if (indexList.length >= (value.sceneList ?? []).length) throw new Error('A project keeps at least one page.');
 			for (const index of indexList.reverse()) document.deleteIn(['sceneList', index]);
 			if (value.root && inFolder(value.root, normalized)) document.delete('root');
 			for (const [keys, field] of [[['sectionList'], 'path'], [['buildTargetList'], 'folderPath'], [['numbering', 'ruleList'], 'section']]) {
@@ -250,7 +250,7 @@ export class SlideEditorStore {
 		}, { label: `Remove folder ${normalized}` }));
 	}
 
-	// Each target and its page IDs live in the deck, so a change participates
+	// Each target and its page IDs live in the project, so a change participates
 	// in the same save, undo and redo as an edit to a page.
 	get buildList() { return buildTargets(this.value); }
 	get buildSource() { return this.buildList.find(item => item.id === this.buildId); }
@@ -265,8 +265,8 @@ export class SlideEditorStore {
 	buildReset() { this.buildSteps = []; this.buildAt = 0; }
 
 	// Dragging and picking pages only change small immutable arrays. Fold them
-	// into the deck once on Save or before the next document command. Only
-	// save() writes the deck to storage.
+	// into the project once on Save or before the next document command. Only
+	// save() writes the project to storage.
 	buildCommit() {
 		if (this.buildDirty && !this.session.docChange((document, value) => {
 			buildDraftApply(value, this.buildId, this.buildEntries, document);
@@ -315,7 +315,7 @@ export class SlideEditorStore {
 		const target = this.buildList.find(item => item.id === id);
 		const at = list.findIndex(item => item.id === beforeId);
 		list.splice(at < 0 ? list.length : at, 0, { ...target, folderPath, beforePath });
-		return this.deckSet('slide.buildTargetList', list);
+		return this.projectSet('slide.buildTargetList', list);
 	}
 
 	buildAdd(id, paths) {
@@ -474,11 +474,11 @@ export class SlideEditorStore {
 			if (index < 0) throw new Error(`${normalized} is no page.`);
 			// what is given may hold pictures as they are kept (the assistant's, a file's): held as the rest
 			const nodeList = slidePictureValueHold(change(JSON.parse(JSON.stringify(value.sceneList[index].diagram?.nodes ?? []))));
-			document.setIn(['sceneList', index, 'diagram', 'nodes'], document.createNode(nodeList));
+			document.setIn(['sceneList', index, 'diagram', 'nodes'], document.createNode(nodeList.map(slideNodeCurrent)));
 		}, { label }));
 	}
 
-	// A new state of a page: a box of the shape of the deck, half as wide as the page, in its middle (the page
+	// A new state of a page: a box of the shape of the project, half as wide as the page, in its middle (the page
 	// seen closer), named. -> its id. A page without a box gets its box first.
 	stateAdd(pagePath = this.pagePath, { name = '' } = {}) {
 		const page = slidePageGet(this.value, pagePath);
@@ -510,7 +510,7 @@ export class SlideEditorStore {
 		return this.pageNodesChange(pagePath, nodeList => nodeList.map(node => (String(node.id) === stateId ? { ...node, data: { ...(node.data ?? {}), name } } : node)), `State ${stateId}: ${name}`);
 	}
 
-	// a box of a page given the shape of the deck again (its width kept)
+	// a box of a page given the shape of the project again (its width kept)
 	boxFit(pagePath, nodeId) {
 		const info = this.info;
 		return this.pageNodesChange(pagePath, nodeList => nodeList.map(node => (String(node.id) === nodeId && Number.isFinite(node.size?.width)
@@ -566,7 +566,7 @@ export class SlideEditorStore {
 
 	templateInsert(templateGiven, { sectionPath = this.page?.sectionPath ?? '', afterPath = this.pagePath, position, label, objectsPage = false, offset, isCopy = false } = {}) {
 		if (!this.isEditable) return null;
-		// a template comes as it is kept: its pictures held, as those of the deck it goes into
+		// a template comes as it is kept: its pictures held, as those of the project it goes into
 		const template = { ...templateGiven, data: slidePictureValueHold(templateGiven.data) };
 		const taken = [...this.pageList, ...this.sectionList].map(item => item.path);
 		const objects = !objectsPage && template.data.objects;

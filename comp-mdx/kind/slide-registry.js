@@ -10,7 +10,7 @@ const baseKinds = cardDiagramNodeRegistry.kindList.map(kind => kind.type === 'ca
 
 // The node registry of the slide series (doc/slide-kind.md): every kind of the base series of the card
 // diagram framework (text, shapes, pictures, tables, a card holding any registered component of the page,
-// the drawing tools), and the kinds of this series, which know the deck. The kinds of the switch layer (a
+// the drawing tools), and the kinds of this series, which know the project. The kinds of the switch layer (a
 // scene inside a card, a link to a scene) join it where scenes are drawn (slideSwitchRegistry).
 export const slideNodeRegistry = nodeRegistryBuild({
 	id: 'slide',

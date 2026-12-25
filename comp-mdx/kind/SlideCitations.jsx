@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { observer } from 'mobx-react-lite';
 import { BookOpen } from 'lucide-react';
-import { CITATIONS, citationBlank, citationCheck, citationRow, citationStart } from '../deck/slide-citation.js';
+import { CITATIONS, citationBlank, citationCheck, citationRow, citationStart } from '../project/slide-citation.js';
 import { t } from '../i18n/slide-i18n.js';
 import { useSlideHere } from './SlideContext.js';
 

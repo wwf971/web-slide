@@ -13,7 +13,7 @@ versionList:
   - versionId: w85bj4gnpo8
     versionIdPrevList: []
     time: 20261221_22345093+09
-    note: the example deck self-jp written again (example-write.mjs)
+    note: the example project self-jp written again (example-write.mjs)
     size: 147739
     hash: 37a56273c802f1774a6de852793bf99545f8c05f
     isLocked: false
@@ -33,4 +33,7 @@ eventList:
     versionId: w85bj4gnpo8
   - eventType: updateInPlace
     time: 20261222_00311941+09
+    versionId: w85bj4gnpo8
+  - eventType: updateInPlace
+    time: 20261226_02161058+09
     versionId: w85bj4gnpo8

@@ -1,7 +1,7 @@
 // Build editable groups and connectors. Embed the same official icon assets as
 // react-doc's infrastructure diagrams so a saved slide has no asset dependencies.
 import { readFileSync } from 'node:fs';
-import { SLIDE_ICON_INK as ink, slidePolygonBuild, slideShapeBuild } from '../comp-mdx/deck/slide-icon.js';
+import { SLIDE_ICON_INK as ink, slidePolygonBuild, slideShapeBuild } from '../comp-mdx/project/slide-icon.js';
 
 // Small line symbols distinguish browser clients and the external model API.
 const symbols = {

@@ -1,6 +1,6 @@
 // A matrix is a single page of ordinary editable groups. Each row travels with its
 // icon, category, explanation, status and link, including after copy/paste.
-import { SLIDE_ICON_INK as ink, slidePolygonBuild, slideShapeBuild } from '../comp-mdx/deck/slide-icon.js';
+import { SLIDE_ICON_INK as ink, slidePolygonBuild, slideShapeBuild } from '../comp-mdx/project/slide-icon.js';
 
 const dim = '#65647F', linkInk = '#575280';
 const colors = {

@@ -13,9 +13,9 @@ versionList:
   - versionId: w81urd6yy13
     versionIdPrevList: []
     time: 20261220_05081692+09
-    note: the example deck self-introduction written again (example-write.mjs)
-    size: 45367
-    hash: 99f6dceb6797dfe82f81d64851371112b8cb3b3a
+    note: the example project self-introduction written again (example-write.mjs)
+    size: 45336
+    hash: bc3d3ace09e990dc86a21cc71bbd0d1f73d19af2
     isLocked: false
     dependencyList: []
 eventList:
@@ -27,4 +27,7 @@ eventList:
     versionId: w81urd6yy13
   - eventType: updateInPlace
     time: 20261221_21103757+09
+    versionId: w81urd6yy13
+  - eventType: updateInPlace
+    time: 20261226_02161169+09
     versionId: w81urd6yy13

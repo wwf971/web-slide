@@ -1,4 +1,4 @@
-// Makes the object of the package's doc page: an object of the type slide.library, which holds the decks
+// Makes the object of the package's doc page: an object of the type slide.library, which holds the projects
 // and the page templates (the examples of the app in its partition example) and brings the portal Slides,
 // and makes the address of the page open that portal (config PortalDefault of .doc-page/entry.yaml). Made by
 // the code the page uses (the asset api of react-doc's dev server), never by hand.
@@ -10,7 +10,7 @@ import path from 'node:path';
 import { DIR_PACKAGE, argMapRead, pageApiOpen, reactDocDirGet, reactDocLoad } from './page-script-util.mjs';
 
 const OBJECT_NAME = 'Slides';
-const OBJECT_DESCRIPTION = 'the decks and the page templates of the app: its examples, and what a person keeps';
+const OBJECT_DESCRIPTION = 'Slide projects, examples and reusable templates';
 const TYPE_LIBRARY = 'slide.library';
 const PORTAL_ID = 'studio';
 

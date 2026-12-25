@@ -7,14 +7,14 @@ import './SlideAssistant.css';
 
 // The assistant of Slides, as a panel (doc/slide-assistant.md): a conversation with a language model
 // that works in the app through its apis (slide-assistant-tool.js). The portal puts it LAST in the row
-// of what it shows (Home, the editor of a deck): it stands beside it, or floats over it, as the person
+// of what it shows (Home, the editor of a project): it stands beside it, or floats over it, as the person
 // chooses in its head (ai-utils: AssistantDock).
 //
 //   ┌ the editor ───────────────────────────┐ ┌ Assistant  [model ▾] [key] [asks first] [▯|▣] × ┐
 //   │ tree │ the page on the canvas │ panel │ │ [▢ the conversation open ⌃⌄] [✎]: those kept     │
 //   │      │                        │       │ │ the conversation: what was said, the tools      │
 //   │      │                        │       │ │ called, the pictures taken of the page          │
-//   │      │                        │       │ │ ┌ Make a new deck?        [Do not] [Make it] ┐  │
+//   │      │                        │       │ │ ┌ Make a new project?        [Do not] [Make it] ┐  │
 //   │      │                        │       │ │ └────────────────────────────────────────────┘  │
 //   │      │                        │       │ │ [+] [📷] / …                              [Send] │
 //   └──────┴────────────────────────┴───────┘ └──────────────────────────────────────────────────┘
@@ -29,9 +29,9 @@ import './SlideAssistant.css';
 // the tree and the edit panel of the editor at their usual widths, and a canvas between them
 const MAIN_WIDTH_MIN = 900;
 const CONFIRM_LABEL = {
-	delete: () => t('Deleting a deck, a page or a folder'),
-	create: () => t('Making a new deck or a template'),
-	edit: () => t('Changing the open deck'),
+	delete: () => t('Deleting a project, a page or a folder'),
+	create: () => t('Making a new project or a template'),
+	edit: () => t('Changing the open project'),
 };
 
 export const SlideAssistant = observer(function SlideAssistant({ assistant, config = {} }) {
@@ -53,11 +53,11 @@ export const SlideAssistant = observer(function SlideAssistant({ assistant, conf
 		icon: Camera,
 		title: t('Put a picture of the page on the canvas into the message'),
 		isDisabled: !isPageShown,
-		reason: t('Open a deck first: a picture is taken of the page on the canvas of the editor'),
+		reason: t('Open a project first: a picture is taken of the page on the canvas of the editor'),
 		onPress: () => { void assistant.shotAttach().then(said); },
 	}];
 	const confirmControl = <AgentConfirmControl data={{ store: assistant.confirm }} config={{ labelGet: kind => CONFIRM_LABEL[kind.id]?.() ?? '' }} />;
-	const emptyLead = t('Ask for a deck, or for a change: “make a deck of five pages about my thesis”, “add a page comparing the two methods”, “make the titles of every page the same size”, “what reads weak on this page?”. The assistant works in the app beside it: it reads your decks, looks at a page as it is drawn, and changes it when you ask. Put a picture of the page in with the camera and point at a place of it.');
+	const emptyLead = t('Ask for a project, or for a change: “make a project of five pages about my thesis”, “add a page comparing the two methods”, “make the titles of every page the same size”, “what reads weak on this page?”. The assistant works in the app beside it: it reads your projects, looks at a page as it is drawn, and changes it when you ask. Put a picture of the page in with the camera and point at a place of it.');
 	return (
 		<AssistantDock data={{ store: assistant.place }} config={{ title: t('Assistant'), panelId: 'slideAssistant', className: 'slide-assistant-surface', mainWidthMin: config.mainWidthMin ?? MAIN_WIDTH_MIN }}>
 			{({ placement, headTrailing }) => (
@@ -71,9 +71,9 @@ export const SlideAssistant = observer(function SlideAssistant({ assistant, conf
 						emptyText: isReadOnly
 							? t('The conversations of this account with the assistant are listed above. You are reading them through a link that only reads: nothing can be said here.')
 							: assistant.isServed
-								? `${emptyLead} ${t('What you type, the pictures you put in and what it reads of your decks go to the model you choose, through the service of this site. Your conversations are kept for your account.')}`
-								: `${emptyLead} ${t('What you type, the pictures you put in and what it reads of your decks go to the model you choose, with a key of your own. Your conversations are kept in this browser.')}`,
-						placeholder: isPageShown ? t('Ask about this deck, or ask for a change') : t('Ask for a new deck, or about your decks'),
+								? `${emptyLead} ${t('What you type, the pictures you put in and what it reads of your projects go to the model you choose, through the service of this site. Your conversations are kept for your account.')}`
+								: `${emptyLead} ${t('What you type, the pictures you put in and what it reads of your projects go to the model you choose, with a key of your own. Your conversations are kept in this browser.')}`,
+						placeholder: isPageShown ? t('Ask about this project, or ask for a change') : t('Ask for a new project, or about your projects'),
 						commandList,
 						actionList,
 						attachAccept: ['image/', 'text/'],
@@ -90,7 +90,7 @@ export const SlideAssistantToggle = observer(function SlideAssistantToggle({ ass
 	if (!assistant) return null;
 	const isOpen = assistant.place.isOpen;
 	return (
-		<Tooltip disableInteractive enterDelay={500} title={isOpen ? t('Hide the assistant: the conversation stays as it is') : assistant.isReadOnly ? t('The conversations of this account with the assistant') : t('An assistant that works in the app with you: it reads your decks, looks at a page, and makes and changes slides when you ask')}>
+		<Tooltip disableInteractive enterDelay={500} title={isOpen ? t('Hide the assistant: the conversation stays as it is') : assistant.isReadOnly ? t('The conversations of this account with the assistant') : t('An assistant that works in the app with you: it reads your projects, looks at a page, and makes and changes slides when you ask')}>
 			<ToggleButton size="small" value="assistant" className="slide-assistant-toggle" selected={isOpen} onChange={() => assistant.place.toggle()}>
 				<Sparkles size={13} aria-hidden="true" /><span>{t('Assistant')}</span>
 			</ToggleButton>

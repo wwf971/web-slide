@@ -3,22 +3,22 @@ import { observer } from 'mobx-react-lite';
 import { Download, FileCode2, Printer } from 'lucide-react';
 import { SwitchPageSheets, switchPageSpecOfRatio, switchPagesHtmlDownload, switchPagesPdfDownload, switchPagesPrint, switchPagesReady, useSwitchPagesPdfEndpoint } from '../slide-external.js';
 import { Alert, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, MenuItem, TextField, Stack, Typography } from '../slide-kit.js';
-import { slideAnimationListGet, slideDeckInfoGet, slideLinkResolve, slidePageListGet, slideStateListGet, SLIDE_LINK_WORD_LIST } from '../deck/slide-deck.js';
+import { slideAnimationListGet, slideProjectInfoGet, slideLinkResolve, slidePageListGet, slideStateListGet, SLIDE_LINK_WORD_LIST } from '../project/slide-project.js';
 import { slideSwitchRegistry } from '../kind/slide-registry.js';
-import { buildResolve, buildTargets } from '../deck/slide-build.js';
+import { buildResolve, buildTargets } from '../project/slide-build.js';
 import { BuildWarnings } from '../portal/SlideBuild.jsx';
-import { slideOutputScene, slidePopupList } from '../deck/slide-output.js';
+import { slideOutputScene, slidePopupList } from '../project/slide-output.js';
 import { t } from '../i18n/slide-i18n.js';
 import { useSlideSceneStore } from './slide-scene-store.js';
 
-// A deck taken away (doc/slide-export.md): its pages as sheets of its shape, previewed, then
+// A project taken away (doc/slide-export.md): its pages as sheets of its shape, previewed, then
 //   Download PDF    a file without a dialog: its text is text where the page can print (the development
 //                   server), else every page is a picture
 //   Print…          the dialog of the browser: "Save as PDF" there keeps text as text everywhere
 //   Download HTML   one file that opens anywhere, offline: every page as drawn, a small player (keys,
 //                   links, the states of a page), nothing else needed
 // A page for each state (isStatePage): a page with states gives a sheet for each of them after its own.
-// All of it is the switch layer's scenes as pages (SwitchPages.jsx); a deck only says which scenes are its
+// All of it is the switch layer's scenes as pages (SwitchPages.jsx); a project only says which scenes are its
 // pages and what its own links mean.
 
 // what the player of the html file knows of each page
@@ -27,7 +27,7 @@ function pageInfoListBuild(value, store, pageList, source) {
 	const rectOf = rect => ({ x: rect.x, y: rect.y, width: rect.width, height: rect.height });
 	return pageList.map((page) => {
 		const stateList = slideStateListGet(page.scene).filter(state => !state.isDefault && state.rect);
-		// the links a deck answers itself, said as paths from this page; and what Next walks: the animation
+		// the links a project answers itself, said as paths from this page; and what Next walks: the animation
 		// of the page that starts by Next
 		const linkByText = {};
 		for (const { link } of SLIDE_LINK_WORD_LIST) {
@@ -106,7 +106,7 @@ const ExportSheets = observer(function ExportSheets({ value: source, signature, 
 	const [isReady, isReadySet] = useState(false);
 	const rootRef = useRef(null);
 	const endpoint = useSwitchPagesPdfEndpoint();
-	const info = slideDeckInfoGet(value);
+	const info = slideProjectInfoGet(value);
 	const pageSpec = useMemo(() => switchPageSpecOfRatio(info.ratio), [info.ratio]);
 	const pageList = slidePageListGet(value);
 	// the sheets: a page, then (asked) each of its states
@@ -121,7 +121,7 @@ const ExportSheets = observer(function ExportSheets({ value: source, signature, 
 		void switchPagesReady(store, sheetList).then(() => { if (isLive) isReadySet(true); });
 		return () => { isLive = false; };
 	}, [store, sheetList]);
-	const title = name || info.title || 'deck';
+	const title = name || info.title || 'project';
 	const run = async (busy, work, doneText) => {
 		statusSet({ busy, text: '', isError: false });
 		setBusy(true);

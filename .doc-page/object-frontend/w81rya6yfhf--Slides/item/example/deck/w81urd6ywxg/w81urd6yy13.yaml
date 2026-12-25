@@ -1,7 +1,7 @@
-# A self-introduction: an example deck of the app (kind deck), for an application to a job or a school.
+# Example self-introduction for a job or school application.
 # Start from a copy of it: the person in it is invented (Taro Yamada, Example University, Example Corp.),
 # and what stands in [brackets] is a placeholder to type over.
-# The format of a deck: comp-mdx/deck/slide-deck.js. Written into the object of the app by
+# The format of a project: comp-mdx/project/slide-project.js. Written into the object of the app by
 # script-page/example-write.mjs.
 version: 1
 title: Self-introduction
@@ -38,7 +38,7 @@ sceneList:
         - { id: role, renderer: { type: text }, position: { x: 500, y: 396 }, size: { width: 700, height: auto }, data: { text: Software engineer, textPx: 28 }, handles: [] }
         - { id: purpose, renderer: { type: text }, position: { x: 500, y: 440 }, size: { width: 700, height: auto }, data: { text: 'Application for [the position or the program]', textPx: 22, tone: slate }, handles: [] }
         - { id: where, renderer: { type: text }, position: { x: 500, y: 600 }, size: { width: 700, height: auto }, data: { text: "[City, Country] · [Month Year]", textPx: 18, tone: slate }, handles: [] }
-        - { id: sample, renderer: { type: text }, position: { x: 500, y: 632 }, size: { width: 700, height: auto }, data: { text: 'A sample: every name in this deck is invented.', textPx: 16, tone: slate }, handles: [] }
+        - { id: sample, renderer: { type: text }, position: { x: 500, y: 632 }, size: { width: 700, height: auto }, data: { text: 'A sample: every name in this project is invented.', textPx: 16, tone: slate }, handles: [] }
 
   # ---- 2 · About me
   - path: /about/profile

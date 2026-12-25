@@ -1,7 +1,7 @@
-# A project talk: an example deck of the app (kind deck), a technical talk of ten pages: the problem,
+# A ten-page technical presentation covering the problem,
 # the approach with a diagram of cards and lines, the results with a table and one big number, a demo page
 # of links, the next steps. Start from a copy of it: the project, the people and the figures are invented.
-# The format of a deck: comp-mdx/deck/slide-deck.js. Written into the object of the app by
+# The format of a project: comp-mdx/project/slide-project.js. Written into the object of the app by
 # script-page/example-write.mjs.
 version: 1
 title: Making search feel instant

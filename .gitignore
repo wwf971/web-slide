@@ -12,8 +12,8 @@ __pycache__/
 **/.doc-page/service-backup/
 **/.doc-page/service-infra/
 
-# the partitions of the frontend objects kept out of git (doc/slide-deck.md#partitions): a person's own
-# decks, and what is tried out; each folder holds its items and their item list
+# the partitions of the frontend objects kept out of git (doc/slide-project.md#partitions): a person's own
+# projects, and what is tried out; each folder holds its items and their item list
 **/.doc-page/object-frontend/*/item/real/
 **/.doc-page/object-frontend/*/item/playground/
 

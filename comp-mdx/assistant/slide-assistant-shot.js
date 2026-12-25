@@ -70,7 +70,7 @@ const rectIsWithin = (inner, outer) => inner.left >= outer.left - 1 && inner.top
 
 export async function slideAssistantShotTake({ boxId, pageSize, isStateShown = false, width } = {}) {
 	const canvas = slideAssistantCanvasGet();
-	if (!canvas) throw new Error('no page is on a canvas now: a picture is taken of a page shown in the editor of a deck');
+	if (!canvas) throw new Error('no page is on a canvas now: a picture is taken of a page shown in the editor of a project');
 	const pageSelector = `.react-flow__node[data-id="${idEscape(boxId)}"]`;
 	let pageElement = canvas.querySelector(pageSelector);
 	if (!pageElement) throw new Error('the page is not drawn on the canvas yet: try again in a moment');

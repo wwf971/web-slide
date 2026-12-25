@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-	SLIDE_BOX_TYPE, slideDeckInfoGet, slideDeckNew, slideDeckProblemListGet, slidePageBlankNodeListBuild, slidePageDiagramBuild, slidePageFromTemplate, slidePageGet, slidePageListGet, slidePathJoin, slidePathLast, slidePathNormalize,
+	SLIDE_BOX_TYPE, slideProjectInfoGet, slideProjectNew, slideProjectProblemListGet, slidePageBlankNodeListBuild, slidePageDiagramBuild, slidePageFromTemplate, slidePageGet, slidePageListGet, slidePathJoin, slidePathLast, slidePathNormalize,
 	slidePathParent, slideSectionListGet, slideSegmentFree, slideSegmentOf, slideStateListGet, slideTemplateOfPage,
-} from '../deck/slide-deck.js';
+} from '../project/slide-project.js';
 import {
 	slideAssistantAnimationListRead, slideAssistantChangeApply, slideAssistantLayoutProblemListGet, slideAssistantNodeListRead, slideAssistantPageRectGet,
 } from './slide-assistant-change.js';
@@ -14,18 +14,18 @@ const clone = value => JSON.parse(JSON.stringify(value));
 const TYPE_LIST = [SLIDE_BOX_TYPE, 'text', 'shape', 'color-block', 'card-image', 'card-comp', 'table', 'card-note', 'scene-link', 'slide-number', 'slide-path', 'slide-nav', 'slide-progress', 'slide-toc', 'slide-state', 'slide-citations'];
 const PICTURE = `data:image/png;base64,${'A'.repeat(900)}`;
 
-// ---------- an app that is no page: decks in memory, each with an editor of plain values ----------
+// ---------- an app that is no page: projects in memory, each with an editor of plain values ----------
 
-// the editor of a deck as the tools use it (portal/SlideEditorStore.js), over a value and a list of steps
-function editorMake(app, deckId, valueFirst, isOwn) {
+// the editor of a project as the tools use it (portal/SlideEditorStore.js), over a value and a list of steps
+function editorMake(app, projectId, valueFirst, isOwn) {
 	const editor = {
-		deckId, value: clone(valueFirst), valueSaved: clone(valueFirst), message: '', pagePath: slidePageListGet(valueFirst)[0]?.path ?? '', past: [], future: [],
-		get info() { return slideDeckInfoGet(editor.value); },
+		projectId, value: clone(valueFirst), valueSaved: clone(valueFirst), message: '', pagePath: slidePageListGet(valueFirst)[0]?.path ?? '', past: [], future: [],
+		get info() { return slideProjectInfoGet(editor.value); },
 		get pageList() { return slidePageListGet(editor.value); },
 		get sectionList() { return slideSectionListGet(editor.value); },
 		get page() { return editor.pageList.find(page => page.path === editor.pagePath) ?? null; },
 		get isReadable() { return true; },
-		get readOnlyReason() { return app.deckChangeReasonGet(deckId); },
+		get readOnlyReason() { return app.projectChangeReasonGet(projectId); },
 		get isEditable() { return editor.readOnlyReason === ''; },
 		get isDirty() { return JSON.stringify(editor.value) !== JSON.stringify(editor.valueSaved); },
 		session: {
@@ -59,7 +59,7 @@ function editorMake(app, deckId, valueFirst, isOwn) {
 		save() {
 			if (!editor.isEditable) { editor.message = editor.readOnlyReason; return false; }
 			editor.valueSaved = clone(editor.value);
-			app.savedList.push(deckId);
+			app.savedList.push(projectId);
 			return true;
 		},
 		undo() {
@@ -77,8 +77,8 @@ function editorMake(app, deckId, valueFirst, isOwn) {
 			editor.value = step.value;
 			return true;
 		},
-		deckSet(keyPath, valueGiven) {
-			return editor.change(`Deck: ${keyPath}`, (value) => {
+		projectSet(keyPath, valueGiven) {
+			return editor.change(`Project: ${keyPath}`, (value) => {
 				const keyList = keyPath.split('.');
 				let at = value;
 				for (const key of keyList.slice(0, -1)) { at[key] ??= {}; at = at[key]; }
@@ -88,7 +88,7 @@ function editorMake(app, deckId, valueFirst, isOwn) {
 		aspectSet(aspect) {
 			return editor.change(`Every page ${aspect}`, (value) => {
 				value.slide.aspect = aspect;
-				const ratio = slideDeckInfoGet(value).ratio;
+				const ratio = slideProjectInfoGet(value).ratio;
 				for (const scene of value.sceneList) for (const node of scene.diagram?.nodes ?? []) if (node.renderer?.type === SLIDE_BOX_TYPE) { node.size.height = Math.round((node.size.width / ratio) * 100) / 100; node.data.ratio = aspect; }
 			});
 		},
@@ -110,7 +110,7 @@ function editorMake(app, deckId, valueFirst, isOwn) {
 			const normalized = slidePathNormalize(path);
 			return editor.change(`Remove the section ${normalized}`, (value) => {
 				const kept = value.sceneList.filter(scene => !slidePathNormalize(scene.path).startsWith(`${normalized}/`));
-				if (kept.length === 0) throw new Error('A deck keeps at least one page.');
+				if (kept.length === 0) throw new Error('A project keeps at least one page.');
 				value.sceneList = kept;
 				value.slide.sectionList = (value.slide.sectionList ?? []).filter(section => slidePathNormalize(section.path) !== normalized);
 			});
@@ -203,42 +203,42 @@ function editorMake(app, deckId, valueFirst, isOwn) {
 
 function appMake() {
 	const app = {
-		here: { place: 'home', deckId: '', path: '' }, deckList: [], templateList: [], editorById: new Map(), count: 0, savedList: [], deletedList: [], waitCount: 0, makeRefusedReason: '',
-		deckAdd(value, isOwn = true) {
+		here: { place: 'home', projectId: '', path: '' }, projectList: [], templateList: [], editorById: new Map(), count: 0, savedList: [], deletedList: [], waitCount: 0, makeRefusedReason: '',
+		projectAdd(value, isOwn = true) {
 			app.count += 1;
-			const deck = { id: `d${app.count}`, value, isOwn };
-			app.deckList.push(deck);
-			return deck.id;
+			const project = { id: `d${app.count}`, value, isOwn };
+			app.projectList.push(project);
+			return project.id;
 		},
 		templateAdd(data) {
 			app.count += 1;
 			app.templateList.push({ id: `t${app.count}`, isOwn: true, data });
 			return `t${app.count}`;
 		},
-		deckChangeReasonGet(id) {
-			const deck = app.deckList.find(one => one.id === id);
-			if (!deck) return 'There is no such deck.';
-			return deck.isOwn ? '' : 'This deck comes with the app: start from a copy of it to change it.';
+		projectChangeReasonGet(id) {
+			const project = app.projectList.find(one => one.id === id);
+			if (!project) return 'There is no such project.';
+			return project.isOwn ? '' : 'This project comes with the app: start from a copy of it to change it.';
 		},
 	};
-	const deckGet = id => app.deckList.find(deck => deck.id === id) ?? null;
+	const projectGet = id => app.projectList.find(project => project.id === id) ?? null;
 	const editorGet = (id) => {
-		const deck = deckGet(id);
-		if (!deck) return null;
-		if (!app.editorById.has(id)) app.editorById.set(id, editorMake(app, id, deck.value, deck.isOwn));
+		const project = projectGet(id);
+		if (!project) return null;
+		if (!app.editorById.has(id)) app.editorById.set(id, editorMake(app, id, project.value, project.isOwn));
 		return app.editorById.get(id);
 	};
 	app.host = {
 		hereGet: () => ({ ...app.here }),
-		deckListGet: () => app.deckList.map((deck) => {
-			const value = deck.isOwn ? editorGet(deck.id).value : deck.value;
-			return { id: deck.id, title: slideDeckInfoGet(value).title, pageCount: slidePageListGet(value).length, aspect: slideDeckInfoGet(value).aspect, isOwn: deck.isOwn, timeChanged: 0 };
+		projectListGet: () => app.projectList.map((project) => {
+			const value = project.isOwn ? editorGet(project.id).value : project.value;
+			return { id: project.id, title: slideProjectInfoGet(value).title, pageCount: slidePageListGet(value).length, aspect: slideProjectInfoGet(value).aspect, isOwn: project.isOwn, timeChanged: 0 };
 		}),
-		deckValueGet: (id) => {
-			const deck = deckGet(id);
-			return deck ? (deck.isOwn ? editorGet(id).value : deck.value) : null;
+		projectValueGet: (id) => {
+			const project = projectGet(id);
+			return project ? (project.isOwn ? editorGet(id).value : project.value) : null;
 		},
-		deckChangeReasonGet: id => app.deckChangeReasonGet(id),
+		projectChangeReasonGet: id => app.projectChangeReasonGet(id),
 		makeRefusedReasonGet: () => app.makeRefusedReason,
 		templateListGet: () => app.templateList.map(template => ({ id: template.id, label: template.data.label, description: template.data.description, aspect: template.data.aspect, isOwn: template.isOwn, nodeCount: template.data.scene.diagram.nodes.length - 1 })),
 		templateGet: (id) => {
@@ -246,23 +246,23 @@ function appMake() {
 			return template ? { id, name: template.data.label, data: template.data } : null;
 		},
 		editorGet,
-		deckOpen: async (id) => {
-			if (!deckGet(id)) return { code: -3, message: `there is no deck with the id ${id}` };
-			app.here = { place: 'deck', deckId: id, path: '' };
+		projectOpen: async (id) => {
+			if (!projectGet(id)) return { code: -3, message: `there is no project with the id ${id}` };
+			app.here = { place: 'project', projectId: id, path: '' };
 			return { code: 0, message: '' };
 		},
-		homeOpen: async () => { app.here = { place: 'home', deckId: '', path: '' }; return { code: 0, message: '' }; },
-		deckPlay: async (id, path) => { app.here = { place: 'play', deckId: id, path }; return { code: 0, message: '' }; },
-		deckCreate: ({ title, aspect, fromId }) => {
-			const from = fromId ? app.host.deckValueGet(fromId) : null;
-			if (fromId && !from) return { code: -1, message: 'the deck to copy does not read' };
-			const id = app.deckAdd(from ? { ...clone(from), title } : slideDeckNew({ title, aspect }));
+		homeOpen: async () => { app.here = { place: 'home', projectId: '', path: '' }; return { code: 0, message: '' }; },
+		projectPlay: async (id, path) => { app.here = { place: 'play', projectId: id, path }; return { code: 0, message: '' }; },
+		projectCreate: ({ title, aspect, fromId }) => {
+			const from = fromId ? app.host.projectValueGet(fromId) : null;
+			if (fromId && !from) return { code: -1, message: 'the project to copy does not read' };
+			const id = app.projectAdd(from ? { ...clone(from), title } : slideProjectNew({ title, aspect }));
 			return { code: 0, message: '', data: { id } };
 		},
-		deckDelete: (id) => {
-			if (!deckGet(id)?.isOwn) return { code: -3, message: 'none' };
+		projectDelete: (id) => {
+			if (!projectGet(id)?.isOwn) return { code: -3, message: 'none' };
 			app.deletedList.push(id);
-			app.deckList = app.deckList.filter(deck => deck.id !== id);
+			app.projectList = app.projectList.filter(project => project.id !== id);
 			return { code: 0, message: '' };
 		},
 		canvasWait: async () => { app.waitCount += 1; return true; },
@@ -293,7 +293,7 @@ const text = (id, x, y, words, more = {}) => ({ id, renderer: { type: 'text' }, 
 // ---------- what stands on a page changed by operations ----------
 
 test('a page changed by operations: one step, all or none, with a report', () => {
-	const pageNodeList = slidePageDiagramBuild(slideDeckInfoGet(slideDeckNew()), [{ id: 'title', renderer: { type: 'text' }, position: { x: 76.8, y: 57.6 }, data: { text: 'Title', textPx: 40 }, handles: [] }]).nodes;
+	const pageNodeList = slidePageDiagramBuild(slideProjectInfoGet(slideProjectNew()), [{ id: 'title', renderer: { type: 'text' }, position: { x: 76.8, y: 57.6 }, data: { text: 'Title', textPx: 40 }, handles: [] }]).nodes;
 	const changed = slideAssistantChangeApply(pageNodeList, [
 		{ op: 'nodeSet', id: 'title', data: { text: 'What we measured', weight: 'bold' }, size: { width: 1120, height: 'auto' } },
 		{ op: 'nodeAdd', node: text('body', 80, 180, '• one\n• two') },
@@ -341,7 +341,7 @@ test('a key set to null is taken away, a link and a depth too', () => {
 });
 
 test('an operation that is wrong changes nothing, and says which and why', () => {
-	const base = slidePageDiagramBuild(slideDeckInfoGet(slideDeckNew()), [text('a', 80, 80, 'A')]).nodes;
+	const base = slidePageDiagramBuild(slideProjectInfoGet(slideProjectNew()), [text('a', 80, 80, 'A')]).nodes;
 	const refused = (operationList, pattern) => {
 		const changed = slideAssistantChangeApply(base, operationList, { typeList: TYPE_LIST });
 		assert.equal(changed.code, -1);
@@ -370,7 +370,7 @@ test('an operation that is wrong changes nothing, and says which and why', () =>
 });
 
 test('the whole content replaced: the boxes kept, first', () => {
-	const info = slideDeckInfoGet(slideDeckNew());
+	const info = slideProjectInfoGet(slideProjectNew());
 	const base = [...slidePageDiagramBuild(info, [text('a', 80, 80, 'A')]).nodes, { id: 'zoom', renderer: { type: SLIDE_BOX_TYPE }, position: { x: 100, y: 100 }, size: { width: 640, height: 360 }, data: { name: 'Zoom', ratio: '16:9' }, handles: [] }];
 	const changed = slideAssistantChangeApply(base, [{ op: 'nodeListSet', nodeList: [text('title', 80, 60, 'New'), { renderer: { type: 'text' }, position: { x: 80, y: 160 }, data: { text: 'no id' } }] }], { typeList: TYPE_LIST });
 	assert.equal(changed.code, 0, changed.message);
@@ -389,7 +389,7 @@ test('places are from the top left of the page, wherever its box stands in the d
 });
 
 test('what looks wrong on a slide is said: outside the page, words too small, words that never wrap', () => {
-	const base = slidePageDiagramBuild(slideDeckInfoGet(slideDeckNew()), []).nodes;
+	const base = slidePageDiagramBuild(slideProjectInfoGet(slideProjectNew()), []).nodes;
 	const changed = slideAssistantChangeApply(base, [
 		{ op: 'nodeAdd', node: { id: 'wide', renderer: { type: 'shape' }, position: { x: 900, y: 600 }, size: { width: 500, height: 200 }, data: { shape: 'rect' } } },
 		{ op: 'nodeAdd', node: { id: 'small', renderer: { type: 'text' }, position: { x: 80, y: 80 }, size: { width: 400, height: 'auto' }, data: { text: 'tiny', textPx: 11 } } },
@@ -409,7 +409,7 @@ test('what looks wrong on a slide is said: outside the page, words too small, wo
 });
 
 test('a long picture is cut when read, and put back when its cut text is written under the same id', () => {
-	const base = slidePageDiagramBuild(slideDeckInfoGet(slideDeckNew()), [{ id: 'photo', renderer: { type: 'card-image' }, position: { x: 80, y: 80 }, size: { width: 400, height: 300 }, data: { src: PICTURE, alt: 'Me' }, handles: [] }]).nodes;
+	const base = slidePageDiagramBuild(slideProjectInfoGet(slideProjectNew()), [{ id: 'photo', renderer: { type: 'card-image' }, position: { x: 80, y: 80 }, size: { width: 400, height: 300 }, data: { src: PICTURE, alt: 'Me' }, handles: [] }]).nodes;
 	const read = slideAssistantNodeListRead(base);
 	assert.match(read[0].data.src, /^data:image\/png;base64,\[cut: 922 characters/);
 	assert.ok(read[0].data.src.length < 200);
@@ -478,9 +478,9 @@ test('every tool has a name, words, a schema and a kind', () => {
 		for (const required of tool.parameters.required ?? []) assert.ok(tool.parameters.properties[required], `${tool.name}.${required}`);
 	}
 	// what the instructions and the hint of a conversation taken up again name is a tool
-	for (const name of `${SLIDE_ASSISTANT_SYSTEM_TEXT} ${SLIDE_ASSISTANT_RESUME_HINT}`.match(/\b(state|deck|page|section|template|animation|kind|home)[A-Z]?[a-z]*(Get|List|Outline|Read|Catalog|Screenshot|Open|Play|Create|Set|Rename|Edit|Move|Duplicate|Add|Remove|Save|Undo|Redo|Delete)\b/g) ?? []) assert.ok(nameSet.has(name), `the instructions name ${name}, which is no tool`);
+	for (const name of `${SLIDE_ASSISTANT_SYSTEM_TEXT} ${SLIDE_ASSISTANT_RESUME_HINT}`.match(/\b(state|project|page|section|template|animation|kind|home)[A-Z]?[a-z]*(Get|List|Outline|Read|Catalog|Screenshot|Open|Play|Create|Set|Rename|Edit|Move|Duplicate|Add|Remove|Save|Undo|Redo|Delete)\b/g) ?? []) assert.ok(nameSet.has(name), `the instructions name ${name}, which is no tool`);
 	// only what makes or removes something kept, and a change where asked, asks first
-	assert.deepEqual(toolList.filter(tool => tool.confirmGet).map(tool => tool.name).sort(), ['deckCreate', 'deckDelete', 'deckSet', 'pageCreate', 'pageDelete', 'pageEdit', 'sectionDelete', 'templateSave']);
+	assert.deepEqual(toolList.filter(tool => tool.confirmGet).map(tool => tool.name).sort(), ['pageCreate', 'pageDelete', 'pageEdit', 'projectCreate', 'projectDelete', 'projectSet', 'sectionDelete', 'templateSave']);
 });
 
 test('the catalog: every kind is one a page takes, with an example that is written as it stands', async () => {
@@ -489,7 +489,7 @@ test('the catalog: every kind is one a page takes, with an example that is writt
 	assert.deepEqual(catalog.kindList.map(kind => kind.type), SLIDE_ASSISTANT_KIND_LIST.map(kind => kind.type));
 	for (const kind of SLIDE_ASSISTANT_KIND_LIST) {
 		assert.ok(TYPE_LIST.includes(kind.type), kind.type);
-		const changed = slideAssistantChangeApply(slidePageDiagramBuild(slideDeckInfoGet(slideDeckNew()), []).nodes, [{ op: 'nodeAdd', node: kind.example }], { typeList: TYPE_LIST });
+		const changed = slideAssistantChangeApply(slidePageDiagramBuild(slideProjectInfoGet(slideProjectNew()), []).nodes, [{ op: 'nodeAdd', node: kind.example }], { typeList: TYPE_LIST });
 		assert.equal(changed.code, 0, `${kind.type}: ${changed.message}`);
 		assert.deepEqual(changed.data.report.warningList, [], kind.type);
 		assert.ok(SLIDE_ASSISTANT_SYSTEM_TEXT.includes(kind.type), `the instructions do not say ${kind.type}`);
@@ -499,22 +499,22 @@ test('the catalog: every kind is one a page takes, with an example that is writt
 	await assert.rejects(async () => run('kindCatalog', { type: 'poster' }), /the catalog has no kind poster/);
 });
 
-test('looking: where the person is, the decks, a deck in few words, a page', async () => {
+test('looking: where the person is, the projects, a project in few words, a page', async () => {
 	const { app, run } = toolsMake();
-	assert.deepEqual(await run('stateGet'), { place: 'home', deckOwnCount: 0, deckExampleCount: 0 });
-	await assert.rejects(async () => run('deckOutline'), /no deck is open/);
-	const exampleId = app.deckAdd(slideDeckNew({ title: 'Example' }), false);
-	const ownId = app.deckAdd(slideDeckNew({ title: 'Mine' }));
-	assert.deepEqual((await run('deckList')).deckList, [
+	assert.deepEqual(await run('stateGet'), { place: 'home', projectOwnCount: 0, projectExampleCount: 0 });
+	await assert.rejects(async () => run('projectOutline'), /no project is open/);
+	const exampleId = app.projectAdd(slideProjectNew({ title: 'Example' }), false);
+	const ownId = app.projectAdd(slideProjectNew({ title: 'Mine' }));
+	assert.deepEqual((await run('projectList')).projectList, [
 		{ id: exampleId, title: 'Example', pageCount: 1, aspect: '16:9', isOwn: false, isOpen: false },
 		{ id: ownId, title: 'Mine', pageCount: 1, aspect: '16:9', isOwn: true, isOpen: false },
 	]);
-	await run('deckOpen', { deckId: ownId });
+	await run('projectOpen', { projectId: ownId });
 	const state = await run('stateGet');
-	assert.equal(state.place, 'deck');
-	assert.deepEqual(state.deck, { id: ownId, title: 'Mine', pageCount: 1, aspect: '16:9', pageSize: { width: 1280, height: 720 }, isOwn: true, isEditable: true, isDirty: false, isUndoAvailable: false, isRedoAvailable: false });
+	assert.equal(state.place, 'project');
+	assert.deepEqual(state.project, { id: ownId, title: 'Mine', pageCount: 1, aspect: '16:9', pageSize: { width: 1280, height: 720 }, isOwn: true, isEditable: true, isDirty: false, isUndoAvailable: false, isRedoAvailable: false });
 	assert.deepEqual(state.pageOnCanvas, { path: '/title', label: 'Title', number: '', isCounted: false, stateList: [] });
-	const outline = await run('deckOutline');
+	const outline = await run('projectOutline');
 	assert.equal(outline.id, ownId);
 	assert.deepEqual(outline.pageSize, { width: 1280, height: 720 });
 	assert.deepEqual(outline.sectionList[0].pageList.map(page => page.path), ['/title']);
@@ -523,25 +523,25 @@ test('looking: where the person is, the decks, a deck in few words, a page', asy
 	assert.deepEqual(page.nodeList.map(node => node.id), ['title', 'subtitle']);
 	assert.deepEqual(page.nodeList[0].position, { x: 128, y: 259.2 });
 	assert.equal(page.nodeList.some(node => node.renderer.type === SLIDE_BOX_TYPE), false);
-	// a deck that is only read is looked at by its id, never changed
-	assert.equal((await run('deckOutline', { deckId: exampleId })).title, 'Example');
-	await assert.rejects(async () => run('pageRead', { pagePath: '/nowhere' }), /there is no page \/nowhere in this deck/);
-	await assert.rejects(async () => run('deckOpen', { deckId: 'zz' }), /there is no deck with the id zz/);
+	// a project that is only read is looked at by its id, never changed
+	assert.equal((await run('projectOutline', { projectId: exampleId })).title, 'Example');
+	await assert.rejects(async () => run('pageRead', { pagePath: '/nowhere' }), /there is no page \/nowhere in this project/);
+	await assert.rejects(async () => run('projectOpen', { projectId: 'zz' }), /there is no project with the id zz/);
 });
 
-test('a deck is made after the person said yes, opened, and filled', async () => {
+test('a project is made after the person said yes, opened, and filled', async () => {
 	const { app, run, tool } = toolsMake();
-	const confirm = tool('deckCreate').confirmGet({ title: 'Demo' });
+	const confirm = tool('projectCreate').confirmGet({ title: 'Demo' });
 	assert.equal(confirm.kind, 'create');
-	assert.match(confirm.title, /Make a new deck\?/);
+	assert.match(confirm.title, /Make a new project\?/);
 	assert.match(confirm.text, /Demo/);
-	const created = await run('deckCreate', { title: 'Demo' });
+	const created = await run('projectCreate', { title: 'Demo' });
 	assert.equal(created.title, 'Demo');
 	assert.deepEqual(created.pageList, [{ path: '/title', label: 'Title' }]);
-	assert.deepEqual(app.here, { place: 'deck', deckId: created.id, path: '' });
+	assert.deepEqual(app.here, { place: 'project', projectId: created.id, path: '' });
 	const editor = app.host.editorGet(created.id);
 	// its first page, written anew
-	const edited = await run('pageEdit', { pagePath: '/title', operationList: [{ op: 'nodeSet', id: 'subtitle', data: { text: 'A deck made by the assistant' } }] });
+	const edited = await run('pageEdit', { pagePath: '/title', operationList: [{ op: 'nodeSet', id: 'subtitle', data: { text: 'A project made by the assistant' } }] });
 	assert.equal(edited.nodeCount, 2);
 	assert.equal(edited.isDirty, true);
 	// a section, and a page in it with what it shows
@@ -561,7 +561,7 @@ test('a deck is made after the person said yes, opened, and filled', async () =>
 	const scene = slidePageGet(editor.value, '/main-points/three-points').scene;
 	assert.equal(scene.diagram.nodes[0].renderer.type, SLIDE_BOX_TYPE);
 	assert.equal(scene.slide.note, 'Say each slowly.');
-	assert.deepEqual(slideDeckProblemListGet(editor.value), []);
+	assert.deepEqual(slideProjectProblemListGet(editor.value), []);
 	const read = await run('pageRead');
 	assert.equal(read.note, 'Say each slowly.');
 	assert.deepEqual(read.nodeList.map(node => node.id), ['title', 'text-1', 'number']);
@@ -577,24 +577,24 @@ test('a deck is made after the person said yes, opened, and filled', async () =>
 	const set = await run('pageSet', { pagePath: '/main-points/three-points-2', label: 'Three more', numberText: 'A-1', note: '' });
 	assert.deepEqual(set.changedList, ['label', 'numberText', 'note']);
 	assert.deepEqual(set.page, { path: '/main-points/three-points-2', label: 'Three more', number: 'A-1', isCounted: true });
-	// the deck
-	const deck = await run('deckSet', { title: 'Demo, second', numberingFormat: '{page} / {pageCount}' });
-	assert.equal(deck.title, 'Demo, second');
+	// the project
+	const project = await run('projectSet', { title: 'Demo, second', numberingFormat: '{page} / {pageCount}' });
+	assert.equal(project.title, 'Demo, second');
 	assert.equal((await run('pageRead', { pagePath: '/main-points/three-points' })).number, '1 / 2');
 	// every change is a step: one taken back, and done again
-	assert.equal((await run('deckUndo')).step, 'Deck: slide.numbering.format');
+	assert.equal((await run('projectUndo')).step, 'Project: slide.numbering.format');
 	assert.equal((await run('pageRead', { pagePath: '/main-points/three-points' })).number, '1');
-	assert.equal((await run('deckRedo')).isUndoAvailable, true);
+	assert.equal((await run('projectRedo')).isUndoAvailable, true);
 	// saved when asked
-	assert.equal((await run('stateGet')).deck.isDirty, true);
-	assert.deepEqual(await run('deckSave'), { code: 0, id: created.id, isDirty: false });
+	assert.equal((await run('stateGet')).project.isDirty, true);
+	assert.deepEqual(await run('projectSave'), { code: 0, id: created.id, isDirty: false });
 	assert.deepEqual(app.savedList, [created.id]);
 });
 
 test('what is wrong is refused before anything is written', async () => {
 	const { app, run } = toolsMake({ diagramCheck: diagram => (diagram.nodes.some(node => node.data?.textPx > 400) ? 'body.data: the size of the words of a text in px is 6 to 400 (textPx).' : '') });
-	await assert.rejects(async () => run('pageEdit', { operationList: [{ op: 'nodeRemove', id: 'title' }] }), /no deck is open/);
-	const created = await run('deckCreate', { title: 'Checks' });
+	await assert.rejects(async () => run('pageEdit', { operationList: [{ op: 'nodeRemove', id: 'title' }] }), /no project is open/);
+	const created = await run('projectCreate', { title: 'Checks' });
 	const editor = app.host.editorGet(created.id);
 	const before = JSON.stringify(editor.value);
 	await assert.rejects(async () => run('pageEdit', { operationList: [{ op: 'nodeRemove', id: 'subtitle' }, { op: 'nodeRemove', id: 'nothing' }] }), /operation 2 \(nodeRemove\): there is no node nothing/);
@@ -603,18 +603,18 @@ test('what is wrong is refused before anything is written', async () => {
 	await assert.rejects(async () => run('pageCreate', { label: 'Bad', sectionPath: '/nowhere' }), /there is no section \/nowhere/);
 	await assert.rejects(async () => run('pageCreate', { label: 'Bad', templateId: 'none' }), /there is no page template none/);
 	await assert.rejects(async () => run('pageCreate', { label: '' }), /label is a text, not empty/);
-	await assert.rejects(async () => run('deckSet', { aspect: 'wide' }), /aspect is a shape like 16:9/);
-	await assert.rejects(async () => run('deckSet', {}), /say what to change/);
+	await assert.rejects(async () => run('projectSet', { aspect: 'wide' }), /aspect is a shape like 16:9/);
+	await assert.rejects(async () => run('projectSet', {}), /say what to change/);
 	await assert.rejects(async () => run('pageSet', { pagePath: '/title' }), /say what to change/);
 	await assert.rejects(async () => run('pageMove', { pagePath: '/title', beforePath: '/title' }), /not put before itself/);
-	await assert.rejects(async () => run('deckUndo'), /there is nothing to undo/);
+	await assert.rejects(async () => run('projectUndo'), /there is nothing to undo/);
 	assert.equal(JSON.stringify(editor.value), before);
 	assert.equal(editor.isDirty, false);
 });
 
-test('states and animations: a region of the page, of the shape of the deck', async () => {
+test('states and animations: a region of the page, of the shape of the project', async () => {
 	const { app, run } = toolsMake();
-	const created = await run('deckCreate', { title: 'States' });
+	const created = await run('projectCreate', { title: 'States' });
 	const editor = app.host.editorGet(created.id);
 	const added = await run('stateAdd', { name: 'The detail', x: 640, y: 360, width: 480 });
 	assert.deepEqual(added.state, { id: 'the-detail', name: 'The detail', path: '/title/the-detail', x: 640, y: 360, width: 480, height: 270 });
@@ -623,7 +623,7 @@ test('states and animations: a region of the page, of the shape of the deck', as
 	assert.deepEqual(half.state, { id: 'the-detail-2', name: 'The detail', path: '/title/the-detail-2', x: 320, y: 180, width: 640, height: 360 });
 	// the boxes stand first, the page the first of them
 	assert.deepEqual(slidePageGet(editor.value, '/title').scene.diagram.nodes.map(node => node.id), ['page', 'the-detail', 'the-detail-2', 'title', 'subtitle']);
-	assert.deepEqual(slideDeckProblemListGet(editor.value), []);
+	assert.deepEqual(slideProjectProblemListGet(editor.value), []);
 	const set = await run('stateSet', { stateId: 'the-detail-2', name: 'Left', x: 0, width: 800 });
 	assert.deepEqual(set.state, { id: 'the-detail-2', name: 'Left', path: '/title/the-detail-2', x: 0, y: 180, width: 800, height: 450 });
 	assert.match((await run('stateSet', { stateId: 'the-detail-2', y: 400 })).warningList[0], /reaches outside the page/);
@@ -635,19 +635,19 @@ test('states and animations: a region of the page, of the shape of the deck', as
 	await assert.rejects(async () => run('animationSet', { animationList: [{ id: 'walk', stepList: [{ state: 'gone' }] }] }), /this page has no state gone/);
 	const animated = await run('animationSet', { animationList: [{ id: 'walk', label: 'Walk', start: 'next', stepList: [{ state: 'the-detail', second: 0.5, hold: 2 }, { state: 'the-detail-2' }, { state: '' }] }] });
 	assert.deepEqual(animated.animationList[0].stepList.map(step => step.state), ['the-detail', 'the-detail-2', '']);
-	assert.deepEqual((await run('deckOutline')).sectionList[0].pageList[0].animationList, [{ id: 'walk', label: 'Walk', start: 'next', stepCount: 3 }]);
+	assert.deepEqual((await run('projectOutline')).sectionList[0].pageList[0].animationList, [{ id: 'walk', label: 'Walk', start: 'next', stepCount: 3 }]);
 	// a state taken away leaves no animation naming it
 	await run('pageEdit', { operationList: [{ op: 'nodeSet', id: 'subtitle', link: 'state:the-detail' }] });
 	const removed = await run('stateRemove', { stateId: 'the-detail' });
 	assert.deepEqual(removed.animationList, [{ id: 'walk', stepCount: 2 }]);
 	assert.deepEqual(removed.linkDeadIdList, ['subtitle']);
-	assert.deepEqual(slideDeckProblemListGet(editor.value), []);
+	assert.deepEqual(slideProjectProblemListGet(editor.value), []);
 	assert.deepEqual((await run('animationSet', { animationList: [] })).animationList, []);
 });
 
 test('a page kept as a template, and a page made from one', async () => {
 	const { run, tool } = toolsMake();
-	await run('deckCreate', { title: 'Templates' });
+	await run('projectCreate', { title: 'Templates' });
 	assert.equal(tool('templateSave').confirmGet({ label: 'Cover' }).kind, 'create');
 	const kept = await run('templateSave', { label: 'Cover', description: 'A title and a subtitle' });
 	assert.deepEqual((await run('templateList')).templateList, [{ id: kept.template.id, label: 'Cover', description: 'A title and a subtitle', aspect: '16:9', isOwn: true, nodeCount: 2 }]);
@@ -658,28 +658,28 @@ test('a page kept as a template, and a page made from one', async () => {
 	await assert.rejects(async () => run('pageCreate', { label: 'Both', templateId: kept.template.id, nodeList: [] }), /nodeList or templateId, not both/);
 });
 
-test('a deck that comes with the app is only read, and says the way out', async () => {
+test('a project that comes with the app is only read, and says the way out', async () => {
 	const { app, run } = toolsMake();
-	const exampleId = app.deckAdd(slideDeckNew({ title: 'Example' }), false);
-	await run('deckOpen', { deckId: exampleId });
-	assert.equal((await run('stateGet')).deck.isEditable, false);
-	await assert.rejects(async () => run('pageEdit', { operationList: [{ op: 'nodeRemove', id: 'subtitle' }] }), new RegExp(`This deck comes with the app.*deckCreate with fromDeckId "${exampleId}"`));
-	await assert.rejects(async () => run('pageScreenshot'), /this deck is only read here/);
-	await assert.rejects(async () => run('deckDelete', { deckId: exampleId }), /comes with the app: it is not deleted/);
-	const copy = await run('deckCreate', { title: 'My copy', fromDeckId: exampleId });
-	assert.equal(app.here.deckId, copy.id);
+	const exampleId = app.projectAdd(slideProjectNew({ title: 'Example' }), false);
+	await run('projectOpen', { projectId: exampleId });
+	assert.equal((await run('stateGet')).project.isEditable, false);
+	await assert.rejects(async () => run('pageEdit', { operationList: [{ op: 'nodeRemove', id: 'subtitle' }] }), new RegExp(`This project comes with the app.*projectCreate with fromProjectId "${exampleId}"`));
+	await assert.rejects(async () => run('pageScreenshot'), /this project is only read here/);
+	await assert.rejects(async () => run('projectDelete', { projectId: exampleId }), /comes with the app: it is not deleted/);
+	const copy = await run('projectCreate', { title: 'My copy', fromProjectId: exampleId });
+	assert.equal(app.here.projectId, copy.id);
 	assert.equal((await run('pageEdit', { operationList: [{ op: 'nodeRemove', id: 'subtitle' }] })).nodeCount, 1);
 	// where nothing is kept, nothing is made
 	app.makeRefusedReason = 'This link only reads';
-	await assert.rejects(async () => run('deckCreate', { title: 'No' }), /no deck is made here: This link only reads/);
+	await assert.rejects(async () => run('projectCreate', { title: 'No' }), /no project is made here: This link only reads/);
 });
 
 test('deleting is asked about, and refused where it makes no sense', async () => {
 	const { app, run, tool, askedSet } = toolsMake();
-	const created = await run('deckCreate', { title: 'To go' });
+	const created = await run('projectCreate', { title: 'To go' });
 	// its only page stays
 	assert.equal(tool('pageDelete').confirmGet({ pagePath: '/title' }).isDanger, true);
-	await assert.rejects(async () => run('pageDelete', { pagePath: '/title' }), /a deck keeps at least one page/);
+	await assert.rejects(async () => run('pageDelete', { pagePath: '/title' }), /a project keeps at least one page/);
 	await run('sectionCreate', { label: 'Body' });
 	await run('pageCreate', { label: 'One', sectionPath: '/body' });
 	await run('pageCreate', { label: 'Two', sectionPath: '/body' });
@@ -691,20 +691,20 @@ test('deleting is asked about, and refused where it makes no sense', async () =>
 	assert.deepEqual((await run('pageDelete', { pagePath: '/body/two' })).deleted, { path: '/body/two', label: 'Two' });
 	assert.match(tool('sectionDelete').confirmGet({ sectionPath: '/body' }).text, /Its 1 pages go with it/);
 	assert.deepEqual((await run('sectionDelete', { sectionPath: '/body' })).deleted, { path: '/body', label: 'Body', pageCount: 1 });
-	assert.equal((await run('deckOutline')).pageCount, 1);
-	// the deck itself
-	const ask = tool('deckDelete').confirmGet({ deckId: created.id });
+	assert.equal((await run('projectOutline')).pageCount, 1);
+	// the project itself
+	const ask = tool('projectDelete').confirmGet({ projectId: created.id });
 	assert.equal(ask.kind, 'delete');
 	assert.equal(ask.isDanger, true);
-	assert.match(ask.title, /Delete the deck “To go”\?/);
-	assert.equal(tool('deckDelete').confirmGet({ deckId: 'zz' }), null);
-	const deleted = await run('deckDelete', { deckId: created.id });
-	assert.deepEqual(deleted, { code: 0, deleted: { id: created.id, title: 'To go' }, deckOwnCount: 0, place: 'home' });
+	assert.match(ask.title, /Delete the project “To go”\?/);
+	assert.equal(tool('projectDelete').confirmGet({ projectId: 'zz' }), null);
+	const deleted = await run('projectDelete', { projectId: created.id });
+	assert.deepEqual(deleted, { code: 0, deleted: { id: created.id, title: 'To go' }, projectOwnCount: 0, place: 'home' });
 	assert.deepEqual(app.deletedList, [created.id]);
 	// asked about nothing: no tool asks
 	askedSet.clear();
-	assert.equal(tool('deckDelete').confirmGet({ deckId: created.id }), null);
-	assert.equal(tool('deckCreate').confirmGet({ title: 'x' }), null);
+	assert.equal(tool('projectDelete').confirmGet({ projectId: created.id }), null);
+	assert.equal(tool('projectCreate').confirmGet({ title: 'x' }), null);
 	// a change is asked about where the page says so
 	askedSet.add('edit');
 	assert.match(tool('pageEdit').confirmGet({ pagePath: '/title', operationList: [{ op: 'nodeAdd' }, { op: 'nodeAdd' }, { op: 'nodeRemove' }] }).text, /3 operations: nodeAdd × 2, nodeRemove × 1/);
@@ -712,8 +712,8 @@ test('deleting is asked about, and refused where it makes no sense', async () =>
 
 test('a picture of the page, with where its things stand and what stands wrong', async () => {
 	const { app, run, shot, shotList } = toolsMake();
-	await assert.rejects(async () => run('pageScreenshot'), /no deck is open, so no page is on the canvas/);
-	const created = await run('deckCreate', { title: 'Shot' });
+	await assert.rejects(async () => run('pageScreenshot'), /no project is open, so no page is on the canvas/);
+	const created = await run('projectCreate', { title: 'Shot' });
 	await run('pageCreate', { label: 'Second' });
 	shot.boxList = [
 		{ id: 'page', x: 0, y: 0, width: 1280, height: 720 },
@@ -735,17 +735,17 @@ test('a picture of the page, with where its things stand and what stands wrong',
 
 test('showing: a page, Home, the play', async () => {
 	const { app, run } = toolsMake();
-	await assert.rejects(async () => run('pageOpen', { pagePath: '/title' }), /no deck is open/);
-	const created = await run('deckCreate', { title: 'Show' });
+	await assert.rejects(async () => run('pageOpen', { pagePath: '/title' }), /no project is open/);
+	const created = await run('projectCreate', { title: 'Show' });
 	await run('pageCreate', { label: 'Second' });
 	assert.deepEqual((await run('pageOpen', { pagePath: '/title' })).pageOnCanvas, { path: '/title', label: 'Title', number: '', isCounted: false });
 	await run('stateAdd', { name: 'Zoom' });
-	assert.deepEqual((await run('deckPlay', { pagePath: '/title/zoom' })).playing, { id: created.id, path: '/title/zoom' });
-	assert.deepEqual(app.here, { place: 'play', deckId: created.id, path: '/title/zoom' });
-	await assert.rejects(async () => run('deckPlay', { pagePath: '/nowhere' }), /there is no page or state \/nowhere/);
-	// a change while the deck plays takes the person to its editor
+	assert.deepEqual((await run('projectPlay', { pagePath: '/title/zoom' })).playing, { id: created.id, path: '/title/zoom' });
+	assert.deepEqual(app.here, { place: 'play', projectId: created.id, path: '/title/zoom' });
+	await assert.rejects(async () => run('projectPlay', { pagePath: '/nowhere' }), /there is no page or state \/nowhere/);
+	// a change while the project plays takes the person to its editor
 	await run('pageSet', { pagePath: '/second', label: 'Two' });
-	assert.equal(app.here.place, 'deck');
+	assert.equal(app.here.place, 'project');
 	assert.deepEqual(await run('homeOpen'), { code: 0, place: 'home' });
 	assert.equal((await run('stateGet')).place, 'home');
 });
@@ -753,13 +753,13 @@ test('showing: a page, Home, the play', async () => {
 test('what is said with each message: where the person is, what is asked about first', async () => {
 	const { app, run, askedSet } = toolsMake();
 	const confirm = { isAsked: kind => askedSet.has(kind) };
-	assert.equal(slideAssistantContextTextGet({ host: app.host, confirm }), '[The app now: Home is shown (the decks of the person, the examples, the page templates); no deck is open; the person is asked before: deleting a deck, a page or a section; making a new deck or a template.]');
-	const created = await run('deckCreate', { title: 'Context' });
-	assert.equal(slideAssistantContextTextGet({ host: app.host, confirm }), `[The app now: the deck "Context" (id ${created.id}, 1 pages, 16:9) is open in the editor; the page on the canvas is /title; it has no unsaved changes; the person is asked before: deleting a deck, a page or a section; making a new deck or a template.]`);
+	assert.equal(slideAssistantContextTextGet({ host: app.host, confirm }), '[The app now: Home is shown (the projects of the person, the examples, the page templates); no project is open; the person is asked before: deleting a project, a page or a section; making a new project or a template.]');
+	const created = await run('projectCreate', { title: 'Context' });
+	assert.equal(slideAssistantContextTextGet({ host: app.host, confirm }), `[The app now: the project "Context" (id ${created.id}, 1 pages, 16:9) is open in the editor; the page on the canvas is /title; it has no unsaved changes; the person is asked before: deleting a project, a page or a section; making a new project or a template.]`);
 	await run('pageSet', { label: 'Cover' });
 	assert.match(slideAssistantContextTextGet({ host: app.host, confirm }), /it has changes that are not saved/);
-	const exampleId = app.deckAdd(slideDeckNew({ title: 'Example' }), false);
-	await run('deckOpen', { deckId: exampleId });
+	const exampleId = app.projectAdd(slideProjectNew({ title: 'Example' }), false);
+	await run('projectOpen', { projectId: exampleId });
 	askedSet.clear();
-	assert.match(slideAssistantContextTextGet({ host: app.host, confirm }), /is open, only read; it cannot be changed here: This deck comes with the app.*; the person is asked about nothing first\.\]$/);
+	assert.match(slideAssistantContextTextGet({ host: app.host, confirm }), /is open, only read; it cannot be changed here: This project comes with the app.*; the person is asked about nothing first\.\]$/);
 });

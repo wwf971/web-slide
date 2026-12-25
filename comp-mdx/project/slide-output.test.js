@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { slideOutputScene, slidePopupList, slidePopupImage } from './slide-output.js';
-import { slideLinkResolve } from './slide-deck.js';
+import { slideLinkResolve } from './slide-project.js';
 import { templateObjectsGet, templateObjectsPlace } from './slide-template.js';
 
 function page() {

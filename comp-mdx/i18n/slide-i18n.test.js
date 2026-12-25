@@ -5,7 +5,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SLIDE_JA } from './slide-i18n-ja.js';
 import { SLIDE_ZH } from './slide-i18n-zh.js';
-import { SLIDE_ASPECT_LIST } from '../deck/slide-deck.js';
+import { SLIDE_ASPECT_LIST } from '../project/slide-project.js';
 import { SLIDE_REASON } from '../portal/slide-reason.js';
 
 // The dictionaries stay in step with the code (doc/slide-portal.md#languages): every text the components
@@ -19,7 +19,7 @@ const DICTIONARY_LIST = [{ code: 'ja', dictionary: SLIDE_JA }, { code: 'zh', dic
 // the calls of t whose text is not written where it is called: where, what is given, and the texts it may be
 const DYNAMIC_LIST = [
 	{ file: 'portal/SlidePanel.jsx', argument: 'one.label', keyList: SLIDE_ASPECT_LIST.map(one => one.label) },
-	...[['portal/SlidePortal.jsx', 'deckReason'], ['portal/SlidePortal.jsx', 'library.readOnlyReason'], ['portal/SlideHome.jsx', 'library.readOnlyReason'], ['portal/SlideEditor.jsx', 'editor.readOnlyReason']]
+	...[['portal/SlidePortal.jsx', 'projectReason'], ['portal/SlidePortal.jsx', 'library.readOnlyReason'], ['portal/SlideHome.jsx', 'library.readOnlyReason'], ['portal/SlideEditor.jsx', 'editor.readOnlyReason']]
 		.map(([file, argument]) => ({ file, argument, keyList: Object.values(SLIDE_REASON) })),
 ];
 
@@ -104,7 +104,7 @@ const code = codeTextRead();
 
 test('the texts of the code are found', () => {
 	assert.ok(code.whereByKey.size > 150, `only ${code.whereByKey.size} texts found: the search is broken`);
-	assert.ok(code.whereByKey.has('Untitled deck'));
+	assert.ok(code.whereByKey.has('Untitled project'));
 	// an escaped quote, a text with braces and one with a parenthesis are read whole
 	assert.ok(code.whereByKey.has('A state is a box of the page: the page seen closer. Its path is the page\'s, then its id.'));
 	assert.ok(code.whereByKey.has('Downloaded: {count} pages, as pictures. For a PDF whose text is text, use Print… and choose "Save as PDF".'));

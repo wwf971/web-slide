@@ -49,7 +49,7 @@ export function slidePopupImage(scene, link) {
 	if (typeof link !== 'string' || !link.startsWith('picture:')) return null;
 	const node = scene?.diagram?.nodes?.find(n => n.id === link.slice(8));
 	const src = node?.data?.src;
-	// a picture the deck holds itself: as it is kept, or held aside while it is edited
+	// a picture the project holds itself: as it is kept, or held aside while it is edited
 	if (node?.renderer?.type !== 'card-image' || !slidePictureSrcIsOwn(src)) return null;
 	return { src, alt: node.data.alt || node.id, caption: node.slideCaption || '' };
 }

@@ -4,13 +4,13 @@ import { observer } from 'mobx-react-lite';
 import { Copy, FilePlus2, FolderPlus, Frame, ListOrdered, LayoutTemplate, Presentation, Trash2 } from 'lucide-react';
 import { IconButton, Tooltip, TreeView } from '../slide-kit.js';
 import { slideCanPaste, slideCopy, slidePaste } from './slide-clipboard.js';
-import { inFolder } from '../deck/slide-build.js';
-import { slideStateListGet } from '../deck/slide-deck.js';
-import { slideNumberTextGet } from '../deck/slide-number.js';
+import { inFolder } from '../project/slide-build.js';
+import { slideStateListGet } from '../project/slide-project.js';
+import { slideNumberTextGet } from '../project/slide-number.js';
 import { t } from '../i18n/slide-i18n.js';
 
-// The resource tree of the editor (doc/slide-portal.md#the-resource-tree), and of a deck read, where it only
-// opens (SlideReadStore of SlideViewer.jsx, in the place of the editor): the deck as its paths say it,
+// The resource tree of the editor (doc/slide-portal.md#the-resource-tree), and of a project read, where it only
+// opens (SlideReadStore of SlideViewer.jsx, in the place of the editor): the project as its paths say it,
 //   a section        a folder
 //     a page         a scene; the one on the canvas marked
 //       a state      a bounding box of the page: the page seen closer
@@ -21,7 +21,7 @@ const keyOfSection = path => `section:${path}`;
 const keyOfPage = path => `page:${path}`;
 const keyOfState = (path, id) => `state:${path}#${id}`;
 
-// text: what a row says at its end, of the deck (the number of a page, the pages a folder holds); what is
+// text: what a row says at its end, of the project (the number of a page, the pages a folder holds); what is
 // said in the language shown (a build target) is said where the row is drawn
 export function slideTreeItemListBuild(editor) {
 	const itemList = [];
@@ -56,7 +56,7 @@ export function slideTreeItemListBuild(editor) {
 }
 
 export const SlideTree = observer(function SlideTree({ editor, ui }) {
-	// The rows, compared by what they say: the deck is read again at every change made on the canvas, and
+	// The rows, compared by what they say: the project is read again at every change made on the canvas, and
 	// almost none of them changes a row. The same rows are the same list, and the tree is not drawn again
 	// (doc/slide-portal.md#what-a-change-draws)
 	const itemListBox = useMemo(() => computed(() => slideTreeItemListBuild(editor), { equals: comparer.structural }), [editor]);
@@ -82,7 +82,7 @@ export const SlideTree = observer(function SlideTree({ editor, ui }) {
 		if (item.kind === 'build') return [
 			{ label: t('Edit build target'), icon: <ListOrdered size={15} />, onClick: () => open(item) },
 			{ label: t('Delete build target'), icon: <Trash2 size={15} />, color: 'error', onClick: () => editor.dialogOpen('confirm', {
-				title: t('Delete “{name}”?', { name: item.name }), text: t('All source pages will stay in the deck.'),
+				title: t('Delete “{name}”?', { name: item.name }), text: t('All source pages will stay in the project.'),
 				run: () => editor.buildChange(item.target.id, () => null),
 			}) },
 		];
@@ -91,7 +91,7 @@ export const SlideTree = observer(function SlideTree({ editor, ui }) {
 			{ label: t('New page here'), icon: <FilePlus2 size={15} />, onClick: () => editor.pageCreate({ sectionPath: item.path, afterPath: '' }) },
 			{ label: t('Insert template'), icon: <LayoutTemplate size={15} />, onClick: () => editor.dialogOpen('template', { sectionPath: item.path, afterPath: '' }) },
 			'divider',
-			{ label: t('Delete folder and contents'), icon: <Trash2 size={15} />, color: 'error', onClick: () => editor.dialogOpen('confirm', { title: t('Delete folder “{name}”?', { name: item.name }), text: t('This deletes all nested folders, pages and build targets. You can undo it while the deck is open.'), actionLabel: t('Delete'), run: () => editor.sectionRemove(item.path) }) },
+			{ label: t('Delete folder and contents'), icon: <Trash2 size={15} />, color: 'error', onClick: () => editor.dialogOpen('confirm', { title: t('Delete folder “{name}”?', { name: item.name }), text: t('This deletes all nested folders, pages and build targets. You can undo it while the project is open.'), actionLabel: t('Delete'), run: () => editor.sectionRemove(item.path) }) },
 		];
 		if (item.kind === 'page') return [
 			{ label: t('New page after it'), icon: <FilePlus2 size={15} />, onClick: () => editor.pageCreate({ sectionPath: item.sectionPath, afterPath: item.path }) },
@@ -142,7 +142,7 @@ export const SlideTree = observer(function SlideTree({ editor, ui }) {
 	};
 	return (
 		<TreeView
-			label={t('Pages of the deck')}
+			label={t('Project pages')}
 			title={t('Resources')}
 			itemList={itemList}
 			selectedId={editor.build ? 'build:' + editor.build.target.id : editor.stateIdShown ? keyOfState(editor.pagePath, editor.stateIdShown) : keyOfPage(editor.pagePath)}

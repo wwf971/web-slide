@@ -1,8 +1,8 @@
 import {
-	SLIDE_ASPECT_LIST, SLIDE_BOX_TYPE, SLIDE_LINK_WORD_LIST, slideAnimationListGet, slideAspectRead, slideDeckInfoGet, slideDeckProblemListGet, slideOutlineGet, slidePageBoxBuild, slidePageListGet, slidePathNormalize, slidePlaceRead,
+	SLIDE_ASPECT_LIST, SLIDE_BOX_TYPE, SLIDE_LINK_WORD_LIST, slideAnimationListGet, slideAspectRead, slideProjectInfoGet, slideProjectProblemListGet, slideOutlineGet, slidePageBoxBuild, slidePageListGet, slidePathNormalize, slidePlaceRead,
 	slideSectionListGet, slideSegmentOf, slideStateListGet,
-} from '../deck/slide-deck.js';
-import { SLIDE_NUMBER_FORMAT_LIST, SLIDE_NUMBER_TOKEN_LIST, slideNumberTextGet } from '../deck/slide-number.js';
+} from '../project/slide-project.js';
+import { SLIDE_NUMBER_FORMAT_LIST, SLIDE_NUMBER_TOKEN_LIST, slideNumberTextGet } from '../project/slide-number.js';
 import { t } from '../i18n/slide-i18n.js';
 import {
 	SLIDE_ASSISTANT_OPERATION_LIST, slideAssistantAnimationListRead, slideAssistantChangeApply, slideAssistantLayoutProblemListGet, slideAssistantNodeListRead, slideAssistantPageRectGet,
@@ -28,39 +28,39 @@ import { SLIDE_ASSISTANT_CONFIRM_KIND_LIST } from './slide-assistant-confirm.js'
 //   a tool           { name, description, parameters, run(args) -> value, confirmGet?(args), kind }
 //                    kind: what it does to the app (below); read by whoever lists the tools
 //
-//   look     reads: nothing changes                stateGet, deckList, deckOutline, pageRead, templateList,
+//   look     reads: nothing changes                stateGet, projectList, projectOutline, pageRead, templateList,
 //                                                  kindCatalog, pageScreenshot
-//   show     changes what is shown, nothing kept   deckOpen, pageOpen, homeOpen, deckPlay
-//   edit     changes the open deck: steps undone   deckSet, sectionCreate, sectionRename, pageCreate, pageEdit,
+//   show     changes what is shown, nothing kept   projectOpen, pageOpen, homeOpen, projectPlay
+//   edit     changes the open project: steps undone   projectSet, sectionCreate, sectionRename, pageCreate, pageEdit,
 //                                                  pageSet, pageMove, pageDuplicate, stateAdd, stateSet,
-//                                                  stateRemove, animationSet, deckUndo, deckRedo
-//   save     keeps the open deck as it is          deckSave
-//   create   makes something kept                  deckCreate, templateSave
-//   delete   removes                               pageDelete, sectionDelete, deckDelete
+//                                                  stateRemove, animationSet, projectUndo, projectRedo
+//   save     keeps the open project as it is          projectSave
+//   create   makes something kept                  projectCreate, templateSave
+//   delete   removes                               pageDelete, sectionDelete, projectDelete
 //
 // What is asked about first (confirm kinds): edit, create, delete; whether each is, is the page's policy
 // (SlideAssistantStore.js), never decided here.
 //
 // THE HOST: the app as the tools need it.
-//   hereGet()                 { place: home | deck | play, deckId, path }: what the app shows
-//   deckListGet()             [{ id, title, pageCount, aspect, isOwn, timeChanged }]: the person's decks and the examples
-//   deckValueGet(id)          a deck as it is now, parsed (unsaved changes of its editor included); null: no such deck
-//   deckChangeReasonGet(id)   why the deck is not changed here ('' when it is)
+//   hereGet()                 { place: home | project | play, projectId, path }: what the app shows
+//   projectListGet()             [{ id, title, pageCount, aspect, isOwn, timeChanged }]: the person's projects and the examples
+//   projectValueGet(id)          a project as it is now, parsed (unsaved changes of its editor included); null: no such project
+//   projectChangeReasonGet(id)   why the project is not changed here ('' when it is)
 //   makeRefusedReasonGet()    why nothing of the person's is made or kept here ('' when it is)
 //   templateListGet()         [{ id, label, description, aspect, isOwn, nodeCount }]
 //   templateGet(id)           { id, name, data }: a template as the editor makes a page from it; null: none
-//   editorGet(id)             the editor of a deck (SlideEditorStore), made when absent; null: no such deck
-//   deckOpen(id), homeOpen(), deckPlay(id, path)   -> a promise of { code, message }: the app shows it
-//   deckCreate({ title, aspect, fromId })          -> { code, message, data: { id } }
-//   deckDelete(id)            -> { code, message }
+//   editorGet(id)             the editor of a project (SlideEditorStore), made when absent; null: no such project
+//   projectOpen(id), homeOpen(), projectPlay(id, path)   -> a promise of { code, message }: the app shows it
+//   projectCreate({ title, aspect, fromId })          -> { code, message, data: { id } }
+//   projectDelete(id)            -> { code, message }
 //   canvasWait()              a promise: the canvas has drawn what the editor holds
 //
-// THE EDITOR of a deck, as the tools use it (portal/SlideEditorStore.js: every change of a deck is one of
+// THE EDITOR of a project, as the tools use it (portal/SlideEditorStore.js: every change of a project is one of
 // its commands, so its history takes each back, and a refusal is said in its message):
 //   value, info, pageList, sectionList, pagePath, isEditable, readOnlyReason, isDirty, message,
 //   session: { isUndoAvailable, isRedoAvailable, undoLabel, redoLabel }
 //   pageOpen, pageCreate, pageDuplicate, pageRemove, pageLabelSet, pageMoveTo, pageSlideSet, pageNodesChange,
-//   sectionCreate, sectionLabelSet, sectionRemove, animationListSet, templateSave, deckSet, aspectSet,
+//   sectionCreate, sectionLabelSet, sectionRemove, animationListSet, templateSave, projectSet, aspectSet,
 //   save, undo, redo
 //
 // What a tool answers is a small mapping, or throws: a tool that throws is answered to the model as what
@@ -71,7 +71,7 @@ const STATE_WIDTH_MIN = 40;
 // what is added to the note of a conversation taken up again (ai-utils: agent-resume.js), which says to
 // the model that the conversation paused and that what it saw before has to be looked at again: what
 // that means in this app, and with which apis
-export const SLIDE_ASSISTANT_RESUME_HINT = 'In Slides: call stateGet first, then deckOutline of the deck you worked on, before anything else. Another deck may be open now, or none; a deck you worked on may have been changed by hand, renamed, or deleted, and an id of a deck or a path of a page from earlier in this conversation may name nothing any more. A picture you took earlier shows a page as it was then: take a new one (pageScreenshot) before you describe a page or change it. Changes that were not saved when the page was closed are gone: the deck is as it was last saved.';
+export const SLIDE_ASSISTANT_RESUME_HINT = 'In Slides: call stateGet first, then projectOutline of the project you worked on, before anything else. Another project may be open now, or none; a project you worked on may have been changed by hand, renamed, or deleted, and an id of a project or a path of a page from earlier in this conversation may name nothing any more. A picture you took earlier shows a page as it was then: take a new one (pageScreenshot) before you describe a page or change it. Changes that were not saved when the page was closed are gone: the project is as it was last saved.';
 
 // what a page may hold, as a model is told it (kindCatalog): the kinds worth knowing, each with what its
 // data reads and one node of it. Places are in px from the top left of a page of 1280 × 720
@@ -126,22 +126,22 @@ export const SLIDE_ASSISTANT_KIND_LIST = [
 		example: { id: 'note-1', renderer: { type: 'card-note' }, position: { x: 860, y: 520 }, size: { width: 320, height: 'auto' }, scale: 1.5, data: { title: 'Note', text: 'Measured on the test split.', tone: 'amber' } },
 	},
 	{
-		type: 'scene-link', label: 'Link as a button', what: 'A pill as wide as its words that goes somewhere on a click (while the deck is played or read).',
+		type: 'scene-link', label: 'Link as a button', what: 'A pill as wide as its words that goes somewhere on a click (while the project is played or read).',
 		data: 'title: its words; icon?: link, …; tone.',
 		size: 'none: as wide as its words.',
 		note: 'Where it goes is link, beside its data (a path of a page or of a state, or one of the link words). Any other node takes a link the same way.',
 		example: { id: 'link-1', renderer: { type: 'scene-link' }, position: { x: 80, y: 620 }, link: '/method/setup', data: { title: 'See the setup', icon: 'link', tone: 'teal' } },
 	},
 	{
-		type: 'slide-number', label: 'Page number', what: 'The number of the page it stands on: in the format of the deck, or one of its own.',
+		type: 'slide-number', label: 'Page number', what: 'The number of the page it stands on: in the format of the project, or one of its own.',
 		data: `format?: a text with values in braces (${SLIDE_NUMBER_TOKEN_LIST.map(token => `{${token}}`).join(' ')}; {page:02} two digits, {page:roman}, {page:alpha}), e.g. "{page} / {pageCount}" or "{section}.{pageInSection}"; align: left | center | right; textPx: 8 to 120; textColor.`,
 		size: '{ width, height }.',
 		note: 'A page not counted (pageSet isCounted false: a cover) shows no number.',
 		example: { id: 'number', renderer: { type: 'slide-number' }, position: { x: 1040, y: 668 }, size: { width: 160, height: 28 }, data: { format: '{page} / {pageCount}', align: 'right', textPx: 16 } },
 	},
 	{
-		type: 'slide-path', label: 'Path bar of the page', what: 'Where the page is: the deck, its section, the page and the state shown, each segment a way there. The path bar, on the page.',
-		data: 'isDeckShown?: false leaves the deck out; isStateShown?: false leaves the state out; textPx: 8 to 120; textColor.',
+		type: 'slide-path', label: 'Path bar of the page', what: 'Where the page is: the project, its section, the page and the state shown, each segment a way there. The path bar, on the page.',
+		data: 'isProjectShown?: false leaves the project out; isStateShown?: false leaves the state out; textPx: 8 to 120; textColor.',
 		size: '{ width, height }.',
 		note: 'Usually at the top left of every page but the cover.',
 		example: { id: 'path', renderer: { type: 'slide-path' }, position: { x: 80, y: 24 }, size: { width: 720, height: 26 }, data: { textPx: 14 } },
@@ -154,18 +154,18 @@ export const SLIDE_ASSISTANT_KIND_LIST = [
 		example: { id: 'nav', renderer: { type: 'slide-nav' }, position: { x: 1110, y: 20 }, data: { buttonList: ['prev', 'next'], size: 20 } },
 	},
 	{
-		type: 'slide-progress', label: 'Progress of the deck', what: 'A thin bar filled as far as the deck is gone through, a mark where each section begins.',
+		type: 'slide-progress', label: 'Progress of the project', what: 'A thin bar filled as far as the project is gone through, a mark where each section begins.',
 		data: 'isSectionMarked?: false leaves the marks out; color?: like #2563eb.',
 		size: '{ width, height }: the width of the page and about 6 px.',
 		note: 'Usually along the bottom edge of every page.',
 		example: { id: 'progress', renderer: { type: 'slide-progress' }, position: { x: 0, y: 714 }, size: { width: 1280, height: 6 }, data: {} },
 	},
 	{
-		type: 'slide-toc', label: 'Contents', what: 'The sections of the deck (or the pages of this section) as a list, the current one marked, each a way to it.',
-		data: 'scope: deck (its sections) | section (the pages of this section); isNumbered?: false leaves the page numbers out; textPx: 8 to 120; textColor.',
+		type: 'slide-toc', label: 'Contents', what: 'The sections of the project (or the pages of this section) as a list, the current one marked, each a way to it.',
+		data: 'scope: project (its sections) | section (the pages of this section); isNumbered?: false leaves the page numbers out; textPx: 8 to 120; textColor.',
 		size: '{ width, height }.',
 		note: 'For an agenda page, and repeated small at the start of each section.',
-		example: { id: 'toc', renderer: { type: 'slide-toc' }, position: { x: 80, y: 160 }, size: { width: 560, height: 360 }, data: { scope: 'deck', textPx: 26 } },
+		example: { id: 'toc', renderer: { type: 'slide-toc' }, position: { x: 80, y: 160 }, size: { width: 560, height: 360 }, data: { scope: 'project', textPx: 26 } },
 	},
 	{
 		type: 'slide-state', label: 'States of the page', what: 'The states of the page as buttons (each a region of it the camera goes to), and its animations to start.',
@@ -183,16 +183,16 @@ export const SLIDE_ASSISTANT_KIND_LIST = [
 	},
 ];
 
-// the system text of a conversation: what the assistant is, what a deck is, how to work. it is read once,
+// the system text of a conversation: what the assistant is, what a project is, how to work. it is read once,
 // at the first message, and never changes (what is true now goes with each message)
-export const SLIDE_ASSISTANT_SYSTEM_TEXT = `You are the assistant of Slides, a web app where a person makes decks of slides: for a talk, a job interview, an application to a school, a report of their work. You work in the person's app through tools: you look at their decks, show them a page, and, when they ask for it, make and change decks, pages and what stands on them. The person watches the editor beside this conversation, so what you do is seen as it happens.
+export const SLIDE_ASSISTANT_SYSTEM_TEXT = `You are the assistant of Slides, a web app where a person makes slide projects: for a talk, a job interview, an application to a school, a report of their work. You work in the person's app through tools: you look at their projects, show them a page, and, when they ask for it, make and change projects, pages and what stands on them. The person watches the editor beside this conversation, so what you do is seen as it happens.
 
-## A deck
+## A project
 
-- A deck has a title, ONE shape for every page (aspect, 16:9 by default: a page of 1280 × 720 px; read the real size from deckOutline: pageSize), sections, and pages.
+- A project has a title, ONE shape for every page (aspect, 16:9 by default: a page of 1280 × 720 px; read the real size from projectOutline: pageSize), sections, and pages.
 - Paths. A page: /{section}/{page} (a page may also stand at the top: /{page}). A state of a page: /{section}/{page}/{state}. A section: /{section}, a folder of pages with a label. Paths are made from labels by the app; use the paths the tools answer.
 - A page is a drawing: a list of nodes. Each node: { id, renderer: { type }, position: { x, y }, size?: { width, height }, data, style?: { fill, stroke }, link?, depth?, scale? }. position is the top left of the node in px FROM THE TOP LEFT OF THE PAGE; x grows to the right, y downward. Nodes are drawn in their order, a later one over an earlier one: a background comes FIRST in the list. depth (a number above 0) lifts a node over the others; never use a depth under 0. scale draws what a card holds that many times larger in the same box (1 when absent): for card-comp, table, card-note and the other cards, not for text and shape, which have textPx.
-- The page itself is a box the app makes (you never add, move or resize it). What reaches outside it is cut when the deck is played or printed.
+- The page itself is a box the app makes (you never add, move or resize it). What reaches outside it is cut when the project is played or printed.
 
 ## What a page may hold (kindCatalog has every key and an example of each)
 
@@ -204,14 +204,14 @@ export const SLIDE_ASSISTANT_SYSTEM_TEXT = `You are the assistant of Slides, a w
 - table: a titled card of rows and columns: "data": { "name": "Results", "fields": [{ "id": "method", "label": "Method" }, { "id": "score", "label": "Score" }], "rows": [{ "id": "ours", "method": "Ours", "score": "0.91" }] }. "scale": 1.5 here too, and a few rows.
 - card-note: a small card with a title and a line of text in a tone: "data": { "title": "Note", "text": "…", "tone": "amber" }. For an aside.
 - scene-link: a button: { "renderer": { "type": "scene-link" }, "link": "/method/setup", "data": { "title": "See the setup" } }.
-- The kinds that know the deck, each showing something of where the page stands: slide-number (the page number, "data": { "format": "{page} / {pageCount}" }), slide-path (the path bar: deck › section › page), slide-nav (buttons to the page before and the next), slide-progress (a thin bar of how far the deck is gone through), slide-toc (the contents: the sections, or the pages of this section), slide-state (buttons to the states and animations of the page), slide-citations (a numbered stack of sources).
+- The kinds that know the project, each showing something of where the page stands: slide-number (the page number, "data": { "format": "{page} / {pageCount}" }), slide-path (the path bar: project › section › page), slide-nav (buttons to the page before and the next), slide-progress (a thin bar of how far the project is gone through), slide-toc (the contents: the sections, or the pages of this section), slide-state (buttons to the states and animations of the page), slide-citations (a numbered stack of sources).
 
 ## Links, states, animations, numbers, templates
 
-- link on ANY node makes a click on it go somewhere while the deck is played: a path (/section/page, /section/page/state), page:next, page:prev, page:first, page:last, state:{id} (a state of this page), state: (this page whole again), animation:{id}, overview: (every page at once).
-- A state is a region of the page the camera goes to: the same page seen closer. It has the shape of the deck, so it is a place and a width (its height follows). Make one with stateAdd (x, y, width in px of the page); it is reached by its path, by a link state:{id}, by a slide-state card. Use states to walk through a dense figure part by part, never to hide a crowded page.
+- link on ANY node makes a click on it go somewhere while the project is played: a path (/section/page, /section/page/state), page:next, page:prev, page:first, page:last, state:{id} (a state of this page), state: (this page whole again), animation:{id}, overview: (every page at once).
+- A state is a region of the page the camera goes to: the same page seen closer. It has the shape of the project, so it is a place and a width (its height follows). Make one with stateAdd (x, y, width in px of the page); it is reached by its path, by a link state:{id}, by a slide-state card. Use states to walk through a dense figure part by part, never to hide a crowded page.
 - An animation of a page is a way through its states said beforehand: { id, label, start, stepList: [{ state, second, hold }] }. state: the id of a state, "" for the page itself; second: how long the camera takes to get there; hold: how long it stays. start: "link" (started by a link animation:{id}), "next" (Next walks its steps before leaving the page), "enter" (it runs when the page is entered).
-- Page numbers: a page is counted or not (pageSet isCounted false for a cover); the deck has a format (deckSet numberingFormat, e.g. "{page} / {pageCount}", "{section}.{pageInSection}") and a page may say its own words (pageSet numberText). A slide-number card shows it.
+- Page numbers: a page is counted or not (pageSet isCounted false for a cover); the project has a format (projectSet numberingFormat, e.g. "{page} / {pageCount}", "{section}.{pageInSection}") and a page may say its own words (pageSet numberText). A slide-number card shows it.
 - A template holds a page, series, objects or a combination. pageCreate inserts all its pages and puts standalone objects on a separate page (templateList, pageCreate templateId, templateSave). Prefer a template the person has for the kind of page asked for.
 
 ## Designing a slide
@@ -219,38 +219,38 @@ export const SLIDE_ASSISTANT_SYSTEM_TEXT = `You are the assistant of Slides, a w
 - One idea a page. A title at the top left (textPx about 40, bold), then what supports it. Body words 22 to 28 px; nothing under 16 px. At most about six bullets, each short; more goes on another page.
 - Margins of 60 px or more on every side. Align things on a few shared x positions. Leave room: a page half empty reads better than a full one.
 - Nothing overlaps another thing by accident, nothing reaches outside the page. A shape or a color-block used as a band or a background lies UNDER the words: it comes first in the list.
-- Few colors: one accent, used the same on every page. Words dark on light or light on dark, never grey on grey. The same title position, sizes and footer (page number, path bar) on every page of a deck.
+- Few colors: one accent, used the same on every page. Words dark on light or light on dark, never grey on grey. The same title position, sizes and footer (page number, path bar) on every page of a project.
 - A cover: the title large (56 to 72 px), a subtitle, who and when; not counted. A closing page: the one thing to remember, or how to reach the person.
 
 ## Working in the app
 
-- Look first: stateGet (where the person is), deckOutline (the pages), pageRead (what a page holds). The line in front of each message says where the person is now.
+- Look first: stateGet (where the person is), projectOutline (the pages), pageRead (what a page holds). The line in front of each message says where the person is now.
 - Make the change: pageCreate with nodeList for a new page; pageEdit for an existing one (a list of operations applied all or none; one call with many operations is better than many calls). Keep the ids of what exists; give new nodes short ids that read (title, body, chart).
 - Then LOOK AT IT: pageScreenshot gives you a picture of the page as it is drawn, with where every node stands and what stands wrong (overlaps, things outside the page). The height of wrapped words is only known once drawn, so always check a page you made or changed, fix what the picture shows wrong (words cut or running off, things on each other, uneven margins), and look again, before you say it is done.
-- Changes are steps of the editor: the person can undo each (and you: deckUndo). They stay in the editor until the deck is saved. Save (deckSave) only when the person asks for it, or asked for a finished deck; otherwise say that the changes are not saved yet.
-- A deck that comes with the app (isOwn false: an example) is not the person's: unless they ask to change that very deck, make a copy (deckCreate fromDeckId) and work in the copy. Where a deck cannot be changed, the tools say so.
+- Changes are steps of the editor: the person can undo each (and you: projectUndo). They stay in the editor until the project is saved. Save (projectSave) only when the person asks for it, or asked for a finished project; otherwise say that the changes are not saved yet.
+- A project that comes with the app (isOwn false: an example) is not the person's: unless they ask to change that very project, make a copy (projectCreate fromProjectId) and work in the copy. Where a project cannot be changed, the tools say so.
 - Some things the app asks the person about before they happen; the line in front of each message says which. When they decline, do not try again: ask what they want instead.
 - Never invent facts about the person (their name, school, employer, dates, results, numbers) for a CV-like or personal slide: use what they told you, ask for what is missing, or leave a clearly marked placeholder like [your degree and year].
 - Be brief. Say what you made and what is left to do, not how the tools work.
 
 ## Language
 
-Answer in the language the person's own message is written in. The words of a deck may be in another language: they never decide the language of your answer. Write the words ON the slides in the language the person asks for, else in the language the deck is already written in, else in the person's.`;
+Answer in the language the person's own message is written in. The words of a project may be in another language: they never decide the language of your answer. Write the words ON the slides in the language the person asks for, else in the language the project is already written in, else in the person's.`;
 
-const KIND_WORD = { edit: 'changing the open deck', create: 'making a new deck or a template', delete: 'deleting a deck, a page or a section' };
+const KIND_WORD = { edit: 'changing the open project', create: 'making a new project or a template', delete: 'deleting a project, a page or a section' };
 
 // what is true now, said with each message of the person in front of what they typed: where they are in
 // the app. said here and never in the system text, which stays what it was
 export function slideAssistantContextTextGet({ host, confirm }) {
 	const partList = [];
 	const here = host.hereGet();
-	const value = here.deckId ? host.deckValueGet(here.deckId) : null;
-	if (!value) partList.push('Home is shown (the decks of the person, the examples, the page templates); no deck is open');
+	const value = here.projectId ? host.projectValueGet(here.projectId) : null;
+	if (!value) partList.push('Home is shown (the projects of the person, the examples, the page templates); no project is open');
 	else {
-		const info = slideDeckInfoGet(value);
-		const reason = host.deckChangeReasonGet(here.deckId);
-		const editor = here.place === 'deck' && reason === '' ? host.editorGet(here.deckId) : null;
-		partList.push(`the deck "${info.title || 'Untitled deck'}" (id ${here.deckId}, ${slidePageListGet(value).length} pages, ${info.aspect}) is ${here.place === 'play' ? `being played in the whole window${here.path ? ` at ${here.path}` : ''} (the panel of the assistant is hidden until the person leaves the play)` : editor ? 'open in the editor' : 'open, only read'}`);
+		const info = slideProjectInfoGet(value);
+		const reason = host.projectChangeReasonGet(here.projectId);
+		const editor = here.place === 'project' && reason === '' ? host.editorGet(here.projectId) : null;
+		partList.push(`the project "${info.title || 'Untitled project'}" (id ${here.projectId}, ${slidePageListGet(value).length} pages, ${info.aspect}) is ${here.place === 'play' ? `being played in the whole window${here.path ? ` at ${here.path}` : ''} (the panel of the assistant is hidden until the person leaves the play)` : editor ? 'open in the editor' : 'open, only read'}`);
 		if (editor?.pagePath) partList.push(`the page on the canvas is ${editor.pagePath}`);
 		if (editor) partList.push(editor.isDirty ? 'it has changes that are not saved' : 'it has no unsaved changes');
 		if (reason) partList.push(`it cannot be changed here: ${reason}`);
@@ -269,7 +269,7 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 		return answer;
 	};
 	const isAsked = kind => confirm?.isAsked(kind) === true;
-	const titleOf = value => slideDeckInfoGet(value).title || t('Untitled deck');
+	const titleOf = value => slideProjectInfoGet(value).title || t('Untitled project');
 	const textOf = (value, what, max = 200) => {
 		const text = String(value ?? '').trim();
 		if (!text) refuse(`${what} is a text, not empty`);
@@ -277,47 +277,47 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 		return text;
 	};
 
-	// ---------- which deck, which page ----------
+	// ---------- which project, which page ----------
 
-	// the id of a deck: the one named, else the one the app shows
-	const deckIdGet = (deckId) => {
-		const id = deckId ? String(deckId) : host.hereGet().deckId;
-		if (!id) refuse('no deck is open: open one (deckOpen; deckList lists them), make one (deckCreate), or name one by its id');
+	// the id of a project: the one named, else the one the app shows
+	const projectIdGet = (projectId) => {
+		const id = projectId ? String(projectId) : host.hereGet().projectId;
+		if (!id) refuse('no project is open: open one (projectOpen; projectList lists them), make one (projectCreate), or name one by its id');
 		return id;
 	};
-	// a deck to look at: of the one named, else of the one shown. no editor is made for it
-	const valueGet = (deckId) => {
-		const id = deckIdGet(deckId);
-		const value = host.deckValueGet(id);
-		if (!value) refuse(`there is no deck with the id ${id} (deckList lists the decks)`);
+	// a project to look at: of the one named, else of the one shown. no editor is made for it
+	const valueGet = (projectId) => {
+		const id = projectIdGet(projectId);
+		const value = host.projectValueGet(id);
+		if (!value) refuse(`there is no project with the id ${id} (projectList lists the projects)`);
 		return { id, value };
 	};
-	// the editor of the open deck, to change it: what is changed is what the person sees
+	// the editor of the open project, to change it: what is changed is what the person sees
 	const editorGet = async () => {
 		const here = host.hereGet();
-		if (!here.deckId) refuse('no deck is open: open the deck to change first (deckOpen), or make one (deckCreate)');
-		const id = here.deckId;
-		if (!host.deckValueGet(id)) refuse(`the deck ${id} is not there any more (deckList lists the decks)`);
-		const reason = host.deckChangeReasonGet(id);
-		if (reason) refuse(`this deck cannot be changed here: ${reason} ${host.deckListGet().find(deck => deck.id === id)?.isOwn === false ? `Make a copy and work in it: deckCreate with fromDeckId "${id}".` : ''}`.trim());
-		// a deck being played is changed in its editor: the person is taken there
-		if (here.place !== 'deck') answerCheck(await host.deckOpen(id), 'the deck was not opened');
+		if (!here.projectId) refuse('no project is open: open the project to change first (projectOpen), or make one (projectCreate)');
+		const id = here.projectId;
+		if (!host.projectValueGet(id)) refuse(`the project ${id} is not there any more (projectList lists the projects)`);
+		const reason = host.projectChangeReasonGet(id);
+		if (reason) refuse(`this project cannot be changed here: ${reason} ${host.projectListGet().find(project => project.id === id)?.isOwn === false ? `Make a copy and work in it: projectCreate with fromProjectId "${id}".` : ''}`.trim());
+		// a project being played is changed in its editor: the person is taken there
+		if (here.place !== 'project') answerCheck(await host.projectOpen(id), 'the project was not opened');
 		const editor = host.editorGet(id);
-		if (!editor) refuse(`the deck ${id} is not there any more (deckList lists the decks)`);
-		if (!editor.isEditable) refuse(`this deck cannot be changed: ${editor.readOnlyReason || editor.message || 'it does not read'}`);
+		if (!editor) refuse(`the project ${id} is not there any more (projectList lists the projects)`);
+		if (!editor.isEditable) refuse(`this project cannot be changed: ${editor.readOnlyReason || editor.message || 'it does not read'}`);
 		return { id, editor };
 	};
-	// a page of a deck by its path; without one, the page on the canvas
+	// a page of a project by its path; without one, the page on the canvas
 	const pageFind = (value, pagePath, pathDefault = '') => {
 		const asked = pagePath === undefined || pagePath === null || pagePath === '' ? pathDefault : String(pagePath);
-		if (!asked) refuse('name the page by its path (deckOutline lists the pages)');
+		if (!asked) refuse('name the page by its path (projectOutline lists the pages)');
 		const place = slidePlaceRead(value, asked);
 		if (place.kind === 'page') return place.page;
 		if (place.kind === 'state') refuse(`${slidePathNormalize(asked)} is a state of the page ${place.pagePath}: name the page`);
-		if (place.kind === 'section') refuse(`${slidePathNormalize(asked)} is a section, not a page (deckOutline lists its pages)`);
-		return refuse(`there is no page ${slidePathNormalize(asked)} in this deck (deckOutline lists the pages)`);
+		if (place.kind === 'section') refuse(`${slidePathNormalize(asked)} is a section, not a page (projectOutline lists its pages)`);
+		return refuse(`there is no page ${slidePathNormalize(asked)} in this project (projectOutline lists the pages)`);
 	};
-	// the page of the open deck a tool changes, shown on the canvas
+	// the page of the open project a tool changes, shown on the canvas
 	const pageChangeGet = async (pagePath) => {
 		const { id, editor } = await editorGet();
 		const page = pageFind(editor.value, pagePath, editor.pagePath);
@@ -336,7 +336,7 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 		const text = String(sectionPath).trim();
 		if (text === '' || text === '/') return '';
 		const path = slidePathNormalize(text);
-		if (!slideSectionListGet(editor.value).some(section => section.path === path)) refuse(`there is no section ${path} (its sections: ${slideSectionListGet(editor.value).filter(section => section.path).map(section => section.path).join(', ') || 'none'}; sectionCreate makes one, "" is the top of the deck)`);
+		if (!slideSectionListGet(editor.value).some(section => section.path === path)) refuse(`there is no section ${path} (its sections: ${slideSectionListGet(editor.value).filter(section => section.path).map(section => section.path).join(', ') || 'none'}; sectionCreate makes one, "" is the top of the project)`);
 		return path;
 	};
 	// the diagram of a page with other nodes, read as the canvas reads it: refused before it is written
@@ -350,57 +350,57 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 	const stateGet = {
 		name: 'stateGet',
 		kind: 'look',
-		description: 'Where the person is in the app now: Home, a deck in the editor, a deck only read, or a deck being played; of the open deck its id, title, pages, shape, whether it may be changed (and why not), whether it has unsaved changes and steps to undo; the page on the canvas. Call it when you need more than the line in front of the message says.',
+		description: 'Where the person is in the app now: Home, a project in the editor, a project only read, or a project being played; of the open project its id, title, pages, shape, whether it may be changed (and why not), whether it has unsaved changes and steps to undo; the page on the canvas. Call it when you need more than the line in front of the message says.',
 		parameters: { type: 'object', properties: {} },
 		run: () => {
 			const here = host.hereGet();
-			const deckList = host.deckListGet();
+			const projectList = host.projectListGet();
 			const makeReason = host.makeRefusedReasonGet();
-			const state = { place: here.place, deckOwnCount: deckList.filter(deck => deck.isOwn).length, deckExampleCount: deckList.filter(deck => !deck.isOwn).length, ...(makeReason ? { makeRefusedReason: makeReason } : {}) };
-			const value = here.deckId ? host.deckValueGet(here.deckId) : null;
-			if (!value) return here.deckId ? { ...state, deck: null, note: `the address names a deck that is not there: ${here.deckId}` } : state;
-			const info = slideDeckInfoGet(value);
-			const reason = host.deckChangeReasonGet(here.deckId);
-			const editor = reason === '' ? host.editorGet(here.deckId) : null;
+			const state = { place: here.place, projectOwnCount: projectList.filter(project => project.isOwn).length, projectExampleCount: projectList.filter(project => !project.isOwn).length, ...(makeReason ? { makeRefusedReason: makeReason } : {}) };
+			const value = here.projectId ? host.projectValueGet(here.projectId) : null;
+			if (!value) return here.projectId ? { ...state, project: null, note: `the address names a project that is not there: ${here.projectId}` } : state;
+			const info = slideProjectInfoGet(value);
+			const reason = host.projectChangeReasonGet(here.projectId);
+			const editor = reason === '' ? host.editorGet(here.projectId) : null;
 			const page = editor?.pagePath ? slidePageListGet(editor.value).find(one => one.path === editor.pagePath) ?? null : null;
 			return {
 				...state,
-				deck: {
-					id: here.deckId, title: info.title, pageCount: slidePageListGet(value).length, aspect: info.aspect, pageSize: info.pageSize,
-					isOwn: deckList.find(deck => deck.id === here.deckId)?.isOwn !== false,
+				project: {
+					id: here.projectId, title: info.title, pageCount: slidePageListGet(value).length, aspect: info.aspect, pageSize: info.pageSize,
+					isOwn: projectList.find(project => project.id === here.projectId)?.isOwn !== false,
 					isEditable: Boolean(editor?.isEditable), ...(reason ? { readOnlyReason: reason } : {}),
 					...(editor ? { isDirty: editor.isDirty, isUndoAvailable: Boolean(editor.session?.isUndoAvailable), isRedoAvailable: Boolean(editor.session?.isRedoAvailable) } : {}),
 				},
 				...(here.place === 'play' ? { playPath: here.path || '' } : {}),
-				...(page && here.place === 'deck' ? { pageOnCanvas: { ...pageSay(editor.value, page), stateList: slideStateListGet(page.scene).filter(one => !one.isDefault).map(one => ({ id: one.id, name: one.label })) } } : {}),
+				...(page && here.place === 'project' ? { pageOnCanvas: { ...pageSay(editor.value, page), stateList: slideStateListGet(page.scene).filter(one => !one.isDefault).map(one => ({ id: one.id, name: one.label })) } } : {}),
 			};
 		},
 	};
 
-	const deckList = {
-		name: 'deckList',
+	const projectList = {
+		name: 'projectList',
 		kind: 'look',
-		description: 'The decks there are: those of the person (isOwn true: theirs to change) and the examples that come with the app (isOwn false: only read; copied with deckCreate fromDeckId). Each: id, title, pageCount, aspect, whether it is the one open.',
+		description: 'The projects there are: those of the person (isOwn true: theirs to change) and the examples that come with the app (isOwn false: only read; copied with projectCreate fromProjectId). Each: id, title, pageCount, aspect, whether it is the one open.',
 		parameters: { type: 'object', properties: {} },
 		run: () => {
 			const here = host.hereGet();
-			return { deckList: host.deckListGet().map(deck => ({ id: deck.id, title: deck.title, pageCount: deck.pageCount, aspect: deck.aspect, isOwn: deck.isOwn, isOpen: deck.id === here.deckId })) };
+			return { projectList: host.projectListGet().map(project => ({ id: project.id, title: project.title, pageCount: project.pageCount, aspect: project.aspect, isOwn: project.isOwn, isOpen: project.id === here.projectId })) };
 		},
 	};
 
-	const deckOutline = {
-		name: 'deckOutline',
+	const projectOutline = {
+		name: 'projectOutline',
 		kind: 'look',
-		description: 'A deck in few words: its title, shape (aspect) and the size of a page in px (pageSize), how its pages are numbered, its sections, and under each its pages (path, label, number, states, animations, how many nodes stand on it). Also what of it does not fit its own rules (problemList). The open deck when no id is given.',
-		parameters: { type: 'object', properties: { deckId: { type: 'string', description: 'The id of the deck. Absent: the open deck.' } } },
+		description: 'A project in few words: its title, shape (aspect) and the size of a page in px (pageSize), how its pages are numbered, its sections, and under each its pages (path, label, number, states, animations, how many nodes stand on it). Also what of it does not fit its own rules (problemList). The open project when no id is given.',
+		parameters: { type: 'object', properties: { projectId: { type: 'string', description: 'The id of the project. Absent: the open project.' } } },
 		run: (args) => {
-			const { id, value } = valueGet(args.deckId);
+			const { id, value } = valueGet(args.projectId);
 			const outline = slideOutlineGet(value);
-			const problemList = slideDeckProblemListGet(value).map(problem => ({ pagePath: problem.pagePath, message: problem.message }));
+			const problemList = slideProjectProblemListGet(value).map(problem => ({ pagePath: problem.pagePath, message: problem.message }));
 			return {
 				id, ...outline,
 				sectionList: outline.sectionList.map(section => ({ ...section, pageList: section.pageList.map(page => ({ ...page, number: slideNumberTextGet(value, page.path) })) })),
-				numbering: slideDeckInfoGet(value).numbering,
+				numbering: slideProjectInfoGet(value).numbering,
 				...(problemList.length ? { problemList } : {}),
 			};
 		},
@@ -413,23 +413,23 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 		parameters: {
 			type: 'object',
 			properties: {
-				deckId: { type: 'string', description: 'The id of the deck. Absent: the open deck.' },
+				projectId: { type: 'string', description: 'The id of the project. Absent: the open project.' },
 				pagePath: { type: 'string', description: 'The path of the page (/section/page). Absent: the page on the canvas.' },
 			},
 		},
 		run: (args) => {
-			const { id, value } = valueGet(args.deckId);
+			const { id, value } = valueGet(args.projectId);
 			const here = host.hereGet();
-			const pathDefault = !args.deckId || args.deckId === here.deckId ? (host.deckChangeReasonGet(id) === '' ? host.editorGet(id)?.pagePath ?? '' : '') : '';
+			const pathDefault = !args.projectId || args.projectId === here.projectId ? (host.projectChangeReasonGet(id) === '' ? host.editorGet(id)?.pagePath ?? '' : '') : '';
 			const page = pageFind(value, args.pagePath, pathDefault);
 			const nodeList = Array.isArray(page.scene.diagram?.nodes) ? page.scene.diagram.nodes : [];
 			const origin = slideAssistantPageRectGet(nodeList);
 			const connectionCount = Array.isArray(page.scene.diagram?.connections) ? page.scene.diagram.connections.length : 0;
 			return {
-				deckId: id, ...pageSay(value, page),
+				projectId: id, ...pageSay(value, page),
 				...(page.text ? { numberText: page.text } : {}),
 				...(typeof page.scene.slide?.note === 'string' && page.scene.slide.note ? { note: page.scene.slide.note } : {}),
-				pageSize: slideDeckInfoGet(value).pageSize,
+				pageSize: slideProjectInfoGet(value).pageSize,
 				stateList: slideStateListGet(page.scene).filter(state => !state.isDefault).map(state => stateSay(state, origin)),
 				animationList: slideAnimationListGet(page.scene),
 				nodeList: slideAssistantNodeListRead(nodeList),
@@ -472,7 +472,7 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 	const pageScreenshot = {
 		name: 'pageScreenshot',
 		kind: 'look',
-		description: 'A picture of a page of the open deck as the editor draws it now, unsaved changes included, cut to the page: what a reader will see. Beside the picture: where every node stands as drawn (nodeBoxById: [x, y, width, height] in px of the page, so the height of wrapped words is known) and what stands wrong (problemList: things on each other, things reaching outside the page). The page is shown on the canvas for it. Use it to check every page you made or changed, and to see a page before you describe it.',
+		description: 'A picture of a page of the open project as the editor draws it now, unsaved changes included, cut to the page: what a reader will see. Beside the picture: where every node stands as drawn (nodeBoxById: [x, y, width, height] in px of the page, so the height of wrapped words is known) and what stands wrong (problemList: things on each other, things reaching outside the page). The page is shown on the canvas for it. Use it to check every page you made or changed, and to see a page before you describe it.',
 		parameters: {
 			type: 'object',
 			properties: {
@@ -482,12 +482,12 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 		},
 		run: async (args) => {
 			const here = host.hereGet();
-			if (!here.deckId) refuse('no deck is open, so no page is on the canvas: open a deck first (deckOpen)');
-			const reason = host.deckChangeReasonGet(here.deckId);
-			if (reason) refuse(`no page is on a canvas: this deck is only read here (${reason}) A picture is taken of a page in the editor: make a copy of the deck (deckCreate fromDeckId) and open it.`);
-			if (here.place !== 'deck') answerCheck(await host.deckOpen(here.deckId), 'the deck was not opened');
-			const editor = host.editorGet(here.deckId);
-			if (!editor?.isReadable) refuse('this deck does not read, so no page is drawn');
+			if (!here.projectId) refuse('no project is open, so no page is on the canvas: open a project first (projectOpen)');
+			const reason = host.projectChangeReasonGet(here.projectId);
+			if (reason) refuse(`no page is on a canvas: this project is only read here (${reason}) A picture is taken of a page in the editor: make a copy of the project (projectCreate fromProjectId) and open it.`);
+			if (here.place !== 'project') answerCheck(await host.projectOpen(here.projectId), 'the project was not opened');
+			const editor = host.editorGet(here.projectId);
+			if (!editor?.isReadable) refuse('this project does not read, so no page is drawn');
 			const page = pageFind(editor.value, args.pagePath, editor.pagePath);
 			if (editor.pagePath !== page.path) editor.pageOpen(page.path);
 			const stateList = slideStateListGet(page.scene);
@@ -501,7 +501,7 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 			const round = number => Math.round(number);
 			return pictureAnswer(
 				{
-					deckId: here.deckId, ...pageSay(editor.value, page), pageSize, picture: { width: shot.width, height: shot.height },
+					projectId: here.projectId, ...pageSay(editor.value, page), pageSize, picture: { width: shot.width, height: shot.height },
 					nodeBoxById: Object.fromEntries(boxList.map(box => [box.id, [round(box.x), round(box.y), round(box.width), round(box.height)]])),
 					problemList: problemList.map(problem => problem.message),
 					note: `${shot.isWhole === false ? 'ONLY A PART of the page: the rest was out of view on the canvas and is empty in the picture (the person zoomed in; ask them to fit the canvas, or try again)' : 'the whole page, as drawn'}; nodeBoxById is in px of the page (${pageSize.width} × ${pageSize.height}), not of the picture${shot.isFitted ? '; the canvas was fitted to the page for it' : ''}`,
@@ -513,31 +513,31 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 
 	// ---------- show ----------
 
-	const deckOpen = {
-		name: 'deckOpen',
+	const projectOpen = {
+		name: 'projectOpen',
 		kind: 'show',
-		description: 'Show a deck in the app, by its id (deckList lists them): in the editor where it may be changed, else to be read. Changes not saved in the deck shown before stay with it. Nothing is changed.',
-		parameters: { type: 'object', properties: { deckId: { type: 'string', description: 'The id of the deck to open.' } }, required: ['deckId'] },
+		description: 'Show a project in the app, by its id (projectList lists them): in the editor where it may be changed, else to be read. Changes not saved in the project shown before stay with it. Nothing is changed.',
+		parameters: { type: 'object', properties: { projectId: { type: 'string', description: 'The id of the project to open.' } }, required: ['projectId'] },
 		run: async (args) => {
-			const { id, value } = valueGet(String(args.deckId ?? ''));
-			answerCheck(await host.deckOpen(id), `the deck ${id} was not opened`);
-			const reason = host.deckChangeReasonGet(id);
-			return { code: 0, opened: { id, title: slideDeckInfoGet(value).title, pageCount: slidePageListGet(value).length, isEditable: reason === '', ...(reason ? { readOnlyReason: reason } : {}) } };
+			const { id, value } = valueGet(String(args.projectId ?? ''));
+			answerCheck(await host.projectOpen(id), `the project ${id} was not opened`);
+			const reason = host.projectChangeReasonGet(id);
+			return { code: 0, opened: { id, title: slideProjectInfoGet(value).title, pageCount: slidePageListGet(value).length, isEditable: reason === '', ...(reason ? { readOnlyReason: reason } : {}) } };
 		},
 	};
 
 	const pageOpen = {
 		name: 'pageOpen',
 		kind: 'show',
-		description: 'Show a page of the open deck on the canvas of the editor, by its path. Nothing is changed. (The tools that change a page show it themselves.)',
+		description: 'Show a page of the open project on the canvas of the editor, by its path. Nothing is changed. (The tools that change a page show it themselves.)',
 		parameters: { type: 'object', properties: { pagePath: { type: 'string', description: 'The path of the page (/section/page).' } }, required: ['pagePath'] },
 		run: async (args) => {
 			const here = host.hereGet();
-			if (!here.deckId) refuse('no deck is open: open one first (deckOpen)');
-			const reason = host.deckChangeReasonGet(here.deckId);
-			if (reason) refuse(`this deck is only read here (${reason}): its pages are seen by playing it (deckPlay with pagePath)`);
-			if (here.place !== 'deck') answerCheck(await host.deckOpen(here.deckId), 'the deck was not opened');
-			const editor = host.editorGet(here.deckId);
+			if (!here.projectId) refuse('no project is open: open one first (projectOpen)');
+			const reason = host.projectChangeReasonGet(here.projectId);
+			if (reason) refuse(`this project is only read here (${reason}): its pages are seen by playing it (projectPlay with pagePath)`);
+			if (here.place !== 'project') answerCheck(await host.projectOpen(here.projectId), 'the project was not opened');
+			const editor = host.editorGet(here.projectId);
 			const page = pageFind(editor.value, args.pagePath);
 			editor.pageOpen(page.path);
 			return { code: 0, pageOnCanvas: pageSay(editor.value, page) };
@@ -547,7 +547,7 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 	const homeOpen = {
 		name: 'homeOpen',
 		kind: 'show',
-		description: 'Show Home: the decks of the person, the examples, the page templates. Changes not saved in the open deck stay with it. Nothing is changed.',
+		description: 'Show Home: the projects of the person, the examples, the page templates. Changes not saved in the open project stay with it. Nothing is changed.',
 		parameters: { type: 'object', properties: {} },
 		run: async () => {
 			answerCheck(await host.homeOpen(), 'Home was not shown');
@@ -555,54 +555,54 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 		},
 	};
 
-	const deckPlay = {
-		name: 'deckPlay',
+	const projectPlay = {
+		name: 'projectPlay',
 		kind: 'show',
-		description: 'Play a deck in the whole window, from its first page or from a page (or a state of one) given. The person leaves the play with Esc; while it plays, the panel of this conversation is hidden, so say what you want to say first. Only when the person asks to see the deck played.',
+		description: 'Play a project in the whole window, from its first page or from a page (or a state of one) given. The person leaves the play with Esc; while it plays, the panel of this conversation is hidden, so say what you want to say first. Only when the person asks to see the project played.',
 		parameters: {
 			type: 'object',
 			properties: {
-				deckId: { type: 'string', description: 'The id of the deck. Absent: the open deck.' },
+				projectId: { type: 'string', description: 'The id of the project. Absent: the open project.' },
 				pagePath: { type: 'string', description: 'Where to start: the path of a page, or of a state. Absent: the page on the canvas, else the first page.' },
 			},
 		},
 		run: async (args) => {
-			const { id, value } = valueGet(args.deckId);
+			const { id, value } = valueGet(args.projectId);
 			let path = '';
 			if (args.pagePath) {
 				const place = slidePlaceRead(value, String(args.pagePath));
-				if (place.kind !== 'page' && place.kind !== 'state') refuse(`there is no page or state ${slidePathNormalize(String(args.pagePath))} in this deck (deckOutline lists them)`);
+				if (place.kind !== 'page' && place.kind !== 'state') refuse(`there is no page or state ${slidePathNormalize(String(args.pagePath))} in this project (projectOutline lists them)`);
 				path = slidePathNormalize(String(args.pagePath));
-			} else if (id === host.hereGet().deckId && host.deckChangeReasonGet(id) === '') path = host.editorGet(id)?.pagePath ?? '';
-			answerCheck(await host.deckPlay(id, path), 'the deck was not played');
-			return { code: 0, playing: { id, path: path || slidePageListGet(value)[0]?.path || '' }, note: 'the deck plays in the whole window; the panel of the assistant is hidden until the person leaves the play (Esc)' };
+			} else if (id === host.hereGet().projectId && host.projectChangeReasonGet(id) === '') path = host.editorGet(id)?.pagePath ?? '';
+			answerCheck(await host.projectPlay(id, path), 'the project was not played');
+			return { code: 0, playing: { id, path: path || slidePageListGet(value)[0]?.path || '' }, note: 'the project plays in the whole window; the panel of the assistant is hidden until the person leaves the play (Esc)' };
 		},
 	};
 
-	// ---------- the deck ----------
+	// ---------- the project ----------
 
-	const deckCreate = {
-		name: 'deckCreate',
+	const projectCreate = {
+		name: 'projectCreate',
 		kind: 'create',
-		description: 'Make a new deck of the person and open it in the editor: with one page (its title, to be changed), or a copy of a deck (fromDeckId: one of theirs, or an example). The person may be asked first. Then fill it: pageEdit on its first page, pageCreate for the others.',
+		description: 'Make a new project of the person and open it in the editor: with one page (its title, to be changed), or a copy of a project (fromProjectId: one of theirs, or an example). The person may be asked first. Then fill it: pageEdit on its first page, pageCreate for the others.',
 		parameters: {
 			type: 'object',
 			properties: {
-				title: { type: 'string', description: 'What the deck is called.' },
-				aspect: { type: 'string', description: `The shape of every page: ${SLIDE_ASPECT_LIST.map(aspect => aspect.id).join(', ')} (or any width:height). Default 16:9. Not with fromDeckId.` },
-				fromDeckId: { type: 'string', description: 'The id of a deck to copy (deckList lists them).' },
+				title: { type: 'string', description: 'What the project is called.' },
+				aspect: { type: 'string', description: `The shape of every page: ${SLIDE_ASPECT_LIST.map(aspect => aspect.id).join(', ')} (or any width:height). Default 16:9. Not with fromProjectId.` },
+				fromProjectId: { type: 'string', description: 'The id of a project to copy (projectList lists them).' },
 			},
 			required: ['title'],
 		},
 		confirmGet: (args) => {
 			if (!isAsked('create')) return null;
-			const from = args.fromDeckId ? host.deckValueGet(String(args.fromDeckId)) : null;
+			const from = args.fromProjectId ? host.projectValueGet(String(args.fromProjectId)) : null;
 			return {
 				kind: 'create',
-				title: t('Make a new deck?'),
+				title: t('Make a new project?'),
 				text: from
-					? t('“{title}”: a copy of “{from}”. It is added to your decks and opened.', { title: String(args.title ?? ''), from: titleOf(from) })
-					: t('“{title}”, {aspect}. It is added to your decks and opened.', { title: String(args.title ?? ''), aspect: String(args.aspect || '16:9') }),
+					? t('“{title}”: a copy of “{from}”. It is added to your projects and opened.', { title: String(args.title ?? ''), from: titleOf(from) })
+					: t('“{title}”, {aspect}. It is added to your projects and opened.', { title: String(args.title ?? ''), aspect: String(args.aspect || '16:9') }),
 				allowLabel: t('Make it'),
 				declineLabel: t('Do not'),
 			};
@@ -610,23 +610,23 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 		run: async (args) => {
 			const title = textOf(args.title, 'title', 160);
 			const makeReason = host.makeRefusedReasonGet();
-			if (makeReason) refuse(`no deck is made here: ${makeReason}`);
-			if (args.fromDeckId && args.aspect) refuse('give aspect or fromDeckId, not both: a copy keeps the shape of its deck (deckSet changes it afterwards)');
+			if (makeReason) refuse(`no project is made here: ${makeReason}`);
+			if (args.fromProjectId && args.aspect) refuse('give aspect or fromProjectId, not both: a copy keeps the shape of its project (projectSet changes it afterwards)');
 			if (args.aspect !== undefined && !slideAspectRead(args.aspect)) refuse(`aspect is a shape like 16:9 (${SLIDE_ASPECT_LIST.map(aspect => aspect.id).join(', ')})`);
-			if (args.fromDeckId && !host.deckValueGet(String(args.fromDeckId))) refuse(`there is no deck with the id ${args.fromDeckId} to copy (deckList lists the decks)`);
-			const created = answerCheck(host.deckCreate({ title, aspect: args.aspect ? String(args.aspect) : undefined, fromId: args.fromDeckId ? String(args.fromDeckId) : '' }), 'the deck was not made');
+			if (args.fromProjectId && !host.projectValueGet(String(args.fromProjectId))) refuse(`there is no project with the id ${args.fromProjectId} to copy (projectList lists the projects)`);
+			const created = answerCheck(host.projectCreate({ title, aspect: args.aspect ? String(args.aspect) : undefined, fromId: args.fromProjectId ? String(args.fromProjectId) : '' }), 'the project was not made');
 			const id = created.data.id;
-			answerCheck(await host.deckOpen(id), 'the deck was made, and not opened');
-			const value = host.deckValueGet(id);
+			answerCheck(await host.projectOpen(id), 'the project was made, and not opened');
+			const value = host.projectValueGet(id);
 			const outline = slideOutlineGet(value);
 			return { code: 0, id, title: outline.title, aspect: outline.aspect, pageSize: outline.pageSize, pageList: slidePageListGet(value).map(page => ({ path: page.path, label: page.label })) };
 		},
 	};
 
-	const deckSet = {
-		name: 'deckSet',
+	const projectSet = {
+		name: 'projectSet',
 		kind: 'edit',
-		description: 'Change what the open deck says of itself: its title, the shape of every page (aspect: every page and state takes it, what stands on them stays where it is, so check the pages afterwards), and how its pages are numbered. Only the keys given change.',
+		description: 'Change what the open project says of itself: its title, the shape of every page (aspect: every page and state takes it, what stands on them stays where it is, so check the pages afterwards), and how its pages are numbered. Only the keys given change.',
 		parameters: {
 			type: 'object',
 			properties: {
@@ -637,42 +637,42 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 				numberingRuleList: { type: 'array', description: 'Formats for some pages, the first that fits wins: [{ section?: a section path, isCounted?: boolean, format }], e.g. an appendix numbered A-1: [{ section: "/appendix", format: "A-{pageInSection}" }]. []: none.', items: { type: 'object' } },
 			},
 		},
-		confirmGet: args => (isAsked('edit') ? { kind: 'edit', title: t('Change the deck?'), text: t('Its {list}. You can undo it afterwards.', { list: Object.keys(args ?? {}).join(', ') }), allowLabel: t('Change it'), declineLabel: t('Leave it') } : null),
+		confirmGet: args => (isAsked('edit') ? { kind: 'edit', title: t('Change the project?'), text: t('Its {list}. You can undo it afterwards.', { list: Object.keys(args ?? {}).join(', ') }), allowLabel: t('Change it'), declineLabel: t('Leave it') } : null),
 		run: async (args) => {
 			const { id, editor } = await editorGet();
 			const changedList = [];
-			if (args.title !== undefined) { made(editor, editor.deckSet('title', textOf(args.title, 'title', 160)), 'the title was not set'); changedList.push('title'); }
+			if (args.title !== undefined) { made(editor, editor.projectSet('title', textOf(args.title, 'title', 160)), 'the title was not set'); changedList.push('title'); }
 			if (args.aspect !== undefined) {
 				if (!slideAspectRead(args.aspect)) refuse(`aspect is a shape like 16:9 (${SLIDE_ASPECT_LIST.map(aspect => aspect.id).join(', ')})`);
 				made(editor, editor.aspectSet(String(args.aspect)), 'the shape was not set');
 				changedList.push('aspect');
 			}
-			if (args.numberingFormat !== undefined) { made(editor, editor.deckSet('slide.numbering.format', String(args.numberingFormat)), 'the format was not set'); changedList.push('numberingFormat'); }
+			if (args.numberingFormat !== undefined) { made(editor, editor.projectSet('slide.numbering.format', String(args.numberingFormat)), 'the format was not set'); changedList.push('numberingFormat'); }
 			if (args.numberingStart !== undefined) {
 				if (!Number.isInteger(args.numberingStart)) refuse('numberingStart is a whole number');
-				made(editor, editor.deckSet('slide.numbering.start', args.numberingStart), 'the start was not set');
+				made(editor, editor.projectSet('slide.numbering.start', args.numberingStart), 'the start was not set');
 				changedList.push('numberingStart');
 			}
 			if (args.numberingRuleList !== undefined) {
 				if (!Array.isArray(args.numberingRuleList) || args.numberingRuleList.some(rule => !rule || typeof rule.format !== 'string' || !rule.format)) refuse('numberingRuleList is a list of { section?, isCounted?, format }, each with a format');
 				const ruleList = args.numberingRuleList.map(rule => ({ ...(rule.section !== undefined ? { section: slidePathNormalize(rule.section) } : {}), ...(typeof rule.isCounted === 'boolean' ? { isCounted: rule.isCounted } : {}), format: rule.format }));
-				made(editor, editor.deckSet('slide.numbering.ruleList', ruleList.length ? ruleList : ''), 'the rules were not set');
+				made(editor, editor.projectSet('slide.numbering.ruleList', ruleList.length ? ruleList : ''), 'the rules were not set');
 				changedList.push('numberingRuleList');
 			}
 			if (changedList.length === 0) refuse('say what to change: title, aspect, numberingFormat, numberingStart or numberingRuleList');
-			const info = slideDeckInfoGet(editor.value);
+			const info = slideProjectInfoGet(editor.value);
 			return { code: 0, id, changedList, title: info.title, aspect: info.aspect, pageSize: info.pageSize, numbering: info.numbering, isDirty: editor.isDirty };
 		},
 	};
 
-	const deckSave = {
-		name: 'deckSave',
+	const projectSave = {
+		name: 'projectSave',
 		kind: 'save',
-		description: 'Keep the open deck as it is now (what the Save button of the editor does). Only when the person asks for it, or asked for a finished deck.',
+		description: 'Keep the open project as it is now (what the Save button of the editor does). Only when the person asks for it, or asked for a finished project.',
 		parameters: { type: 'object', properties: {} },
 		run: async () => {
 			const { id, editor } = await editorGet();
-			if (editor.save() !== true) refuse(editor.message || 'the deck was not saved');
+			if (editor.save() !== true) refuse(editor.message || 'the project was not saved');
 			return { code: 0, id, isDirty: editor.isDirty };
 		},
 	};
@@ -680,44 +680,44 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 	const historyTool = (name, word, labelKey, run) => ({
 		name,
 		kind: 'edit',
-		description: `${word} the last change of the open deck (one step of its editor: yours or the person's, on any page). The answer says what it was, or that there was none.`,
+		description: `${word} the last change of the open project (one step of its editor: yours or the person's, on any page). The answer says what it was, or that there was none.`,
 		parameters: { type: 'object', properties: {} },
 		run: async () => {
 			const { id, editor } = await editorGet();
 			const label = editor.session?.[labelKey] ?? '';
-			if (run(editor) !== true) refuse(name === 'deckUndo' ? 'there is nothing to undo' : 'there is nothing to do again');
+			if (run(editor) !== true) refuse(name === 'projectUndo' ? 'there is nothing to undo' : 'there is nothing to do again');
 			return { code: 0, id, step: label, pageCount: slidePageListGet(editor.value).length, pageOnCanvas: editor.pagePath, isDirty: editor.isDirty, isUndoAvailable: Boolean(editor.session?.isUndoAvailable), isRedoAvailable: Boolean(editor.session?.isRedoAvailable) };
 		},
 	});
-	const deckUndo = historyTool('deckUndo', 'Undo', 'undoLabel', editor => editor.undo());
-	const deckRedo = historyTool('deckRedo', 'Do again', 'redoLabel', editor => editor.redo());
+	const projectUndo = historyTool('projectUndo', 'Undo', 'undoLabel', editor => editor.undo());
+	const projectRedo = historyTool('projectRedo', 'Do again', 'redoLabel', editor => editor.redo());
 
-	const deckDelete = {
-		name: 'deckDelete',
+	const projectDelete = {
+		name: 'projectDelete',
 		kind: 'delete',
-		description: 'Delete a deck of the person, by its id. Only when the person asked for exactly this; they are asked to confirm before it happens. It cannot be brought back. A deck that comes with the app is not deleted.',
-		parameters: { type: 'object', properties: { deckId: { type: 'string', description: 'The id of the deck to delete.' } }, required: ['deckId'] },
+		description: 'Delete a project of the person, by its id. Only when the person asked for exactly this; they are asked to confirm before it happens. It cannot be brought back. A project that comes with the app is not deleted.',
+		parameters: { type: 'object', properties: { projectId: { type: 'string', description: 'The id of the project to delete.' } }, required: ['projectId'] },
 		confirmGet: (args) => {
 			if (!isAsked('delete')) return null;
-			const deck = host.deckListGet().find(one => one.id === String(args.deckId));
-			// a deck that is not there, or not the person's, is refused by run, with nobody asked
-			if (!deck || !deck.isOwn) return null;
+			const project = host.projectListGet().find(one => one.id === String(args.projectId));
+			// a project that is not there, or not the person's, is refused by run, with nobody asked
+			if (!project || !project.isOwn) return null;
 			return {
 				kind: 'delete', isDanger: true,
-				title: t('Delete the deck “{title}”?', { title: deck.title || t('Untitled deck') }),
-				text: t('Its {count} pages go with it, and what was not saved. It cannot be brought back.', { count: deck.pageCount }),
+				title: t('Delete the project “{title}”?', { title: project.title || t('Untitled project') }),
+				text: t('Its {count} pages go with it, and what was not saved. It cannot be brought back.', { count: project.pageCount }),
 				allowLabel: t('Delete it'), declineLabel: t('Keep it'),
 			};
 		},
 		run: async (args) => {
-			const id = String(args.deckId ?? '');
-			const deck = host.deckListGet().find(one => one.id === id);
-			if (!deck) refuse(`there is no deck with the id ${id} (deckList lists the decks)`);
-			if (!deck.isOwn) refuse('this deck comes with the app: it is not deleted');
-			const isOpen = host.hereGet().deckId === id;
-			answerCheck(host.deckDelete(id), 'the deck was not deleted');
+			const id = String(args.projectId ?? '');
+			const project = host.projectListGet().find(one => one.id === id);
+			if (!project) refuse(`there is no project with the id ${id} (projectList lists the projects)`);
+			if (!project.isOwn) refuse('this project comes with the app: it is not deleted');
+			const isOpen = host.hereGet().projectId === id;
+			answerCheck(host.projectDelete(id), 'the project was not deleted');
 			if (isOpen) await host.homeOpen();
-			return { code: 0, deleted: { id, title: deck.title }, deckOwnCount: host.deckListGet().filter(one => one.isOwn).length, place: host.hereGet().place };
+			return { code: 0, deleted: { id, title: project.title }, projectOwnCount: host.projectListGet().filter(one => one.isOwn).length, place: host.hereGet().place };
 		},
 	};
 
@@ -739,12 +739,12 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 	const sectionRename = {
 		name: 'sectionRename',
 		kind: 'edit',
-		description: 'Another label for a section of the open deck. Its path, and the paths of its pages, stay.',
+		description: 'Another label for a section of the open project. Its path, and the paths of its pages, stay.',
 		parameters: { type: 'object', properties: { sectionPath: { type: 'string' }, label: { type: 'string' } }, required: ['sectionPath', 'label'] },
 		run: async (args) => {
 			const { id, editor } = await editorGet();
 			const path = sectionPathRead(editor, args.sectionPath);
-			if (!path) refuse('name the section by its path (deckOutline lists the sections)');
+			if (!path) refuse('name the section by its path (projectOutline lists the sections)');
 			made(editor, editor.sectionLabelSet(path, textOf(args.label, 'label', 120)), 'the section was not renamed');
 			return { code: 0, id, section: { path, label: String(args.label).trim() }, isDirty: editor.isDirty };
 		},
@@ -753,27 +753,27 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 	const sectionDelete = {
 		name: 'sectionDelete',
 		kind: 'delete',
-		description: 'Take a section of the open deck away, WITH ITS PAGES. Only when the person asked for exactly this; they are asked to confirm before it happens. Undo brings it back until the deck is closed.',
+		description: 'Take a section of the open project away, WITH ITS PAGES. Only when the person asked for exactly this; they are asked to confirm before it happens. Undo brings it back until the project is closed.',
 		parameters: { type: 'object', properties: { sectionPath: { type: 'string' } }, required: ['sectionPath'] },
 		confirmGet: (args) => {
 			if (!isAsked('delete')) return null;
 			const here = host.hereGet();
-			const value = here.deckId ? host.deckValueGet(here.deckId) : null;
+			const value = here.projectId ? host.projectValueGet(here.projectId) : null;
 			const section = value ? slideSectionListGet(value).find(one => one.path && one.path === slidePathNormalize(String(args.sectionPath ?? ''))) : null;
 			if (!section) return null;
 			return {
 				kind: 'delete', isDanger: true,
 				title: t('Delete folder “{name}”?', { name: section.label }),
-				text: t('Its {count} pages go with it. Undo takes this back until the deck is closed.', { count: section.pageCount }),
+				text: t('Its {count} pages go with it. Undo takes this back until the project is closed.', { count: section.pageCount }),
 				allowLabel: t('Delete it'), declineLabel: t('Keep it'),
 			};
 		},
 		run: async (args) => {
 			const { id, editor } = await editorGet();
 			const path = sectionPathRead(editor, args.sectionPath);
-			if (!path) refuse('name the section by its path (deckOutline lists the sections)');
+			if (!path) refuse('name the section by its path (projectOutline lists the sections)');
 			const section = slideSectionListGet(editor.value).find(one => one.path === path);
-			if (section.pageCount >= slidePageListGet(editor.value).length) refuse('a deck keeps at least one page: this section holds all of them');
+			if (section.pageCount >= slidePageListGet(editor.value).length) refuse('a project keeps at least one page: this section holds all of them');
 			made(editor, editor.sectionRemove(path), 'the section was not removed');
 			return { code: 0, id, deleted: { path, label: section.label, pageCount: section.pageCount }, pageCount: slidePageListGet(editor.value).length, isDirty: editor.isDirty };
 		},
@@ -786,12 +786,12 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 	const pageCreate = {
 		name: 'pageCreate',
 		kind: 'edit',
-		description: 'A new page of the open deck, shown on the canvas: with what you give (nodeList: every node the page shows, in the order drawn; the box of the page is made by the app), from a page template (templateId), or, with neither, blank with its label as a title. It goes into a section (sectionPath; "" the top of the deck) after a page (afterPath), else last in its section; with neither, after the page on the canvas. The answer: its path, the ids made, warnings. Then take a picture of it (pageScreenshot).',
+		description: 'A new page of the open project, shown on the canvas: with what you give (nodeList: every node the page shows, in the order drawn; the box of the page is made by the app), from a page template (templateId), or, with neither, blank with its label as a title. It goes into a section (sectionPath; "" the top of the project) after a page (afterPath), else last in its section; with neither, after the page on the canvas. The answer: its path, the ids made, warnings. Then take a picture of it (pageScreenshot).',
 		parameters: {
 			type: 'object',
 			properties: {
 				label: { type: 'string', description: 'What the page is called in the tree and the contents (its path is made from it).' },
-				sectionPath: { type: 'string', description: 'The section it goes into (deckOutline lists them; sectionCreate makes one). "": the top of the deck.' },
+				sectionPath: { type: 'string', description: 'The section it goes into (projectOutline lists them; sectionCreate makes one). "": the top of the project.' },
 				afterPath: { type: 'string', description: 'The page it comes after. Absent: last in its section.' },
 				nodeList: { ...NODE_LIST_SCHEMA, description: 'What stands on the page: nodes { id?, renderer: { type }, position: { x, y }, size?, data, style?, link?, depth?, scale? }, places in px from the top left of the page. Not with templateId.' },
 				templateId: { type: 'string', description: 'A page template to make it from (templateList). Not with nodeList.' },
@@ -800,7 +800,7 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 			},
 			required: ['label'],
 		},
-		confirmGet: args => (isAsked('edit') ? { kind: 'edit', title: t('Add a page to the deck?'), text: t('“{label}”. You can undo it afterwards.', { label: String(args.label ?? '') }), allowLabel: t('Add it'), declineLabel: t('Do not') } : null),
+		confirmGet: args => (isAsked('edit') ? { kind: 'edit', title: t('Add a page to the project?'), text: t('“{label}”. You can undo it afterwards.', { label: String(args.label ?? '') }), allowLabel: t('Add it'), declineLabel: t('Do not') } : null),
 		run: async (args) => {
 			const { id, editor } = await editorGet();
 			const label = textOf(args.label, 'label', 160);
@@ -810,7 +810,7 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 			let sectionPath = sectionPathRead(editor, args.sectionPath);
 			if (args.afterPath) {
 				const after = pageFind(editor.value, args.afterPath);
-				if (sectionPath !== null && sectionPath !== after.sectionPath) refuse(`the page ${after.path} is not in the section ${sectionPath || '(the top of the deck)'}: give one of them, or a page of that section`);
+				if (sectionPath !== null && sectionPath !== after.sectionPath) refuse(`the page ${after.path} is not in the section ${sectionPath || '(the top of the project)'}: give one of them, or a page of that section`);
 				sectionPath = after.sectionPath;
 				afterPath = after.path;
 			} else if (sectionPath === null) {
@@ -850,7 +850,7 @@ export function slideAssistantToolListBuild({ host, confirm, pictureAnswer, shot
 	const pageEdit = {
 		name: 'pageEdit',
 		kind: 'edit',
-		description: `Change what a page of the open deck shows, by a list of operations applied as ONE step: all of them or, when one is wrong, none (the answer says which and why). The person sees the change at once and can undo it. Operations (each { "op": …, … }):
+		description: `Change what a page of the open project shows, by a list of operations applied as ONE step: all of them or, when one is wrong, none (the answer says which and why). The person sees the change at once and can undo it. Operations (each { "op": …, … }):
 - nodeAdd { node, beforeId? }: add a node { id?, renderer: { type }, position: { x, y }, size?, data, style?, link?, depth?, scale? }. It is drawn over the others, or under the node beforeId. One without an id gets one (the answer lists it).
 - nodeSet { id, position?, size?, data?, style?, link?, depth?, scale? }: change some of a node. data, style and size are MERGED into what it has (a key set to null is taken away); position is replaced; link "", depth null and scale null take theirs away. Its kind and id never change.
 - nodeRemove { id }.
@@ -893,7 +893,7 @@ Places are in px from the top left of the page. The box of the page and its stat
 	const pageSet = {
 		name: 'pageSet',
 		kind: 'edit',
-		description: 'Change what a page of the open deck says of itself: its label (what the tree and the contents call it; its path stays), whether it is counted (isCounted false: it takes no page number, as a cover does), a number of its own in words (numberText, e.g. "A-1"; "": none), the note of the speaker (note; "": none). Only the keys given change.',
+		description: 'Change what a page of the open project says of itself: its label (what the tree and the contents call it; its path stays), whether it is counted (isCounted false: it takes no page number, as a cover does), a number of its own in words (numberText, e.g. "A-1"; "": none), the note of the speaker (note; "": none). Only the keys given change.',
 		parameters: {
 			type: 'object',
 			properties: {
@@ -924,7 +924,7 @@ Places are in px from the top left of the page. The box of the page and its stat
 	const pageMove = {
 		name: 'pageMove',
 		kind: 'edit',
-		description: 'Put a page of the open deck elsewhere: into a section (sectionPath; "" the top of the deck; absent: its own section) before a page of that section (beforePath), else last there. Its path follows its section: the answer says its new path, and links written to its old path follow it.',
+		description: 'Put a page of the open project elsewhere: into a section (sectionPath; "" the top of the project; absent: its own section) before a page of that section (beforePath), else last there. Its path follows its section: the answer says its new path, and links written to its old path follow it.',
 		parameters: {
 			type: 'object',
 			properties: {
@@ -942,7 +942,7 @@ Places are in px from the top left of the page. The box of the page and its stat
 			if (args.beforePath) {
 				const before = pageFind(editor.value, args.beforePath);
 				if (before.path === page.path) refuse('a page is not put before itself');
-				if (sectionPath !== null && sectionPath !== before.sectionPath) refuse(`the page ${before.path} is not in the section ${sectionPath || '(the top of the deck)'}`);
+				if (sectionPath !== null && sectionPath !== before.sectionPath) refuse(`the page ${before.path} is not in the section ${sectionPath || '(the top of the project)'}`);
 				sectionPath = before.sectionPath;
 				beforePath = before.path;
 			}
@@ -956,7 +956,7 @@ Places are in px from the top left of the page. The box of the page and its stat
 	const pageDuplicate = {
 		name: 'pageDuplicate',
 		kind: 'edit',
-		description: 'A copy of a page of the open deck, right after it, shown on the canvas: the way to make a page that looks like another (then pageSet its label and pageEdit what differs).',
+		description: 'A copy of a page of the open project, right after it, shown on the canvas: the way to make a page that looks like another (then pageSet its label and pageEdit what differs).',
 		parameters: { type: 'object', properties: { pagePath: { type: 'string', description: 'The path of the page to copy. Absent: the page on the canvas.' } } },
 		run: async (args) => {
 			const { id, editor } = await editorGet();
@@ -970,26 +970,26 @@ Places are in px from the top left of the page. The box of the page and its stat
 	const pageDelete = {
 		name: 'pageDelete',
 		kind: 'delete',
-		description: 'Take a page of the open deck away. Only when the person asked for it; they are asked to confirm before it happens. Undo brings it back until the deck is closed. A deck keeps at least one page.',
+		description: 'Take a page of the open project away. Only when the person asked for it; they are asked to confirm before it happens. Undo brings it back until the project is closed. A project keeps at least one page.',
 		parameters: { type: 'object', properties: { pagePath: { type: 'string', description: 'The path of the page to delete.' } }, required: ['pagePath'] },
 		confirmGet: (args) => {
 			if (!isAsked('delete')) return null;
 			const here = host.hereGet();
-			const value = here.deckId ? host.deckValueGet(here.deckId) : null;
+			const value = here.projectId ? host.projectValueGet(here.projectId) : null;
 			const place = value ? slidePlaceRead(value, String(args.pagePath ?? '')) : null;
 			// a page that is not there is refused by run, with nobody asked
 			if (place?.kind !== 'page') return null;
 			return {
 				kind: 'delete', isDanger: true,
 				title: t('Delete the page “{label}”?', { label: place.page.label }),
-				text: t('{path}, with everything on it. Undo takes this back until the deck is closed.', { path: place.page.path }),
+				text: t('{path}, with everything on it. Undo takes this back until the project is closed.', { path: place.page.path }),
 				allowLabel: t('Delete it'), declineLabel: t('Keep it'),
 			};
 		},
 		run: async (args) => {
 			const { id, editor } = await editorGet();
 			const page = pageFind(editor.value, args.pagePath);
-			if (slidePageListGet(editor.value).length <= 1) refuse('a deck keeps at least one page: this is its only one (change it instead, or delete the deck)');
+			if (slidePageListGet(editor.value).length <= 1) refuse('a project keeps at least one page: this is its only one (change it instead, or delete the project)');
 			made(editor, editor.pageRemove(page.path), 'the page was not removed');
 			return { code: 0, id, deleted: { path: page.path, label: page.label }, pageCount: slidePageListGet(editor.value).length, pageOnCanvas: editor.pagePath, isDirty: editor.isDirty };
 		},
@@ -997,7 +997,7 @@ Places are in px from the top left of the page. The box of the page and its stat
 
 	// ---------- states and animations ----------
 
-	// the box of a state as asked: a place and a width in px of the page, its height following the shape of the deck
+	// the box of a state as asked: a place and a width in px of the page, its height following the shape of the project
 	const stateRectRead = (args, pageRect, rectNow) => {
 		for (const key of ['x', 'y', 'width']) if (args[key] !== undefined && !Number.isFinite(args[key])) refuse(`${key} is a number of px of the page`);
 		const ratio = pageRect.width / pageRect.height;
@@ -1018,7 +1018,7 @@ Places are in px from the top left of the page. The box of the page and its stat
 	const stateAdd = {
 		name: 'stateAdd',
 		kind: 'edit',
-		description: 'A new state of a page of the open deck: a region of the page the camera goes to (the page seen closer). It has the shape of the deck: give where its top left is (x, y) and how wide it is (width), in px of the page; its height follows. Without them: half the page, in its middle. The answer: its id and its path (/section/page/{id}); a link state:{id} on a node of the page goes there.',
+		description: 'A new state of a page of the open project: a region of the page the camera goes to (the page seen closer). It has the shape of the project: give where its top left is (x, y) and how wide it is (width), in px of the page; its height follows. Without them: half the page, in its middle. The answer: its id and its path (/section/page/{id}); a link state:{id} on a node of the page goes there.',
 		parameters: {
 			type: 'object',
 			properties: {
@@ -1053,7 +1053,7 @@ Places are in px from the top left of the page. The box of the page and its stat
 	const stateSet = {
 		name: 'stateSet',
 		kind: 'edit',
-		description: 'Change a state of a page of the open deck: its name, where it is (x, y) and how wide (width), in px of the page; its height follows. Only the keys given change. Its id, and so its path, stay.',
+		description: 'Change a state of a page of the open project: its name, where it is (x, y) and how wide (width), in px of the page; its height follows. Only the keys given change. Its id, and so its path, stay.',
 		parameters: {
 			type: 'object',
 			properties: {
@@ -1068,7 +1068,7 @@ Places are in px from the top left of the page. The box of the page and its stat
 			const stateId = String(args.stateId ?? '');
 			const state = slideStateListGet(page.scene).find(one => one.id === stateId);
 			if (!state) refuse(`the page ${page.path} has no state ${stateId} (its states: ${slideStateListGet(page.scene).filter(one => !one.isDefault).map(one => one.id).join(', ') || 'none'})`);
-			if (state.isDefault) refuse('that is the box of the page itself: it is not moved or resized (the shape of every page is the deck\'s: deckSet aspect)');
+			if (state.isDefault) refuse('that is the box of the page itself: it is not moved or resized (the shape of every page is the project\'s: projectSet aspect)');
 			if (args.name === undefined && args.x === undefined && args.y === undefined && args.width === undefined) refuse('say what to change: name, x, y or width');
 			const pageRect = pageRectOf(page);
 			const rect = stateRectRead(args, pageRect, state.rect);
@@ -1084,7 +1084,7 @@ Places are in px from the top left of the page. The box of the page and its stat
 	const stateRemove = {
 		name: 'stateRemove',
 		kind: 'edit',
-		description: 'Take a state of a page of the open deck away. What the page shows stays. Steps of its animations that named the state are taken out of them; links state:{id} to it lead nowhere afterwards (the answer lists the nodes carrying one).',
+		description: 'Take a state of a page of the open project away. What the page shows stays. Steps of its animations that named the state are taken out of them; links state:{id} to it lead nowhere afterwards (the answer lists the nodes carrying one).',
 		parameters: {
 			type: 'object',
 			properties: {
@@ -1117,7 +1117,7 @@ Places are in px from the top left of the page. The box of the page and its stat
 	const animationSet = {
 		name: 'animationSet',
 		kind: 'edit',
-		description: 'Set the animations of a page of the open deck: ALL of them, replacing those it has ([]: none). An animation is a way through the states of the page said beforehand: { id, label?, start?, isLoop?, stepList: [{ state, second?, hold? }] }. state: the id of a state of the page, "" for the page itself; second: how long the camera takes to get there (default 0.6); hold: how long it stays, in seconds (default 1). start: "link" (a link animation:{id} on a node starts it; default), "next" (Next walks its steps before leaving the page), "enter" (it runs when the page is entered).',
+		description: 'Set the animations of a page of the open project: ALL of them, replacing those it has ([]: none). An animation is a way through the states of the page said beforehand: { id, label?, start?, isLoop?, stepList: [{ state, second?, hold? }] }. state: the id of a state of the page, "" for the page itself; second: how long the camera takes to get there (default 0.6); hold: how long it stays, in seconds (default 1). start: "link" (a link animation:{id} on a node starts it; default), "next" (Next walks its steps before leaving the page), "enter" (it runs when the page is entered).',
 		parameters: {
 			type: 'object',
 			properties: {
@@ -1141,7 +1141,7 @@ Places are in px from the top left of the page. The box of the page and its stat
 	const templateSave = {
 		name: 'templateSave',
 		kind: 'create',
-		description: 'Keep a page of the open deck as a page template of the person: the page stays as it is, and new pages of any deck can be made from the template (pageCreate templateId). The person may be asked first. Only when they ask to keep a page as a template.',
+		description: 'Keep a page of the open project as a page template of the person: the page stays as it is, and new pages of any project can be made from the template (pageCreate templateId). The person may be asked first. Only when they ask to keep a page as a template.',
 		parameters: {
 			type: 'object',
 			properties: {
@@ -1162,11 +1162,11 @@ Places are in px from the top left of the page. The box of the page and its stat
 	};
 
 	return [
-		stateGet, deckList, deckOutline, pageRead, templateList, kindCatalog, pageScreenshot,
-		deckOpen, pageOpen, homeOpen, deckPlay,
-		deckCreate, deckSet, sectionCreate, sectionRename, pageCreate, pageEdit, pageSet, pageMove, pageDuplicate,
+		stateGet, projectList, projectOutline, pageRead, templateList, kindCatalog, pageScreenshot,
+		projectOpen, pageOpen, homeOpen, projectPlay,
+		projectCreate, projectSet, sectionCreate, sectionRename, pageCreate, pageEdit, pageSet, pageMove, pageDuplicate,
 		stateAdd, stateSet, stateRemove, animationSet, templateSave,
-		deckSave, deckUndo, deckRedo,
-		pageDelete, sectionDelete, deckDelete,
+		projectSave, projectUndo, projectRedo,
+		pageDelete, sectionDelete, projectDelete,
 	];
 }

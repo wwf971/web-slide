@@ -1,6 +1,6 @@
 # The product Slide of a remote backend of react-doc: what it is, said by the package. The portal Slides of
 # the package (doc/slide-portal.md), served to people who sign in, with what is theirs kept for their
-# account: their decks and page templates at the storage service, the conversations of the assistant at
+# account: their projects and page templates at the storage service, the conversations of the assistant at
 # the conversation service.
 # Made by product_make.py of the deployment service (@aws_oa/_doc_page_deploy/product_make.py), handed this
 # file: python3 product_make.py push|make|upgrade|remove|prune --spec {this file}
@@ -9,7 +9,7 @@
 #
 # What the deployment holds first, each by its own script of the backend: the role product-slide (a group
 # of the user pool: _0_auth_cognito), the sign-up policy slide (who may register, and the roles it gives:
-# product-slide, doc-storage for the decks: _doc_page_config), a key group for the app slide (the assistant
+# product-slide, doc-storage for the projects: _doc_page_config), a key group for the app slide (the assistant
 # without a key of one's own: _doc_page_llm). Its address slide.{domain} is given by the deployment
 # service once the product is made (doc/slide-product.md#the-address).
 
@@ -36,14 +36,14 @@ workspace:
   note: the doc page Slide, as the template and the product are made of it
 template:
   name: Slide space
-  says: Decks of slides drawn on a canvas, with an editor, a play mode and an assistant. The decks you make are kept in a space of your workspace.
-  # every account, one instance each: an instance keeps its decks in a space of its own
+  says: Slide projects drawn on a canvas, with an editor, a play mode and an assistant. The projects you make are kept in a space of your workspace.
+  # every account, one instance each: an instance keeps its projects in a space of its own
   use: { audience: account, instanceCountMax: 1 }
 deployment:
   name: Slide
   note: the part of the product Slide
 
-# the portal the product shows and opens: Slides, of the object of the package holding the decks (found by
+# the portal the product shows and opens: Slides, of the object of the package holding the projects (found by
 # its type: the script copies the object of the package as it is, with its id)
 portal:
   name: studio
@@ -51,10 +51,10 @@ portal:
 
 product:
   name: Slide
-  says: Make decks of slides on a canvas, play them, and take them away as a PDF or one html file. An assistant helps you make them.
+  says: Make slide projects on a canvas, play them, and take them away as a PDF or one html file. An assistant helps you make them.
   # a group of the user pool, and the sign-up policy giving it (the deployment's own config)
   role: product-slide
   policy: slide
   gateList:
-    - { key: join, title: Join Slide, says: "Register with your email: your decks are kept for your account alone, on every device you sign in on.", intent: signUp }
-    - { key: signin, title: Slide, says: "Make decks of slides on a canvas, play them, and take them away as a PDF or one html file. An assistant helps you make them.", intent: signIn, isDefault: true }
+    - { key: join, title: Join Slide, says: "Register with your email: your projects are kept for your account alone, on every device you sign in on.", intent: signUp }
+    - { key: signin, title: Slide, says: "Make slide projects on a canvas, play them, and take them away as a PDF or one html file. An assistant helps you make them.", intent: signIn, isDefault: true }

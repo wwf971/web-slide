@@ -4,8 +4,8 @@ import { slideSwitchRegistry } from '../kind/slide-registry.js';
 import { t } from '../i18n/slide-i18n.js';
 
 // Every page at once, each a still of it under its section: a click goes there. Laid over the stage of a play,
-// and over the page of a deck read (className is-read: on the ground of the app, not the dark of a play).
-//   store      the scenes of the deck        pageList, pageAt   its pages, the one shown
+// and over the page of a project read (className is-read: on the ground of the app, not the dark of a play).
+//   store      the scenes of the project        pageList, pageAt   its pages, the one shown
 //   onChoose(index)                          ratio              the shape of a page
 export const SlideOverview = observer(function SlideOverview({ store, pageList, pageAt, onChoose, config, ratio, className = '' }) {
 	const width = 300;

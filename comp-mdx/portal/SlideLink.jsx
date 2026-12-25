@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Link2, Unlink } from 'lucide-react';
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, MenuItem, TextField, Tooltip } from '../slide-kit.js';
-import { linkIconSource, linkSelection, linkSelectionSet } from '../deck/slide-link.js';
-import { slidePictureSrcIsOwn } from '../deck/slide-picture-hold.js';
+import { linkIconSource, linkSelection, linkSelectionSet } from '../project/slide-link.js';
+import { slidePictureSrcIsOwn } from '../project/slide-picture-hold.js';
 import { t } from '../i18n/slide-i18n.js';
 
 export function linkDialogOpen(editor, canvas = editor.session.panel.card?.editor) {

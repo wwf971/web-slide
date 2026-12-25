@@ -5,12 +5,12 @@
 :root { --slide-paper: #fff; }
 .dark { --slide-paper: var(--color-fd-background, #0b0d10); }
 /* a page is drawn in the font the app brings, not the system's: its lines break at the same words on every
-   machine (doc/slide-deck.md#the-font). On every place a page is drawn at; a sheet says it itself, since it
+   machine (doc/slide-project.md#the-font). On every place a page is drawn at; a sheet says it itself, since it
    is taken out of the window */
 .slide-play, .slide-viewer, .slide-editor-canvas, .slide-still, .slide-sheet { --doc-vis-font: var(--font-sans, ui-sans-serif, system-ui, sans-serif); }
 
 /* ---------- the desk ---------- */
-/* a place that fills the window (the editor, a deck read): no room around it, nothing scrolling but its own parts */
+/* a place that fills the window (the editor, a project read): no room around it, nothing scrolling but its own parts */
 .slide-desk.is-fill .desk-kit-main { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .slide-desk .desk-kit-place { min-width: 0; }
 
@@ -44,7 +44,7 @@
 .slide-tile-problem { margin-top: 4px; font-size: 0.75rem; }
 .slide-missing { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px; }
 
-/* ---------- a deck read ---------- */
+/* ---------- a project read ---------- */
 .slide-viewer-room { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 .slide-viewer-note { border-radius: 0; flex: none; }
 .slide-viewer-place { position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
@@ -73,7 +73,7 @@
 .slide-editor-canvas > .doc-vis-edit { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
 .slide-editor-canvas .doc-er-diagram { flex: 1 1 0; min-height: 0; height: auto; margin: 0; display: flex; flex-direction: column; border-radius: 0; border: 0; }
 
-/* the bar of the canvas, in the bar of the editor: what the page is and its own undo; saving is the deck's */
+/* the bar of the canvas, in the bar of the editor: what the page is and its own undo; saving is the project's */
 .slide-editor-float .doc-edit-panel { position: static; margin: 0; box-shadow: none; border: 0; background: none; padding: 0; }
 .slide-editor-float .doc-edit-actions, .slide-editor-float .doc-vis-save-target, .slide-editor-float .doc-vis-dirty { display: none; }
 /* the boxes of a page while it is edited: the page a thin frame, a state a dashed one, neither tinted; a click
@@ -150,7 +150,7 @@
 .slide-overview-tile[aria-current] .doc-switch-still { outline-color: #3b82f6; }
 .slide-overview-label { display: flex; gap: 8px; font-size: 0.8125rem; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .slide-overview-number { opacity: 0.6; font-variant-numeric: tabular-nums; }
-/* over a deck read: on the ground of the app */
+/* over a project read: on the ground of the app */
 .slide-overview.is-read { background: var(--mui-palette-background-default); padding: 16px 20px 32px; }
 .slide-overview.is-read .slide-overview-section { color: var(--mui-palette-text-secondary); }
 .slide-overview.is-read .slide-overview-tile { color: var(--mui-palette-text-primary); }

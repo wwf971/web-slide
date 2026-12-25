@@ -3,7 +3,7 @@
 # design: doc/README.md
 name: slide
 description: >-
-  Decks of slides drawn with the card diagram framework: every page a scene with a path, the states of a
+  Slide projects drawn with the card diagram framework: every page a scene with a path, the states of a
   page below it, edited with a resource tree and an edit panel, played in the whole window, kept as page
   templates, made with an assistant, taken away as a PDF or as one html file.
 # the packages this one needs, by name:

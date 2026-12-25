@@ -1,16 +1,16 @@
 import { slidePopupImage } from './slide-output.js';
 
-// A deck of slides, as data (doc/slide-deck.md). Pure: no page, no canvas, no library.
+// A slide project, as data (doc/slide-project.md). Pure: no page, no canvas, no library.
 //
-// A deck is a DOCUMENT OF SCENES of the card diagram framework (its switch layer) with one mapping of
-// its own, `slide`. Whatever draws scenes draws a deck; what a deck adds is said here.
+// A project is a DOCUMENT OF SCENES of the card diagram framework (its switch layer) with one mapping of
+// its own, `slide`. Whatever draws scenes draws a project; what a project adds is said here.
 //
 //   version: 1
 //   title: The talk
 //   featureList: [parametric-canvas]        the drawing tools, offered while a page is edited
 //   slide:
 //     formatVersion: 1
-//     aspect: '16:9'                        the shape of EVERY page of the deck (width:height)
+//     aspect: '16:9'                        the shape of EVERY page of the project (width:height)
 //     pageWidth: 1280                       how wide the box of a new page is, in the units of a diagram
 //     numbering: { start, format, ruleList }                                   (slide-number.js)
 //     sectionList: [{ path: /intro, label: Introduction }]                     the words of the folders
@@ -33,7 +33,7 @@ import { slidePopupImage } from './slide-output.js';
 //
 // A STATE is a bounding box (scene-box) of the page's diagram: what the camera shows there. The first one
 // is the page itself, the DEFAULT STATE; every other one is a state named by its id, reached by its path.
-// All of them have the shape of the deck, so a state is a translation and a zoom of the page, no more.
+// All of them have the shape of the project, so a state is a translation and a zoom of the page, no more.
 //
 // An ANIMATION of a page is a way through its states, said beforehand: [{ state, second, hold }].
 
@@ -107,8 +107,8 @@ const nodeListOf = scene => (Array.isArray(scene?.diagram?.nodes) ? scene.diagra
 const isBox = node => node?.renderer?.type === SLIDE_BOX_TYPE;
 const round = number => Math.round(number * 100) / 100;
 
-// what a deck says of itself: { title, aspect, ratio, pageSize: { width, height }, numbering }
-export function slideDeckInfoGet(value) {
+// what a project says of itself: { title, aspect, ratio, pageSize: { width, height }, numbering }
+export function slideProjectInfoGet(value) {
 	const slide = value?.slide && typeof value.slide === 'object' ? value.slide : {};
 	const aspect = slideAspectRead(slide.aspect) ? String(slide.aspect) : SLIDE_ASPECT_DEFAULT;
 	const ratio = slideAspectRead(aspect);
@@ -165,19 +165,19 @@ export function slideAnimationListGet(scene) {
 
 // ---------------------------------------------------------------- pages and sections
 
-// the label of a section: what the deck says of that folder, else its segment
+// the label of a section: what the project says of that folder, else its segment
 function sectionLabelOf(value, path) {
 	const list = Array.isArray(value?.slide?.sectionList) ? value.slide.sectionList : [];
 	const found = list.find(section => section && slidePathNormalize(section.path) === path);
 	return String(found?.label || slidePathLast(path));
 }
 
-// The pages of a deck, in the order of the document, each with where it stands:
+// The pages of a project, in the order of the document, each with where it stands:
 //   { path, label, scene, sectionPath ('' at the top), sectionLabel, index, sectionIndex, indexInSection,
 //     isCounted, number (null when not counted), numberInSection, text (a number of its own, '' without one) }
 // A scene without a diagram of its own (views, tabs) is no page.
 export function slidePageListGet(value) {
-	const numbering = slideDeckInfoGet(value).numbering;
+	const numbering = slideProjectInfoGet(value).numbering;
 	const start = Number.isInteger(numbering.start) ? numbering.start : 1;
 	const sectionIndexByPath = new Map();
 	const countBySection = new Map();
@@ -201,7 +201,7 @@ export function slidePageListGet(value) {
 	}).map((page, _index, list) => ({ ...page, indexInSection: list.filter(other => other.sectionPath === page.sectionPath && other.index < page.index).length }));
 }
 
-// the sections of a deck, in the order their first page stands: [{ path, label, pagePathList, pageCount }];
+// the sections of a project, in the order their first page stands: [{ path, label, pagePathList, pageCount }];
 // pages at the top are a section of path ''
 export function slideSectionListGet(value) {
 	const sectionByPath = new Map();
@@ -209,7 +209,7 @@ export function slideSectionListGet(value) {
 		if (!sectionByPath.has(page.sectionPath)) sectionByPath.set(page.sectionPath, { path: page.sectionPath, label: page.sectionLabel, pagePathList: [] });
 		sectionByPath.get(page.sectionPath).pagePathList.push(page.path);
 	}
-	// a section the deck names that holds no page yet is one too (made first, filled after)
+	// a section the project names that holds no page yet is one too (made first, filled after)
 	for (const section of Array.isArray(value?.slide?.sectionList) ? value.slide.sectionList : []) {
 		const path = section && typeof section.path === 'string' ? slidePathNormalize(section.path) : '';
 		if (path && path !== '/' && !sectionByPath.has(path)) sectionByPath.set(path, { path, label: String(section.label || slidePathLast(path)), pagePathList: [] });
@@ -228,7 +228,7 @@ export function slidePageGet(value, pagePath) {
 	return slidePageListGet(value).find(page => page.path === path) ?? null;
 }
 
-// what a path names in a deck: { kind: page | state | section | none, pagePath, stateId, page }
+// what a path names in a project: { kind: page | state | section | none, pagePath, stateId, page }
 export function slidePlaceRead(value, pathInput) {
 	const path = slidePathNormalize(String(pathInput ?? '').split('#')[0].split('@')[0]);
 	const pageList = slidePageListGet(value);
@@ -252,8 +252,8 @@ export function slidePlaceRead(value, pathInput) {
 //   animation:{id}     { kind: animation, pagePath, id }
 //   focus:frame/part   enlarge part within frame on this page. focus: returns to the whole frame
 //   overview:          { kind: overview }
-//   https://… mailto:… { kind: url, url }             an address outside the deck
-// null: nothing of a deck (the link is somebody else's)
+//   https://… mailto:… { kind: url, url }             an address outside the project
+// null: nothing of a project (the link is somebody else's)
 export function slideLinkResolve(value, pathCurrent, link) {
 	const text = String(link ?? '').trim();
 	const here = slidePlaceRead(value, pathCurrent);
@@ -302,7 +302,7 @@ export function slideLinkResolve(value, pathCurrent, link) {
 	return null;
 }
 
-// the links a deck answers itself, for whoever offers them (a menu of the editor, the assistant)
+// the links a project answers itself, for whoever offers them (a menu of the editor, the assistant)
 export const SLIDE_LINK_WORD_LIST = [
 	{ link: 'page:next', label: 'The next page' },
 	{ link: 'page:prev', label: 'The page before' },
@@ -322,9 +322,26 @@ export function slidePageBoxBuild(pageSize, aspect, { id = SLIDE_PAGE_BOX_ID, na
 	return { id, renderer: { type: SLIDE_BOX_TYPE }, position: { x: round(x), y: round(y) }, size: { width: round(width), height: round(width / ratio) }, ...(isLocked ? { isPositionLocked: true } : {}), data: { name, ratio: aspect }, handles: [] };
 }
 
+// Saved templates and pasted nodes can predate the current project fields.
+export function slideNodeDataCurrent(type, data) {
+	if (type === 'slide-path' && data?.isDeckShown !== undefined) {
+		const { isDeckShown, ...current } = data;
+		return { ...current, isProjectShown: current.isProjectShown ?? isDeckShown };
+	}
+	if (type === 'slide-toc' && data?.scope === 'deck') {
+		return { ...data, scope: 'project' };
+	}
+	return data;
+}
+
+export function slideNodeCurrent(node) {
+	const data = slideNodeDataCurrent(node?.renderer?.type, node?.data);
+	return data === node?.data ? node : { ...node, data };
+}
+
 // the diagram of a new page: its box alone, or its box and what is given
 export function slidePageDiagramBuild(info, nodeList = []) {
-	return { nodes: [slidePageBoxBuild(info.pageSize, info.aspect), ...nodeList] };
+	return { nodes: [slidePageBoxBuild(info.pageSize, info.aspect), ...nodeList.map(slideNodeCurrent)] };
 }
 
 // what a page made blank starts with: its title at its top left, to be typed over
@@ -333,10 +350,10 @@ export function slidePageBlankNodeListBuild(info, label) {
 	return [{ id: 'title', renderer: { type: 'text' }, position: { x: round(width * 0.06), y: round(height * 0.08) }, size: { width: round(width * 0.88), height: 'auto' }, data: { text: String(label || 'Title'), textPx: 40, weight: 'bold' }, handles: [] }];
 }
 
-// a new deck: one page, with a title
-export function slideDeckNew({ title = 'Untitled deck', aspect = SLIDE_ASPECT_DEFAULT } = {}) {
+// a new project: one page, with a title
+export function slideProjectNew({ title = 'Untitled project', aspect = SLIDE_ASPECT_DEFAULT } = {}) {
 	const value = { version: 1, title, featureList: ['parametric-canvas'], slide: { formatVersion: SLIDE_FORMAT_VERSION, aspect, pageWidth: SLIDE_PAGE_WIDTH, numbering: { start: 1, format: '{page}' } }, sceneList: [] };
-	const info = slideDeckInfoGet(value);
+	const info = slideProjectInfoGet(value);
 	const { width, height } = info.pageSize;
 	value.sceneList.push({
 		path: '/title', label: 'Title', isTitleHidden: true, slide: { number: { isCounted: false } },
@@ -356,7 +373,7 @@ export function slideDeckNew({ title = 'Untitled deck', aspect = SLIDE_ASPECT_DE
 export function slideTemplateOfPage(value, pagePath, { label, description = '' } = {}) {
 	const page = slidePageGet(value, pagePath);
 	if (!page) return null;
-	const info = slideDeckInfoGet(value);
+	const info = slideProjectInfoGet(value);
 	const { number: _number, from: _from, pageId: _id, ...slide } = page.scene.slide ?? {};
 	return {
 		formatVersion: SLIDE_FORMAT_VERSION, label: String(label || page.label), description: String(description),
@@ -387,15 +404,15 @@ export function slideTemplateRead(template) {
 	return { code: 0, message: '', data: template };
 }
 
-// The scene of a page made from a template, for a deck of this shape: where the template has another shape
+// The scene of a page made from a template, for a project of this shape: where the template has another shape
 // or width, what it places is moved and sized in proportion (its words keep their sizes), and every box of
-// it takes the shape of the deck.
+// it takes the shape of the project.
 export function slidePageFromTemplate(template, info, { path, label, from = null } = {}) {
 	const ratioFrom = slideAspectRead(template.aspect ?? SLIDE_ASPECT_DEFAULT) ?? info.ratio;
 	const widthFrom = Number.isFinite(template.pageWidth) ? template.pageWidth : SLIDE_PAGE_WIDTH;
 	const scaleX = info.pageSize.width / widthFrom;
 	const scaleY = info.pageSize.height / (widthFrom / ratioFrom);
-	const nodeList = JSON.parse(JSON.stringify(template.scene.diagram.nodes)).map((node) => {
+	const nodeList = JSON.parse(JSON.stringify(template.scene.diagram.nodes)).map(slideNodeCurrent).map((node) => {
 		const isScaled = scaleX !== 1 || scaleY !== 1;
 		const position = node.position && node.position !== 'auto' && isScaled ? { x: round((Number(node.position.x) || 0) * scaleX), y: round((Number(node.position.y) || 0) * scaleY) } : node.position;
 		if (isBox(node)) {
@@ -419,10 +436,10 @@ export function slidePageFromTemplate(template, info, { path, label, from = null
 
 // ---------------------------------------------------------------- checks
 
-// What of a deck does not fit its own rules: [{ pagePath, nodeId?, kind, message }]. Nothing is repaired
+// What of a project does not fit its own rules: [{ pagePath, nodeId?, kind, message }]. Nothing is repaired
 // unasked: the editor says these where the page is, and offers to fix a box (slideBoxFitGet).
-export function slideDeckProblemListGet(value) {
-	const info = slideDeckInfoGet(value);
+export function slideProjectProblemListGet(value) {
+	const info = slideProjectInfoGet(value);
 	const problemList = [];
 	for (const page of slidePageListGet(value)) {
 		const stateList = slideStateListGet(page.scene);
@@ -442,17 +459,17 @@ export function slideDeckProblemListGet(value) {
 	return problemList;
 }
 
-// the size a box takes to have the shape of the deck: its width kept, its height made of it
+// the size a box takes to have the shape of the project: its width kept, its height made of it
 export function slideBoxFitGet(rect, ratio) {
 	return { width: round(rect.width), height: round(rect.width / ratio) };
 }
 
 // ---------------------------------------------------------------- an outline
 
-// A deck said in few words (the tree of the editor, the assistant): its sections, each with its pages,
+// A project said in few words (the tree of the editor, the assistant): its sections, each with its pages,
 // each page with its states, its animations and what stands on it.
 export function slideOutlineGet(value) {
-	const info = slideDeckInfoGet(value);
+	const info = slideProjectInfoGet(value);
 	const pageList = slidePageListGet(value);
 	return {
 		title: info.title, aspect: info.aspect, pageSize: info.pageSize, pageCount: pageList.length,

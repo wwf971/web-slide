@@ -20,4 +20,4 @@ requireList:
   - template: conversation
     backend: desk
     isRequired: false
-    note: "the assistant of the app (decks made and changed by talking)"
+    note: "the assistant of the app (projects made and changed by talking)"

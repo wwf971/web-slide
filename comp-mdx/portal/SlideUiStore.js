@@ -1,6 +1,6 @@
 import { makeAutoObservable } from 'mobx';
 
-// how the editor is laid out, remembered in this browser; a deck read has the same resource tree, as wide
+// how the editor is laid out, remembered in this browser; a project read has the same resource tree, as wide
 // (SlideViewer.jsx)
 export class SlideEditorUiStore {
 	treeWidth = 248;

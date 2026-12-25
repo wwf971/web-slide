@@ -16,7 +16,7 @@ const SlidePortalIcon = compIconDefine(createElement(Fragment, null,
 export const SlidePortalDefine = compDefine(SlidePortal, {
 	placementList: ['portal'],
 	expose: {
-		meta: { label: 'Slides: the portal', description: 'Decks of slides drawn with the card diagram framework: an editor with a resource tree and an edit panel, a play mode, page templates, an assistant, PDF and html export', isNotInDoc: true },
+		meta: { label: 'Slides: the portal', description: 'Slide projects drawn with the card diagram framework: an editor with a resource tree and an edit panel, a play mode, page templates, an assistant, PDF and html export', isNotInDoc: true },
 		icon: SlidePortalIcon,
 		portal: { deviceList: ['browser', 'desktop'], switcherPlace: 'none' },
 	},

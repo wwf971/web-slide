@@ -14,8 +14,8 @@ versionList:
     versionIdPrevList: []
     time: 20261220_05081699+09
     note: the example template title written again (example-write.mjs)
-    size: 2068
-    hash: 0a589abd1513a97d4604137fa7f503be7d19f08d
+    size: 2077
+    hash: 7703c983ab361682337946dd2bbaad372f569ee4
     isLocked: false
     dependencyList: []
 eventList:
@@ -24,4 +24,7 @@ eventList:
     versionId: w81urd9iqf0
   - eventType: updateInPlace
     time: 20261221_22345094+09
+    versionId: w81urd9iqf0
+  - eventType: updateInPlace
+    time: 20261226_02161172+09
     versionId: w81urd9iqf0

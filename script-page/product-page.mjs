@@ -12,18 +12,18 @@
 //                         (@aws_oa/_doc_page_service), asked as the person signed in, and that the page
 //                         relies on the service template "conversation": the assistant asks a model
 //                         through it and keeps its conversations there, for the account. not required:
-//                         the page opens, and the decks work, while the service is down
+//                         the page opens, and the projects work, while the service is down
 //   object Account        the auth provider of this deployment (the user pool)
 //   storage point cloud   the storage service of this deployment (@aws_oa/_doc_page_storage), reached
 //                         as the person signed in, in the space "slide" of their account, telling the
 //                         page of changes (isNotifyEnabled)
 //   the object Slides     the frontend object of the package, copied with its id: the object file, its
-//                         entry asset and the partition example ONLY (the example decks and the page
+//                         entry asset and the partition example ONLY (the example projects and the page
 //                         templates the app brings), and of those only what git would commit of the
 //                         checkout as it is (the files it tracks, and the new ones it does not ignore).
 //                         the partition playground, and anything git ignores, is never read
-//   partition real        of the object Slides ("My decks"): bound to the storage point, so it holds
-//                         nothing here; each account's own decks and page templates are kept at the
+//   partition real        of the object Slides ("My projects"): bound to the storage point, so it holds
+//                         nothing here; each account's own projects and page templates are kept at the
 //                         storage service
 //   documents             README.md (what this is), account.md
 //
@@ -31,7 +31,7 @@
 // (_doc_page_service: where the subsystem is; _0_auth_cognito: the auth provider; _doc_page_storage:
 // the storage service). The page is the same every time: the object Account is made with the id
 // the first run recorded in ../page-id.yaml (productPage), and the object of the package keeps the
-// id it has in the package, since every account's decks are filed at the storage service under it.
+// id it has in the package, since every account's projects are filed at the storage service under it.
 //
 //   cd {react-doc}/main/frontend
 //   node --import tsx --import ./src/lib/node-test-register.js {this folder}/product-page.mjs --out DIR --package-dir DIR --aws-oa DIR [--react-doc DIR]
@@ -52,7 +52,7 @@ const TITLE = 'Slide';
 const APP_KEY = 'slide';
 const PACKAGE_NAME = 'slide';
 const TYPE_ACCOUNT = 'aws-utils.auth-cognito';
-// the type of the object of the package: it provides the portal Slides, and holds the decks
+// the type of the object of the package: it provides the portal Slides, and holds the projects
 const TYPE_LIBRARY = 'slide.library';
 export const PORTAL_NAME = 'studio';
 const TEMPLATE_NAME = 'conversation';
@@ -60,7 +60,7 @@ const BACKEND_ID = 'cloud';
 const BACKEND_TYPE = 'remote-service.subsystem';
 const POINT_ID = 'cloud';
 const STORAGE_TYPE = 'aws-utils.remote';
-// the partition that is each account's own (type.yaml: "My decks")
+// the partition that is each account's own (type.yaml: "My projects")
 const PARTITION_OWN = 'real';
 // the partition whose items are files of the page: what everybody sees alike
 const PARTITION_SHARED = 'example';
@@ -178,13 +178,13 @@ async function main() {
 	const packageNameList = (isWhole) => [...new Set([...(isWhole ? [PACKAGE_NAME] : []), 'remote-service', 'aws-utils', ...(isWhole ? packageSay.dependNameList : [])])];
 	const entryWrite = (isWhole) => fs.writeFileSync(path.join(dirMeta, 'entry.yaml'), [
 		'# The doc page Slide (slide: product.yaml): the portal Slides of the package, for whoever signs in,',
-		'# with their own decks and the conversations of the assistant kept for their account. Made by',
+		'# with their own projects and the conversations of the assistant kept for their account. Made by',
 		'# script-page/product-page.mjs of slide.',
 		'docEntry:',
 		`  title: ${JSON.stringify(packageSay.title)}`,
 		...(packageSay.titleShort ? [`  titleShort: ${JSON.stringify(packageSay.titleShort)}`] : []),
 		`  homeDoc: ~${ALIAS}/README.md`,
-		'# slide: the object of the decks and the portal Slides; remote-service: the type of the service',
+		'# slide: the object of the projects and the portal Slides; remote-service: the type of the service',
 		'# backend the page names (service.yaml); aws-utils: the auth kind cognito and the storage type remote;',
 		'# the others: what slide itself needs (packageDependList of its doc-package.yaml)',
 		'packageList:',
@@ -224,7 +224,7 @@ async function main() {
 		'    label: Cloud',
 		`    config: { url: ${JSON.stringify(backend.subsystemUrl)} }`,
 		`    auth: { provider: ${JSON.stringify(providerRef)} }`,
-		'# not required: the decks and the editor work without it, so the page opens while the service is down',
+		'# not required: the projects and the editor work without it, so the page opens while the service is down',
 		'requireList:',
 		`  - template: ${TEMPLATE_NAME}`,
 		`    backend: ${BACKEND_ID}`,
@@ -234,11 +234,11 @@ async function main() {
 	].join('\n'));
 	const storageFileWrite = (providerRef) => fs.writeFileSync(path.join(dirMeta, 'asset-storage.yaml'), [
 		'# The storage points of this doc page (@react-doc/main/doc_page_impl_asset_storage.md#declaring-storage-points).',
-		`# The partition "${PARTITION_OWN}" (My decks) of the object Slides is bound to the point below: the decks and the`,
+		`# The partition "${PARTITION_OWN}" (My projects) of the object Slides is bound to the point below: the projects and the`,
 		'# page templates a person makes are kept at the storage service, for their account.',
 		'storagePointList:',
 		'  # the storage service of aws-utils, reached by the page as the person signed in, in the space of the',
-		`  # app (${APP_KEY}) of their account; it tells the page of changes, so a deck saved in another tab or on`,
+		`  # app (${APP_KEY}) of their account; it tells the page of changes, so a project saved in another tab or on`,
 		'  # another device shows at once',
 		`  - id: ${POINT_ID}`,
 		`    type: ${STORAGE_TYPE}`,
@@ -280,10 +280,10 @@ async function main() {
 	fs.writeFileSync(path.join(dirOut, 'README.md'), [
 		`# ${TITLE}`,
 		'',
-		'Decks of slides drawn on a canvas: every page a scene with a path, edited with a resource tree and an edit panel, played in the whole window, made with an assistant, taken away as a PDF or as one html file.',
+		'Slide projects drawn on a canvas: every page a scene with a path, edited with a resource tree and an edit panel, played in the whole window, made with an assistant, taken away as a PDF or as one html file.',
 		'',
-		'- **The example decks and the page templates the app brings** are files of this page, the same for everybody.',
-		`- **Your own decks and page templates** have a partition of their own, **My decks** of the object Slides, kept at the storage service of this site for your account (its space ${APP_KEY}): the same on every device you sign in on.`,
+		'- **The example projects and the page templates the app brings** are files of this page, the same for everybody.',
+		`- **Your own projects and page templates** have a partition of their own, **My projects** of the object Slides, kept at the storage service of this site for your account (its space ${APP_KEY}): the same on every device you sign in on.`,
 		'- **The assistant** asks a language model through the conversation service of this site, and its conversations are kept there for your account.',
 		'',
 		block(idAccount, 'session'),
@@ -292,14 +292,14 @@ async function main() {
 	fs.writeFileSync(path.join(dirOut, 'account.md'), [
 		'# Account',
 		'',
-		'Who is signed in, the password, the authenticator app. Your decks and the conversations of the assistant are kept for the account signed in, and for nobody else.',
+		'Who is signed in, the password, the authenticator app. Your projects and the conversations of the assistant are kept for the account signed in, and for nobody else.',
 		'',
 		block(idAccount, 'session'),
 		'',
 	].join('\n'));
 
 	// the page read once more, whole, as the development server reads it: nothing of its objects
-	// said to be wrong, every object found, and the partition of the account's decks bound to the point
+	// said to be wrong, every object found, and the partition of the account's projects bound to the point
 	const apiWhole = pageApiOpen(reactDoc, dirOut, dirReactDoc, { packageSearchDirList: [dirPackageSearch] });
 	try {
 		const docPageReadList = (await apiWhole.objectConfigGet()).docPageList;

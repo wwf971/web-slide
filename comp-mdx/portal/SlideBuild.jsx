@@ -3,11 +3,12 @@ import { observer } from 'mobx-react-lite';
 import { ArrowDown, ArrowRight, ArrowUp, Check, Download, LayoutGrid, List, Play, Save, GripVertical, ListOrdered, Plus, X } from 'lucide-react';
 import { Alert, Button, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, IconButton, TextField, TreeView, Typography } from '../slide-kit.js';
 import { SwitchSceneStill } from '../slide-external.js';
-import { SlideDeckContext } from '../kind/SlideContext.js';
+import { SlideProjectContext } from '../kind/SlideContext.js';
 import { slideSwitchRegistry } from '../kind/slide-registry.js';
 import { useSlideSceneStore } from '../view/slide-scene-store.js';
-import { buildEntryMove, inFolder } from '../deck/slide-build.js';
+import { buildEntryMove, inFolder } from '../project/slide-build.js';
 import { t } from '../i18n/slide-i18n.js';
+import { pageCountText } from './slide-count.js';
 
 export const ResourceDialog = observer(function ResourceDialog({ editor }) {
 	const { parent, kind } = editor.dialogParam;
@@ -117,7 +118,7 @@ export const SlideBuild = observer(function SlideBuild({ editor, ui, config }) {
 				</section>
 				<section>
 					<header>
-						<Typography variant="subtitle2">{t('Output order')} · {t('{count} pages', { count: output.sceneList.length })}</Typography>
+						<Typography variant="subtitle2">{t('Output order')} · {pageCountText(output.sceneList.length)}</Typography>
 						{deleted > 0 && <Button size="small" onClick={() => editor.buildEntriesSet(entries.filter((_, i) => rows[i].page))}>{t('Clear deleted')}</Button>}
 						<div className="slide-build-tools">
 							{icons && <input className="slide-size" type="range" aria-label={t('Thumbnail size')} title={t('Thumbnail size')} min="130" max="370" step="10" value={ui.buildSize} onChange={e => ui.buildSizeSet(Number(e.target.value))} />}
@@ -143,7 +144,7 @@ export const SlideBuild = observer(function SlideBuild({ editor, ui, config }) {
 	);
 });
 
-// The store of measured pages survives changes of order. Only the deck context
+// The store of measured pages survives changes of order. Only the project context
 // used for numbering and links follows the output, independent of the source.
 const BuildGrid = observer(function BuildGrid({ editor, ordered, move, remove, width, config }) {
 	const { store, message } = useSlideSceneStore(editor.value, editor.text);
@@ -199,16 +200,16 @@ const BuildGrid = observer(function BuildGrid({ editor, ordered, move, remove, w
 const BuildStill = observer(function BuildStill({ editor, path, store, config, width, height }) {
 	const root = useRef(null);
 	const [visible, setVisible] = useState(false);
-	const context = useMemo(() => ({ isOwnDeck: true, valueGet: () => editor.build?.output, pathGet: () => path }), [editor, path]);
+	const context = useMemo(() => ({ isOwnProject: true, valueGet: () => editor.build?.output, pathGet: () => path }), [editor, path]);
 	useEffect(() => {
 		const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '220px' });
 		observer.observe(root.current);
 		return () => observer.disconnect();
 	}, []);
 	return <span ref={root} className="slide-thumb-art" inert aria-hidden>
-		{visible && <SlideDeckContext.Provider value={context}>
+		{visible && <SlideProjectContext.Provider value={context}>
 			<SwitchSceneStill store={store} path={path} width={width} height={height} config={config} registry={slideSwitchRegistry} />
-		</SlideDeckContext.Provider>}
+		</SlideProjectContext.Provider>}
 	</span>;
 });
 

@@ -1,6 +1,6 @@
 ---
 title: slide as a product
-description: The portal Slides served to people who sign in, with what is theirs kept for their account (their decks and templates, the conversations of the assistant); the page of the product, its role and sign-up policy, its commands, its address
+description: The portal Slides served to people who sign in, with what is theirs kept for their account (their projects and templates, the conversations of the assistant); the page of the product, its role and sign-up policy, its commands, its address
 ---
 
 # slide as a product
@@ -11,12 +11,12 @@ The package is served two ways, and they differ in one thing: **whether there is
 | --- | --- | --- |
 | where | react-doc's development server (`launch-dev slide`) | a remote backend of react-doc (`product.yaml`, `launch-dev product slide …`) |
 | who | whoever opens the page; nobody signs in | people who sign in at its way in |
-| a person's decks and templates | files of the partition `real`, which git ignores | **for the account**, at the storage service |
+| a person's projects and templates | files of the partition `real`, which git ignores | **for the account**, at the storage service |
 | the conversations of the assistant | in the browser | **for the account**, at the conversation service |
 | the model of the assistant | asked from the page, with a key of the reader's own (or through the conversation service of this machine) | asked through the conversation service, with a key the account may use there |
-| the example decks and templates | files of the package, changeable | files of the page, the same for everybody, read |
+| the example projects and templates | files of the package, changeable | files of the page, the same for everybody, read |
 
-The code is the same. **The page says which it is by what it declares, and each part asks the page**: the library asks how the partition of the person's decks is kept ([what is kept](slide-portal.md#what-is-kept)), the assistant whether the page has the conversation service ([slide-assistant.md](slide-assistant.md)). Nothing in the package names a backend. Parent: [README.md](README.md).
+The code is the same. **The page says which it is by what it declares, and each part asks the page**: the library asks how the partition of the person's projects is kept ([what is kept](slide-portal.md#what-is-kept)), the assistant whether the page has the conversation service ([slide-assistant.md](slide-assistant.md)). Nothing in the package names a backend. Parent: [README.md](README.md).
 
 <!--renderComp=DiagramText-->
 ```text
@@ -25,11 +25,11 @@ the page of the product (script-page/product-page.mjs writes it)
 │ .doc-page/asset-storage.yaml                            │
 │   a storage point `cloud` (the storage service),        │
 │   space `slide`, its account: the auth provider         │
-│ item/real/partition.yaml                                │──► the library: decks
-│   the partition `real` (My decks) of the object         │    kept for the account
+│ item/real/partition.yaml                                │──► the library: projects
+│   the partition `real` (My projects) of the object         │    kept for the account
 │   Slides, kept at that point                            │
 │ item/example/                                           │──► the examples: read
-│   the example decks and templates: files           │    by everybody
+│   the example projects and templates: files           │    by everybody
 │ .doc-page/service.yaml                                  │──► the assistant: asked
 │   the service subsystem, the template conversation      │    through the service
 │ the object Account   the auth provider (the user pool)  │──► the bar: who is
@@ -39,7 +39,7 @@ the page of the product (script-page/product-page.mjs writes it)
 
 ## The key of the app
 
-One key names the package at every service: **`slide`** (`comp-mdx/slide-app.js`: `SLIDE_APP`). It is what the conversations of the assistant are filed under at the conversation service, the app a model is asked from (a key group limited to apps answers by it), and the space of the storage service the decks are kept in (`space` of the storage point). One key on purpose: what an account has under it is this app's, at every service, and nothing else of the account.
+One key names the package at every service: **`slide`** (`comp-mdx/slide-app.js`: `SLIDE_APP`). It is what the conversations of the assistant are filed under at the conversation service, the app a model is asked from (a key group limited to apps answers by it), and the space of the storage service the projects are kept in (`space` of the storage point). One key on purpose: what an account has under it is this app's, at every service, and nothing else of the account.
 
 ## The page
 
@@ -49,10 +49,10 @@ One key names the package at every service: **`slide`** (`comp-mdx/slide-app.js`
 | --- | --- |
 | the entry | the packages `slide`, `remote-service` and `aws-utils`, and those `slide` itself needs (`packageDependList` of its `doc-package.yaml`, read when the page is made); the address opens the portal Slides (`PortalDefault`) |
 | the object **Account** | the auth provider of the deployment (its user pool), of the type `aws-utils.auth-cognito`. Its id is kept across runs in `page-id.yaml`, since the session of a person signed in, the storage point and the service backend all name the provider by it |
-| the storage point `cloud` | the storage service of the deployment (`aws-utils.remote`), reached by the page as the person signed in, in the space `slide` of their account; it tells the page of changes, so a deck saved in another tab or on another device shows at once |
-| the object **Slides** | the object of the package, copied **with its id**: its object file, its entry asset and the partition `example` only, and of those only what git would commit of the checkout. Every account's decks are filed at the storage service under that id, so it stays the one the package has |
-| the partition `real` | bound to the storage point (`partition.yaml`): it holds nothing in the page; each account's own decks and templates are at the storage service |
-| `.doc-page/service.yaml` | one address of a backend, the backend service subsystem of the deployment, asked as the person signed in; the page relies on the template `conversation` there, **not required**: the page opens and the decks work while the service is down |
+| the storage point `cloud` | the storage service of the deployment (`aws-utils.remote`), reached by the page as the person signed in, in the space `slide` of their account; it tells the page of changes, so a project saved in another tab or on another device shows at once |
+| the object **Slides** | the object of the package, copied **with its id**: its object file, its entry asset and the partition `example` only, and of those only what git would commit of the checkout. Every account's projects are filed at the storage service under that id, so it stays the one the package has |
+| the partition `real` | bound to the storage point (`partition.yaml`): it holds nothing in the page; each account's own projects and templates are at the storage service |
+| `.doc-page/service.yaml` | one address of a backend, the backend service subsystem of the deployment, asked as the person signed in; the page relies on the template `conversation` there, **not required**: the page opens and the projects work while the service is down |
 | documents | `README.md` (what this is), `account.md` (who is signed in, the password, the authenticator) |
 
 The addresses of the backends come from the `config_gen.yaml` their ensure scripts wrote (the auth provider, the service subsystem, the storage service). The page made is read once more, whole, as the development server reads it, and the script fails when an object of it does not read or the partition `real` is not bound to its point.
@@ -67,9 +67,9 @@ The addresses of the backends come from the `config_gen.yaml` their ensure scrip
 | `account.isOffered` | whether the page has accounts at all |
 | `account.access` | `full`, `edit`, `read` or `none`: what the reader may do as the account they act as (`sessionAccessGet` of the page's auth layer); `full` on a page without accounts |
 
-- **Signed in**: *My decks* are the account's, the same on every device; Home says so.
+- **Signed in**: *My projects* are the account's, the same on every device; Home says so.
 - **Nobody signed in**: the examples are read and played; nothing of a person is kept, and the bar offers to sign in, saying what for.
-- **An access that only reads**: decks are opened and played, nothing is made or changed, and what makes things is out of use with the reason.
+- **An access that only reads**: projects are opened and played, nothing is made or changed, and what makes things is out of use with the reason.
 
 ## The role, the policy, the key group
 
@@ -78,7 +78,7 @@ What the deployment holds first, each made by its own script of the backend, non
 | | name | what for |
 | --- | --- | --- |
 | a role (a group of the user pool) | `product-slide` | who the product lets in |
-| a sign-up policy | `slide` | who may register at the way in *Join Slide*, and the roles a registration gives: `product-slide`, and `doc-storage`, by which the storage service keeps the decks |
+| a sign-up policy | `slide` | who may register at the way in *Join Slide*, and the roles a registration gives: `product-slide`, and `doc-storage`, by which the storage service keeps the projects |
 | a key group of the llm service | for the app `slide` | a model for the assistant without a key of one's own |
 
 The product has two ways in (`gateList` of `product.yaml`): **Join Slide** (register with an email) and **Slide** (sign in, the default).
@@ -114,7 +114,7 @@ python3 deploy_maintain.py call POST /address/create --user-id {operator} \
 
 The product is at **`https://slide.{domain}/`**.
 
-**Slide v17** went live on 2026-12-24 (+09) at **https://slide.mesospharo.link/**. The editor answers without freezing: a change draws only what it changed, a press during which the pointer moves a little still selects, and large pictures are held aside while a deck is edited ([slide-portal.md](slide-portal.md#what-a-change-draws), [slide-deck.md](slide-deck.md#pictures-held-aside)). v16 (2026-12-23) added picture popups in Play and offline HTML, visibility settings for exports, and a retry action for failed saves. The deployment uses the role, sign-up policy and key group above. The sign-in redirect preserves the requested deck or build target address. Local browser checks covered picture replacement, interrupted saves, retries, refresh, playback and both exports. The live site showed the sign-in page. Signed-in browser actions and the assistant with a real model remain untested on the live site.
+**Slide v17** went live on 2026-12-24 (+09) at **https://slide.mesospharo.link/**. The editor answers without freezing: a change draws only what it changed, a press during which the pointer moves a little still selects, and large pictures are held aside while a project is edited ([slide-portal.md](slide-portal.md#what-a-change-draws), [slide-project.md](slide-project.md#pictures-held-aside)). v16 (2026-12-23) added picture popups in Play and offline HTML, visibility settings for exports, and a retry action for failed saves. The deployment uses the role, sign-up policy and key group above. The sign-in redirect preserves the requested project or build target address. Local browser checks covered picture replacement, interrupted saves, retries, refresh, playback and both exports. The live site showed the sign-in page. Signed-in browser actions and the assistant with a real model remain untested on the live site.
 
 ## Files
 
@@ -131,11 +131,11 @@ script-page/page-script-util.mjs  what the scripts share: the routes of the deve
                                 server run in node over the files of one doc page
 comp-mdx/slide-app.js           the key of the app
 comp-mdx/portal/slide-account.js      the account the reader acts as, what they may do
-comp-mdx/portal/SlideLibraryStore.js  the decks of the person: files, a browser, an account
+comp-mdx/portal/SlideLibraryStore.js  the projects of the person: files, a browser, an account
 ```
 
 ## Not here
 
 - **A link of an account** (the app handed to somebody else without their signing in, to read or to work) is the backend's and is not offered in the bar of the portal.
 - **The account control and the pages of the way in** are react-doc's and have one language.
-- **Decks kept in a browser** are not taken over when the same person signs in at the product.
+- **Projects kept in a browser** are not taken over when the same person signs in at the product.

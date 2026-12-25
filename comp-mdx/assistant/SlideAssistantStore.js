@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { makeAutoObservable, reaction } from 'mobx';
-import { slideSegmentOf, slideStateListGet } from '../deck/slide-deck.js';
+import { slideSegmentOf, slideStateListGet } from '../project/slide-project.js';
 import { slideLanguage } from '../i18n/slide-i18n.js';
 import { slideSwitchRegistry } from '../kind/slide-registry.js';
 import { SLIDE_APP } from '../slide-app.js';
@@ -48,11 +48,11 @@ import { SLIDE_ASSISTANT_RESUME_HINT, SLIDE_ASSISTANT_SYSTEM_TEXT, slideAssistan
 // the panel of the assistant has its words in its languages itself: it is told which one the app shows
 aiLanguageSet(() => slideLanguage.code);
 
-// how many times the model may be asked in one turn: a deck of several pages, each made, looked at and mended
+// how many times the model may be asked in one turn: a project of several pages, each made, looked at and mended
 const STEP_MAX = 80;
 const TEMPLATE_CONVERSATION = 'conversation';
 export const SLIDE_ASSISTANT_STORAGE_KEY = 'slide.assistant';
-const CONFIRM_LABEL_BY_KIND = { delete: 'Deleting a deck, a page or a section', create: 'Making a new deck or a template', edit: 'Changing the open deck' };
+const CONFIRM_LABEL_BY_KIND = { delete: 'Deleting a project, a page or a section', create: 'Making a new project or a template', edit: 'Changing the open project' };
 
 // whether the page reaches a conversation service: it declares the requirement, on a backend whose type
 // it has (a page served without the package that brings the type reaches none)
@@ -67,7 +67,7 @@ function servedIs(serviceStore) {
 export class SlideAssistantStore {
 	// where the person is, as the portal last drew it (the address is the portal's, not a store's): what
 	// the panel follows to say whether a page is on a canvas
-	hereShown = { place: 'home', deckId: '', path: '' };
+	hereShown = { place: 'home', projectId: '', path: '' };
 	disposeList = [];
 
 	constructor({ host, storageKey = SLIDE_ASSISTANT_STORAGE_KEY, confirmModeByKind, serviceStore, accessGet, resolveGet } = {}) {
@@ -120,8 +120,8 @@ export class SlideAssistantStore {
 	}
 
 	hereSet(here) {
-		const next = { place: here?.place ?? 'home', deckId: here?.deckId ?? '', path: here?.path ?? '' };
-		if (next.place !== this.hereShown.place || next.deckId !== this.hereShown.deckId || next.path !== this.hereShown.path) this.hereShown = next;
+		const next = { place: here?.place ?? 'home', projectId: here?.projectId ?? '', path: here?.path ?? '' };
+		if (next.place !== this.hereShown.place || next.projectId !== this.hereShown.projectId || next.path !== this.hereShown.path) this.hereShown = next;
 	}
 
 	// the conversation open: a session of the harness on its log (null until a model can be asked)
@@ -175,11 +175,11 @@ export class SlideAssistantStore {
 
 	// ---------- a picture of the page, put into the message of the person ----------
 
-	// the editor of the deck open in the editor, with the page on its canvas; null when none is
+	// the editor of the project open in the editor, with the page on its canvas; null when none is
 	get editorShown() {
 		const here = this.hereShown;
-		if (here.place !== 'deck' || !here.deckId || this.host.deckChangeReasonGet(here.deckId) !== '') return null;
-		const editor = this.host.editorGet(here.deckId);
+		if (here.place !== 'project' || !here.projectId || this.host.projectChangeReasonGet(here.projectId) !== '') return null;
+		const editor = this.host.editorGet(here.projectId);
 		return editor?.isReadable && editor.page ? editor : null;
 	}
 
@@ -198,7 +198,7 @@ export class SlideAssistantStore {
 		try {
 			await this.host.canvasWait();
 			const shot = await slideAssistantShotTake({ boxId: box.id, pageSize: { width: box.rect.width, height: box.rect.height } });
-			const note = `A picture the person took of the editor: the page "${page.label}" (${page.path}) of the deck "${editor.info.title || 'Untitled deck'}" (id ${editor.deckId}) as it is drawn now${shot.isWhole ? ', the whole page' : ', the part of the page in view'}. Its page is ${box.rect.width} × ${box.rect.height} px; the picture is ${shot.width} × ${shot.height}. What stands on it, with ids and places: pageRead.`;
+			const note = `A picture the person took of the editor: the page "${page.label}" (${page.path}) of the project "${editor.info.title || 'Untitled project'}" (id ${editor.projectId}) as it is drawn now${shot.isWhole ? ', the whole page' : ', the part of the page in view'}. Its page is ${box.rect.width} × ${box.rect.height} px; the picture is ${shot.width} × ${shot.height}. What stands on it, with ids and places: pageRead.`;
 			return this.box.assetTake(domShotFileGet(shot.url, `${slideSegmentOf(page.label, 'page')}.png`), 'over', { note });
 		} catch (error) {
 			return { code: -1, message: String(error?.message ?? error) };

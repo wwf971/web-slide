@@ -1,7 +1,7 @@
 import { observer } from 'mobx-react-lite';
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import { Button, Checkbox, FormControlLabel, IconButton, NumberField, SelectField, Stack, TextField, Typography } from '../slide-kit.js';
-import { CITATIONS, citationBlank, citationRow, citationStart, citationUrl } from '../deck/slide-citation.js';
+import { CITATIONS, citationBlank, citationRow, citationStart, citationUrl } from '../project/slide-citation.js';
 import { t } from '../i18n/slide-i18n.js';
 
 const opts = obj => Object.entries(obj).map(([value, label]) => ({ value, label }));

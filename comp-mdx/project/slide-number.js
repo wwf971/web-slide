@@ -1,6 +1,6 @@
-import { slideDeckInfoGet, slidePageListGet, slidePathNormalize, slidePlaceRead, slideSectionListGet, slideStateListGet } from './slide-deck.js';
+import { slideProjectInfoGet, slidePageListGet, slidePathNormalize, slidePlaceRead, slideSectionListGet, slideStateListGet } from './slide-project.js';
 
-// The number of a page, as words (doc/slide-deck.md#page-numbers). Pure.
+// The number of a page, as words (doc/slide-project.md#page-numbers). Pure.
 //
 // A FORMAT is a text with values in braces, each maybe with how it is written:
 //   {page}            the number of the page among the pages counted ('' on a page not counted)
@@ -9,16 +9,16 @@ import { slideDeckInfoGet, slidePageListGet, slidePathNormalize, slidePlaceRead,
 //   {section}         the number of its section, from 1          {sectionCount}
 //   {sectionLabel}    the words of its section
 //   {pageInSection}   its number among the counted pages of its section     {pageInSectionCount}
-//   {pageLabel}       the words of the page                      {title}  the title of the deck
+//   {pageLabel}       the words of the page                      {title}  the title of the project
 //   {state}           the words of the state shown ('' for the page itself)
 //   {page:02}  two digits     {page:roman} iv   {page:ROMAN} IV   {page:alpha} d   {page:ALPHA} D
 //
 // WHICH FORMAT a page number is written in, first to last:
 //   1  the page's own words (slide.number.text of the page): fixed, whatever the format
 //   2  the format of whoever asks (a page number card with a format of its own)
-//   3  the first rule of the deck that fits the page (slide.numbering.ruleList: { section?, isCounted?, format })
-//   4  the format of the deck (slide.numbering.format), else {page}
-// So the logic of a deck's numbers is data of the deck: an appendix numbered A-1, A-2 is one rule.
+//   3  the first rule of the project that fits the page (slide.numbering.ruleList: { section?, isCounted?, format })
+//   4  the format of the project (slide.numbering.format), else {page}
+// So the logic of a project's numbers is data of the project: an appendix numbered A-1, A-2 is one rule.
 
 export const SLIDE_NUMBER_FORMAT_DEFAULT = '{page}';
 export const SLIDE_NUMBER_FORMAT_LIST = [
@@ -66,7 +66,7 @@ export function slideNumberFormatFill(format, valueByToken) {
 	return String(format ?? '').replace(/\{([a-zA-Z]+)(?::([a-zA-Z0-9]+))?\}/g, (whole, token, how) => (Object.prototype.hasOwnProperty.call(valueByToken, token) ? valueWrite(valueByToken[token], how) : whole));
 }
 
-// what a format may say of a page: its values by token, for a path of the deck (a page, or a state of one)
+// what a format may say of a page: its values by token, for a path of the project (a page, or a state of one)
 export function slideNumberValueGet(value, pathCurrent) {
 	const place = slidePlaceRead(value, pathCurrent);
 	const page = place.page;
@@ -86,12 +86,12 @@ export function slideNumberValueGet(value, pathCurrent) {
 		pageInSection: page.numberInSection,
 		pageInSectionCount: pageList.filter(one => one.sectionPath === page.sectionPath && one.isCounted).length,
 		pageLabel: page.label,
-		title: slideDeckInfoGet(value).title,
+		title: slideProjectInfoGet(value).title,
 		state: state?.label ?? '',
 	};
 }
 
-// the rule of the deck that fits a page, if one does
+// the rule of the project that fits a page, if one does
 function ruleOf(numbering, page) {
 	for (const rule of Array.isArray(numbering.ruleList) ? numbering.ruleList : []) {
 		if (!rule || typeof rule.format !== 'string') continue;
@@ -105,13 +105,13 @@ function ruleOf(numbering, page) {
 	return null;
 }
 
-// the number of a page as words. formatOwn: the format of whoever asks ('' or absent: the deck's)
+// the number of a page as words. formatOwn: the format of whoever asks ('' or absent: the project's)
 export function slideNumberTextGet(value, pathCurrent, formatOwn = '') {
 	const place = slidePlaceRead(value, pathCurrent);
 	if (!place.page) return '';
 	if (place.page.text) return place.page.text;
-	const numbering = slideDeckInfoGet(value).numbering;
-	// a page not counted has no number to say, unless a rule of the deck is about such pages
+	const numbering = slideProjectInfoGet(value).numbering;
+	// a page not counted has no number to say, unless a rule of the project is about such pages
 	if (!place.page.isCounted && ruleOf(numbering, place.page)?.isCounted !== false) return '';
 	const format = formatOwn || ruleOf(numbering, place.page)?.format || (typeof numbering.format === 'string' && numbering.format ? numbering.format : SLIDE_NUMBER_FORMAT_DEFAULT);
 	return slideNumberFormatFill(format, slideNumberValueGet(value, pathCurrent) ?? {}).trim();

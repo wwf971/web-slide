@@ -2,9 +2,9 @@
 // (doc/slide-assistant.md#asking-first): the kinds of things, and the mode of each, which the page that
 // shows the app decides (the parameter assistant of its portal). Pure.
 //
-//   kinds   delete   a deck of the person removed; a page or a section of the open deck taken away
-//           create   a deck made; a page kept as a template
-//           edit     the open deck changed (one step, which undo takes back)
+//   kinds   delete   a project of the person removed; a page or a section of the open project taken away
+//           create   a project made; a page kept as a template
+//           edit     the open project changed (one step, which undo takes back)
 //   modes   enforced   asked about always: the person cannot switch it off
 //           asked      asked about, unless the person switches it off in the panel
 //           free       done without asking, unless the person switches the asking on

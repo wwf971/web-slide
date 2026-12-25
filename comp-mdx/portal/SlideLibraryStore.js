@@ -1,16 +1,16 @@
 import { comparer, makeAutoObservable, reaction, runInAction, when } from 'mobx';
 import { parse as yamlParse, stringify as yamlStringify } from 'yaml';
-import { SLIDE_KIND_DECK, SLIDE_KIND_TEMPLATE, SLIDE_PARTITION_EXAMPLE, SLIDE_PARTITION_OWN } from '../slide-app.js';
-import { templateFolder, templateScenesBuild } from '../deck/slide-template.js';
-import { slideDeckInfoGet, slideDeckNew, slidePageListGet, slideTemplateRead } from '../deck/slide-deck.js';
-import { slidePictureTextRestore } from '../deck/slide-picture-hold.js';
+import { SLIDE_KIND_PROJECT, SLIDE_KIND_TEMPLATE, SLIDE_PARTITION_EXAMPLE, SLIDE_PARTITION_OWN } from '../slide-app.js';
+import { templateFolder, templateScenesBuild } from '../project/slide-template.js';
+import { slideProjectInfoGet, slideProjectNew, slidePageListGet, slideTemplateRead } from '../project/slide-project.js';
+import { slidePictureTextRestore } from '../project/slide-picture-hold.js';
 import { SLIDE_REASON } from './slide-reason.js';
 
-// The decks and the page templates there are (doc/slide-portal.md#what-is-kept): those the package brings
+// The projects and the page templates there are (doc/slide-portal.md#what-is-kept): those the package brings
 // (the partition example of the object providing the portal: read, and copied to start from), and those of
 // the person (theirs to change).
 //
-//   deck       { id, text (the deck, yaml), isOwn, timeCreated, timeChanged }
+//   project       { id, text (the project, yaml), isOwn, timeCreated, timeChanged }
 //   template   { id, text (a page template, yaml), isOwn, ... }
 //
 // WHERE A PERSON'S OWN ARE KEPT (place) is the page's, never the person's choice:
@@ -19,8 +19,8 @@ import { SLIDE_REASON } from './slide-reason.js';
 //             it reaches itself (the product), for the account signed in, on every device
 //   browser   in this browser only (its local storage): a page with nothing to write to (a static site)
 //
-// What is written is written one thing after another for each deck (keepRun), and what fails is said
-// (keepProblem), the deck staying as it is here.
+// What is written is written one thing after another for each project (keepRun), and what fails is said
+// (keepProblem), the project staying as it is here.
 
 const STORAGE_KEY = 'slide.library';
 const DRIVER_PLACE_PAGE = 'page';
@@ -48,8 +48,8 @@ export const slideTextBuild = value => yamlStringify(value, { aliasDuplicateObje
 
 // Compare the actual image sources, independent of YAML wrapping and node order.
 // Only saves introducing new pictures need an explicit recovery version.
-function picturesOf(deck) {
-	return (deck?.sceneList ?? []).flatMap(scene => (scene.diagram?.nodes ?? [])
+function picturesOf(project) {
+	return (project?.sceneList ?? []).flatMap(scene => (scene.diagram?.nodes ?? [])
 		.filter(node => node.renderer?.type === 'card-image')
 		.map(node => node.data?.src).filter(Boolean));
 }
@@ -61,12 +61,12 @@ async function confirmWrite(service, id, text, result) {
 	const head = () => service.assetTextGet(id);
 	if (head().status === 'loading') {
 		try { await when(() => head().status !== 'loading', { timeout: 30000 }); }
-		catch { return { code: -1, message: 'Timed out checking the saved deck.' }; }
+		catch { return { code: -1, message: 'Timed out checking the saved project.' }; }
 	}
 	const read = head();
 	const version = result.data?.versionId;
 	if (read.status !== 'done' || read.text !== text || (version && read.versionId && version !== read.versionId)) {
-		return { code: -1, message: read.message || 'The saved deck does not match the editor.' };
+		return { code: -1, message: read.message || 'The saved project does not match the editor.' };
 	}
 	return result;
 }
@@ -75,9 +75,9 @@ function storageRead() {
 	try {
 		const stored = JSON.parse(globalThis.localStorage?.getItem(STORAGE_KEY) ?? 'null');
 		const listOf = list => (Array.isArray(list) ? list : []).filter(one => typeof one?.id === 'string' && typeof one.text === 'string').map(one => ({ id: one.id, text: one.text, isOwn: true, timeCreated: Number(one.timeCreated) || Date.now(), timeChanged: Number(one.timeChanged) || Date.now() }));
-		return { deckList: listOf(stored?.deckList), templateList: listOf(stored?.templateList), isAvailable: Boolean(globalThis.localStorage) };
+		return { projectList: listOf(stored?.projectList ?? stored?.deckList), templateList: listOf(stored?.templateList), isAvailable: Boolean(globalThis.localStorage) };
 	} catch {
-		return { deckList: [], templateList: [], isAvailable: false };
+		return { projectList: [], templateList: [], isAvailable: false };
 	}
 }
 
@@ -95,15 +95,15 @@ export function slideLabelFree(label, labelList) {
 
 export class SlideLibraryStore {
 	place = '';
-	deckList = [];
+	projectList = [];
 	templateList = [];
 	isLoading = false;
 	isStorageAvailable = true;
-	// { id, message }: what was not kept, said where the deck is
+	// { id, message }: what was not kept, said where the project is
 	keepProblem = null;
-	// Remember failures per deck. Saving a different deck or renaming a
+	// Remember failures per project. Saving a different project or renaming a
 	// resource must never clear a failed picture write.
-	deckFailures = new Map();
+	projectFailures = new Map();
 
 	// service: the api of the object providing the portal (config.objectFrontend); accessGet: () -> full |
 	// edit | read | none, what the reader may do as the account they act as
@@ -158,11 +158,11 @@ export class SlideLibraryStore {
 		if (!place || place === this.place) return;
 		this.place = place;
 		this.keepProblem = null;
-		this.deckFailures.clear();
+		this.projectFailures.clear();
 		if (place === LIBRARY_PLACE_BROWSER) {
 			const stored = storageRead();
 			this.isStorageAvailable = stored.isAvailable;
-			this.ownTake(stored.deckList, stored.templateList);
+			this.ownTake(stored.projectList, stored.templateList);
 		}
 		this.isLoading = true;
 		this.disposeList.push(reaction(() => this.objectAssetListGet(), list => this.objectTake(list), { fireImmediately: true, equals: comparer.structural }));
@@ -170,13 +170,13 @@ export class SlideLibraryStore {
 
 	// ------------------------------------------------------------ read
 
-	// what the object holds now: the decks and templates of the two partitions read here, each with its
+	// what the object holds now: the projects and templates of the two partitions read here, each with its
 	// text as far as it is read. In the browser place only what the package brings is read from it
 	objectAssetListGet() {
 		const service = this.service;
 		if (!service) return [];
 		const partitionList = this.isObject ? [SLIDE_PARTITION_EXAMPLE, SLIDE_PARTITION_OWN] : [SLIDE_PARTITION_EXAMPLE];
-		return [SLIDE_KIND_DECK, SLIDE_KIND_TEMPLATE].flatMap(kind => (service.assetList(kind) ?? [])
+		return [SLIDE_KIND_PROJECT, SLIDE_KIND_TEMPLATE].flatMap(kind => (service.assetList(kind) ?? [])
 			.filter(asset => asset.status !== 'deleted' && partitionList.includes(asset.partition))
 			.map((asset) => {
 				const read = service.assetTextGet(asset.key);
@@ -194,7 +194,7 @@ export class SlideLibraryStore {
 				const asset = assetById.get(one.id);
 				if (!asset) { if (this.makingIdSet.has(one.id)) list.push(one); continue; }
 				assetById.delete(one.id);
-				const isWritingHere = (this.writingCountById.get(one.id) ?? 0) > 0 || this.deckFailures.has(one.id);
+				const isWritingHere = (this.writingCountById.get(one.id) ?? 0) > 0 || this.projectFailures.has(one.id);
 				// written elsewhere (another page of the account): taken in, unless it is being written here
 				if (asset.status === 'done' && !isWritingHere && asset.text !== one.text) { one.text = asset.text; one.timeChanged = asset.timeChanged || one.timeChanged; }
 				list.push(one);
@@ -203,32 +203,32 @@ export class SlideLibraryStore {
 				.map(asset => ({ id: asset.id, text: asset.text, isOwn: asset.isOwn, timeCreated: asset.timeCreated || 0, timeChanged: asset.timeChanged || 0 }));
 			return [...list, ...addList];
 		};
-		this.deckList = takeOf(SLIDE_KIND_DECK, this.deckList);
+		this.projectList = takeOf(SLIDE_KIND_PROJECT, this.projectList);
 		this.templateList = takeOf(SLIDE_KIND_TEMPLATE, this.templateList);
 		this.isLoading = assetList.some(asset => asset.status === 'loading');
 	}
 
-	ownTake(deckList, templateList) {
-		this.deckList = [...this.deckList.filter(deck => !deck.isOwn), ...deckList];
+	ownTake(projectList, templateList) {
+		this.projectList = [...this.projectList.filter(project => !project.isOwn), ...projectList];
 		this.templateList = [...this.templateList.filter(template => !template.isOwn), ...templateList];
 	}
 
-	// the decks of the person, the latest changed first; what the package brings, in its order
-	get deckOwnList() { return this.deckList.filter(deck => deck.isOwn).slice().sort((a, b) => b.timeChanged - a.timeChanged); }
-	get deckExampleList() { return this.deckList.filter(deck => !deck.isOwn); }
+	// the projects of the person, the latest changed first; what the package brings, in its order
+	get projectOwnList() { return this.projectList.filter(project => project.isOwn).slice().sort((a, b) => b.timeChanged - a.timeChanged); }
+	get projectExampleList() { return this.projectList.filter(project => !project.isOwn); }
 	get templateOwnList() { return this.templateList.filter(template => template.isOwn); }
 	get templateExampleList() { return this.templateList.filter(template => !template.isOwn); }
 
-	deckGet(id) { return this.deckList.find(deck => deck.id === id) ?? null; }
+	projectGet(id) { return this.projectList.find(project => project.id === id) ?? null; }
 	templateGet(id) { return this.templateList.find(template => template.id === id) ?? null; }
 
-	// what a deck is called, and how many pages it has: read from its text
-	deckSummaryGet(id) {
-		const deck = this.deckGet(id);
-		const read = deck ? slideTextParse(deck.text) : { code: -1 };
+	// what a project is called, and how many pages it has: read from its text
+	projectSummaryGet(id) {
+		const project = this.projectGet(id);
+		const read = project ? slideTextParse(project.text) : { code: -1 };
 		if (read.code !== 0) return { title: id, pageCount: 0, aspect: '' };
-		const info = slideDeckInfoGet(read.data);
-		return { title: info.title || 'Untitled deck', pageCount: slidePageListGet(read.data).length, aspect: info.aspect };
+		const info = slideProjectInfoGet(read.data);
+		return { title: info.title || 'Untitled project', pageCount: slidePageListGet(read.data).length, aspect: info.aspect };
 	}
 
 	templateDataGet(id) {
@@ -245,7 +245,7 @@ export class SlideLibraryStore {
 	// ------------------------------------------------------------ written
 
 	// one thing kept for an id, after what was asked for it before
-	keepRun(id, run, { isMaking = false, isDeckSave = false } = {}) {
+	keepRun(id, run, { isMaking = false, isProjectSave = false } = {}) {
 		if (isMaking) this.makingIdSet.add(id);
 		this.writingCountById.set(id, (this.writingCountById.get(id) ?? 0) + 1);
 		const step = async () => {
@@ -257,9 +257,9 @@ export class SlideLibraryStore {
 			}
 			runInAction(() => {
 				if (isMaking) this.makingIdSet.delete(id);
-				if (isDeckSave) {
-					if (result?.code === 0) this.deckFailures.delete(id);
-					else this.deckFailures.set(id, result?.message || 'The deck was not saved.');
+				if (isProjectSave) {
+					if (result?.code === 0) this.projectFailures.delete(id);
+					else this.projectFailures.set(id, result?.message || 'The project was not saved.');
 				}
 				this.writingCountById.set(id, Math.max(0, (this.writingCountById.get(id) ?? 1) - 1));
 				if (result?.code === 0) { if (this.keepProblem?.id === id) this.keepProblem = null; } else this.keepProblem = { id, message: result?.message || 'it was not kept' };
@@ -274,26 +274,26 @@ export class SlideLibraryStore {
 	persist(changedId) {
 		if (this.isObject) return true;
 		// setItem is atomic. Never overwrite the browser's last good library
-		// with a filtered list missing the deck that just grew.
+		// with a filtered list missing the project that just grew.
 		const keepOf = list => list.filter(one => one.isOwn).map(({ id, text, timeCreated, timeChanged }) => ({ id, text, timeCreated, timeChanged }));
 		try {
-			globalThis.localStorage.setItem(STORAGE_KEY, JSON.stringify({ deckList: keepOf(this.deckList), templateList: keepOf(this.templateList) }));
+			globalThis.localStorage.setItem(STORAGE_KEY, JSON.stringify({ projectList: keepOf(this.projectList), templateList: keepOf(this.templateList) }));
 			this.isStorageAvailable = true;
-			this.deckFailures.clear();
+			this.projectFailures.clear();
 			this.keepProblem = null;
 			return true;
 		} catch (error) {
 			this.isStorageAvailable = false;
 			if (changedId) {
 				this.keepProblem = { id: changedId, message: String(error.message || error) };
-				if (this.deckGet(changedId)) this.deckFailures.set(changedId, this.keepProblem.message);
+				if (this.projectGet(changedId)) this.projectFailures.set(changedId, this.keepProblem.message);
 			}
 			return false;
 		}
 	}
 
-	// The text of a deck or a template as it is kept: its pictures written back (deck/slide-picture-hold.js:
-	// an editor works on a deck whose large pictures are held aside). EVERY text the library takes passes
+	// The text of a project or a template as it is kept: its pictures written back (project/slide-picture-hold.js:
+	// an editor works on a project whose large pictures are held aside). EVERY text the library takes passes
 	// here, so nothing kept names a held picture, whoever hands the text over. -> { text } or { message }
 	// (a picture held nowhere: the text is not kept without it)
 	textKeptOf(text) {
@@ -307,7 +307,7 @@ export class SlideLibraryStore {
 		const { text } = kept;
 		const id = idNew();
 		const item = { id, text, isOwn: true, timeCreated: Date.now(), timeChanged: Date.now() };
-		if (kind === SLIDE_KIND_DECK) this.deckList.push(item); else this.templateList.push(item);
+		if (kind === SLIDE_KIND_PROJECT) this.projectList.push(item); else this.templateList.push(item);
 		this.persist(id);
 		if (this.isObject) {
 			void this.keepRun(id, service => service.assetCreate({
@@ -317,60 +317,60 @@ export class SlideLibraryStore {
 		return id;
 	}
 
-	// a new deck of the person: blank, a copy of a deck (fromId) or of a text (fromText: an example as the app
+	// a new project of the person: blank, a copy of a project (fromId) or of a text (fromText: an example as the app
 	// brings it), its title said anew, or one page made from a page template ({ id, name, data }).
 	// -> its id ('' when none is made)
-	deckCreate({ title = '', aspect, fromId = '', fromText = '', template = null } = {}) {
-		const titleList = this.deckOwnList.map(deck => this.deckSummaryGet(deck.id).title);
+	projectCreate({ title = '', aspect, fromId = '', fromText = '', template = null } = {}) {
+		const titleList = this.projectOwnList.map(project => this.projectSummaryGet(project.id).title);
 		let value;
 		if (fromId || fromText) {
-			const read = slideTextParse(fromId ? this.deckGet(fromId)?.text ?? '' : fromText);
+			const read = slideTextParse(fromId ? this.projectGet(fromId)?.text ?? '' : fromText);
 			if (read.code !== 0) return '';
-			value = { ...read.data, title: slideLabelFree(title || slideDeckInfoGet(read.data).title || 'Untitled deck', titleList) };
+			value = { ...read.data, title: slideLabelFree(title || slideProjectInfoGet(read.data).title || 'Untitled project', titleList) };
 		} else if (template) {
-			value = slideDeckNew({ title: slideLabelFree(title || 'Untitled deck', titleList), aspect: template.data.aspect });
-			value.sceneList = templateScenesBuild(template, slideDeckInfoGet(value), '', [], { objectsPage: true });
-		} else value = slideDeckNew({ title: slideLabelFree(title || 'Untitled deck', titleList), aspect });
-		return this.itemAdd(SLIDE_KIND_DECK, slideTextBuild(value), value.title);
+			value = slideProjectNew({ title: slideLabelFree(title || 'Untitled project', titleList), aspect: template.data.aspect });
+			value.sceneList = templateScenesBuild(template, slideProjectInfoGet(value), '', [], { objectsPage: true });
+		} else value = slideProjectNew({ title: slideLabelFree(title || 'Untitled project', titleList), aspect });
+		return this.itemAdd(SLIDE_KIND_PROJECT, slideTextBuild(value), value.title);
 	}
 
-	// a deck given whole (a file taken in, the assistant's): { code, message, data: { id } }
-	deckCreateFromText(text) {
+	// a project given whole (a file taken in, the assistant's): { code, message, data: { id } }
+	projectCreateFromText(text) {
 		const read = slideTextParse(text);
-		if (read.code !== 0) return { code: -1, message: `The deck does not read: ${read.message}` };
-		if (!Array.isArray(read.data.sceneList) || read.data.version !== 1) return { code: -1, message: 'A deck is a document of scenes: version: 1 and a sceneList.' };
-		const id = this.itemAdd(SLIDE_KIND_DECK, text, String(read.data.title ?? ''));
+		if (read.code !== 0) return { code: -1, message: `The project does not read: ${read.message}` };
+		if (!Array.isArray(read.data.sceneList) || read.data.version !== 1) return { code: -1, message: 'A project is a document of scenes: version: 1 and a sceneList.' };
+		const id = this.itemAdd(SLIDE_KIND_PROJECT, text, String(read.data.title ?? ''));
 		return id ? { code: 0, message: '', data: { id } } : { code: -1, message: this.readOnlyReason || 'Nothing is made here.' };
 	}
 
-	// why a deck is not changed here ('' when it is): a deck of the person where what is theirs is kept; a deck
+	// why a project is not changed here ('' when it is): a project of the person where what is theirs is kept; a project
 	// the app brings only where the page writes its own files (the package served alone, to work on its examples)
-	deckChangeReasonGet(id) {
-		const deck = this.deckGet(id);
-		if (!deck) return 'There is no such deck.';
-		if (deck.isOwn) return this.isReadOnly ? this.readOnlyReason : '';
+	projectChangeReasonGet(id) {
+		const project = this.projectGet(id);
+		if (!project) return 'There is no such project.';
+		if (project.isOwn) return this.isReadOnly ? this.readOnlyReason : '';
 		if (this.service?.isWritable && !this.service.partitionWriteUnavailableReasonGet?.(SLIDE_PARTITION_EXAMPLE)) return '';
-		return SLIDE_REASON.deckOfApp;
+		return SLIDE_REASON.projectOfApp;
 	}
 
-	deckSave(id, textGiven) {
-		const deck = this.deckGet(id);
-		if (!deck || this.deckChangeReasonGet(id)) return false;
+	projectSave(id, textGiven) {
+		const project = this.projectGet(id);
+		if (!project || this.projectChangeReasonGet(id)) return false;
 		const kept = this.textKeptOf(textGiven);
-		if (kept.text === undefined) { this.deckFailures.set(id, kept.message); return false; }
+		if (kept.text === undefined) { this.projectFailures.set(id, kept.message); return false; }
 		const { text } = kept;
 		// A failed remote write leaves the local copy available for a retry.
-		const retry = this.deckFailures.has(id) || this.keepProblem?.id === id;
-		if (deck.text === text && !retry) return true;
-		deck.text = text;
-		deck.timeChanged = Date.now();
-		if (this.isObject || !deck.isOwn) {
+		const retry = this.projectFailures.has(id) || this.keepProblem?.id === id;
+		if (project.text === text && !retry) return true;
+		project.text = text;
+		project.timeChanged = Date.now();
+		if (this.isObject || !project.isOwn) {
 			void this.keepRun(id, async service => {
 				const previous = service.assetTextGet(id);
 				const before = slideTextParse(previous.text).data;
 				const after = slideTextParse(text).data;
 				const known = new Set(picturesOf(before));
-				const versioned = this.isAccount && deck.isOwn && picturesOf(after).some(src => !known.has(src));
+				const versioned = this.isAccount && project.isOwn && picturesOf(after).some(src => !known.has(src));
 				const write = await service.assetWrite(id, text, { note: 'saved in the editor', ...(versioned ? { mode: 'newVersion' } : {}) });
 				const result = await confirmWrite(service, id, text, write);
 				if (result?.code !== 0) return result;
@@ -378,22 +378,22 @@ export class SlideLibraryStore {
 					return service.assetMetaSet(id, { name: after.title });
 				}
 				return result;
-			}, { isDeckSave: true });
+			}, { isProjectSave: true });
 		} else if (!this.persist(id)) return false;
 		return true;
 	}
 
-	deckRename(id, title) {
-		const deck = this.deckGet(id);
-		const read = deck ? slideTextParse(deck.text) : { code: -1 };
+	projectRename(id, title) {
+		const project = this.projectGet(id);
+		const read = project ? slideTextParse(project.text) : { code: -1 };
 		const text = String(title ?? '').trim();
 		if (read.code !== 0 || !text) return false;
-		return this.deckSave(id, slideTextBuild({ ...read.data, title: text }));
+		return this.projectSave(id, slideTextBuild({ ...read.data, title: text }));
 	}
 
 	itemRemove(kind, id) {
 		if (this.isReadOnly) return false;
-		const list = kind === SLIDE_KIND_DECK ? this.deckList : this.templateList;
+		const list = kind === SLIDE_KIND_PROJECT ? this.projectList : this.templateList;
 		const index = list.findIndex(one => one.id === id && one.isOwn);
 		if (index < 0) return false;
 		list.splice(index, 1);
@@ -402,7 +402,7 @@ export class SlideLibraryStore {
 		return true;
 	}
 
-	deckDelete(id) { return this.itemRemove(SLIDE_KIND_DECK, id); }
+	projectDelete(id) { return this.itemRemove(SLIDE_KIND_PROJECT, id); }
 	templateEdit(id, label, folder) {
 		const item = this.templateGet(id);
 		const data = this.templateDataGet(id);

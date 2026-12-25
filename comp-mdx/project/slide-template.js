@@ -1,6 +1,6 @@
-// Templates are snapshots. A folder is a library path, independent of any deck's sections.
+// Templates are snapshots. A folder is a library path, independent of any project's sections.
 // Legacy items use scene. New items may hold both an ordered pageList and one object selection.
-import { slideDeckInfoGet, slidePageDiagramBuild, slidePageFromTemplate, slidePageListGet, slidePathJoin, slideSegmentFree, slideSegmentOf } from './slide-deck.js';
+import { slideNodeCurrent, slideProjectInfoGet, slidePageDiagramBuild, slidePageFromTemplate, slidePageListGet, slidePathJoin, slideSegmentFree, slideSegmentOf } from './slide-project.js';
 
 const copy = value => JSON.parse(JSON.stringify(value));
 export const templatePages = data => data.pageList ?? (data.scene ? [data.scene] : []);
@@ -51,7 +51,7 @@ export function templateObjectsGet(diagram, keys, canvas = {}) {
 }
 
 export function templateBuild(value, { label, description = '', folder = '', paths = [], objects }) {
-	const info = slideDeckInfoGet(value);
+	const info = slideProjectInfoGet(value);
 	const pageList = slidePageListGet(value).filter(page => paths.includes(page.path)).map(page => {
 		const scene = copy(page.scene);
 		if (scene.slide) { delete scene.slide.from; delete scene.slide.pageId; }
@@ -72,7 +72,8 @@ function nextId(id, taken) {
 // Insert once, remapping the ids of both ends and all membership lists. Free
 // endpoints translate with the nodes. Route anchors are relative to the ends.
 export function templateObjectsPlace(objects, diagram, center, offset) {
-	const { nodes, connections = [] } = copy(objects);
+	const { nodes: originals, connections = [] } = copy(objects);
+	const nodes = originals.map(slideNodeCurrent);
 	const taken = new Set([...(diagram.nodes ?? []), ...(diagram.connections ?? [])].map(item => item.id));
 	const idMap = new Map(nodes.map(node => [node.id, nextId(node.id, taken)]));
 	const held = new Set(nodes.flatMap(node => node.contain?.nodeIdList ?? []));

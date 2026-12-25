@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { ChevronLeft, ChevronRight, LayoutGrid, Maximize, Minimize, Route, X } from 'lucide-react';
 import { SwitchCanvas, SwitchPathBar } from '../slide-external.js';
-import { slideDeckInfoGet } from '../deck/slide-deck.js';
+import { slideProjectInfoGet } from '../project/slide-project.js';
 import { slideSwitchRegistry } from '../kind/slide-registry.js';
 import { t } from '../i18n/slide-i18n.js';
 import { SlideOverview } from './SlideOverview.jsx';
@@ -10,8 +10,8 @@ import { SlideFocus } from './SlideFocus.jsx';
 import { useSlideSceneStore } from './slide-scene-store.js';
 import { SlidePlayStore } from './SlidePlayStore.js';
 
-// A deck played in the whole window (doc/slide-play.md): the canvas of the scenes in a stage of the shape
-// of the deck, as large as the window takes it, black around it; nothing else in sight until the pointer
+// A project played in the whole window (doc/slide-play.md): the canvas of the scenes in a stage of the shape
+// of the project, as large as the window takes it, black around it; nothing else in sight until the pointer
 // moves.
 //
 //   →  Space  PageDown  Enter    next (a step of the page's animation, else the next page)
@@ -34,7 +34,7 @@ export const SlidePlay = observer(function SlidePlay({ value, signature, config,
 	// the field of the page number: opened by a digit typed over the page
 	const pageFieldRef = useRef(null);
 	const [isFullscreen, isFullscreenSet] = useState(false);
-	const info = slideDeckInfoGet(value);
+	const info = slideProjectInfoGet(value);
 	useEffect(() => { play?.valueSet(value); }, [play, value]);
 	useEffect(() => () => play?.dispose(), [play]);
 	// the camera of a page fills the stage, however large the window, and the reader does not move it
@@ -61,7 +61,7 @@ export const SlidePlay = observer(function SlidePlay({ value, signature, config,
 		document.body.style.overflow = 'hidden';
 		return () => { document.body.style.overflow = before; };
 	}, []);
-	if (!store || !play) return <div className="slide-play" role="alert"><p className="slide-play-message">{message || t('This deck cannot be played.')}</p><button type="button" className="slide-play-button" onClick={() => onExit?.()}>{t('Back')}</button></div>;
+	if (!store || !play) return <div className="slide-play" role="alert"><p className="slide-play-message">{message || t('This project cannot be played.')}</p><button type="button" className="slide-play-button" onClick={() => onExit?.()}>{t('Back')}</button></div>;
 	const fullscreenToggle = () => {
 		if (document.fullscreenElement) void document.exitFullscreen();
 		else void rootRef.current?.requestFullscreen?.();

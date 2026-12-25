@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { SwitchSceneStill } from '../slide-external.js';
 import { slideSwitchRegistry } from '../kind/slide-registry.js';
-import { slideFocusLayout } from '../deck/slide-focus.js';
+import { slideFocusLayout } from '../project/slide-focus.js';
 import { t } from '../i18n/slide-i18n.js';
 
 // The outer camera never moves. Draw the same measured scene in a clipped frame
-// and animate only its local transform. No duplicate scene in the deck or editor.
+// and animate only its local transform. No duplicate scene in the project or editor.
 export const SlideFocus = observer(function SlideFocus({ play, store, config, onClose }) {
 	const active = play.focus?.path === play.path ? play.focus : null;
 	const [previous, keep] = useState(null);

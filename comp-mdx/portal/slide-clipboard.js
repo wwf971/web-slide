@@ -1,4 +1,4 @@
-import { templateBuild } from '../deck/slide-template.js';
+import { templateBuild } from '../project/slide-template.js';
 
 // Keep the snapshot in the running app. The native clipboard only needs the
 // copy id and a useful plain-text fallback. Never parse a pasted diagram.

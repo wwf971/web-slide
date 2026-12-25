@@ -1,4 +1,4 @@
-// Writes the examples of the app into its object (doc/slide-deck.md#partitions): the decks of example/deck/
+// Writes the examples of the app into its object (doc/slide-project.md#partitions): the projects of example/project/
 // and the page templates of example/template/, each file one data item of the partition example of the
 // object of the type slide.library. A file is written as it is (its comments too); its base name is the key
 // of its item. Written by the routes of the development server, so it is what the page itself would write.
@@ -7,35 +7,36 @@
 //   node --import tsx --import ./src/lib/node-test-register.js {this folder}/example-write.mjs [--react-doc DIR] [--check] [--force]
 //
 // Every file is checked first, and nothing is written while one does not pass:
-//   a deck       a document of scenes (version: 1, a sceneList of unique paths), every page with its box
-//                first, no problem of slideDeckProblemListGet, every node of a known kind, inside its page,
+//   a project       a document of scenes (version: 1, a sceneList of unique paths), every page with its box
+//                first, no problem of slideProjectProblemListGet, every node of a known kind, inside its page,
 //                every link leading somewhere, every line joining handles that are there
-//   a template   read by slideTemplateRead, and checked as the one page of a deck of its shape
+//   a template   read by slideTemplateRead, and checked as the one page of a project of its shape
 // Then: an item is made for a file that has none, an item whose text or name differs is written over in
 // place, an example item whose file is gone is removed. What it did is printed, a line a thing.
 // The store keeps a removed item in its folder, marked deleted (it can be restored); an example is its file,
 // so the folders of the removed items of this partition go too, and the partition holds what is listed.
 //
 // The order the app lists them in is the order their items were made in: example/order.yaml names it
-// ({ deck: [key], template: [key] }; a file it does not name comes after, by its name).
+// ({ project: [key], template: [key] }; a file it does not name comes after, by its name).
 //   --check   checks only: nothing is written
 //   --force   removes every example item first and makes them again, in order
 import fs from 'node:fs';
 import path from 'node:path';
+import { SLIDE_KIND_PROJECT } from '../comp-mdx/slide-app.js';
 import { DIR_PACKAGE, argMapRead, pageApiOpen, reactDocDirGet, reactDocLoad } from './page-script-util.mjs';
 import {
-	SLIDE_BOX_TYPE, SLIDE_PAGE_BOX_ID, slideAnimationListGet, slideDeckInfoGet, slideDeckProblemListGet, slideLinkResolve, slidePageListGet, slidePathNormalize,
+	SLIDE_BOX_TYPE, SLIDE_PAGE_BOX_ID, slideAnimationListGet, slideProjectInfoGet, slideProjectProblemListGet, slideLinkResolve, slidePageListGet, slidePathNormalize,
 	slideStateListGet, slideTemplateRead,
-} from '../comp-mdx/deck/slide-deck.js';
-import { citationCheck } from '../comp-mdx/deck/slide-citation.js';
-import { templateScenesBuild } from '../comp-mdx/deck/slide-template.js';
-import { slideNumberTextGet } from '../comp-mdx/deck/slide-number.js';
+} from '../comp-mdx/project/slide-project.js';
+import { citationCheck } from '../comp-mdx/project/slide-citation.js';
+import { templateScenesBuild } from '../comp-mdx/project/slide-template.js';
+import { slideNumberTextGet } from '../comp-mdx/project/slide-number.js';
 
 const TYPE_LIBRARY = 'slide.library';
 const PARTITION = 'example';
 const STORE = 'local';
 const DIR_EXAMPLE = path.join(DIR_PACKAGE, 'example');
-const KIND_LIST = ['deck', 'template'];
+const KIND_LIST = ['project', 'template'];
 
 // the kinds a page may hold: those of the registry of the app (comp-mdx/kind/slide-registry.js), which is
 // React and is not read here. Kept by hand beside it:
@@ -129,9 +130,9 @@ function pageProblemListGet(value, page, pageSize) {
 	return problemList;
 }
 
-// whether a link of a page leads somewhere: a path of the deck, a word of the deck that names something
+// whether a link of a page leads somewhere: a path of the project, a word of the project that names something
 // there (page:prev on the first page leads nowhere from there, and is no mistake). An address outside the
-// deck (https://…) is none: nothing of a play opens it
+// project (https://…) is none: nothing of a play opens it
 function linkIsFound(value, page, link) {
 	const found = slideLinkResolve(value, page.path, link);
 	if (!found) return false;
@@ -139,13 +140,13 @@ function linkIsFound(value, page, link) {
 	return /^page:(next|prev|previous|first|last)$/.test(link.trim());
 }
 
-// what of a deck does not hold: [message]
-function deckProblemListGet(value) {
-	if (!isMapping(value)) return ['a deck is a mapping'];
+// what of a project does not hold: [message]
+function projectProblemListGet(value) {
+	if (!isMapping(value)) return ['a project is a mapping'];
 	const problemList = [];
-	if (value.version !== 1) problemList.push('a deck is a document of scenes: version: 1');
-	if (typeof value.title !== 'string' || !value.title.trim()) problemList.push('a deck has a title');
-	if (!Array.isArray(value.sceneList) || value.sceneList.length === 0) return [...problemList, 'a deck has pages (sceneList)'];
+	if (value.version !== 1) problemList.push('a project is a document of scenes: version: 1');
+	if (typeof value.title !== 'string' || !value.title.trim()) problemList.push('a project has a title');
+	if (!Array.isArray(value.sceneList) || value.sceneList.length === 0) return [...problemList, 'a project has pages (sceneList)'];
 	const pathSet = new Set();
 	for (const scene of value.sceneList) {
 		const pathOwn = scene?.path;
@@ -155,7 +156,7 @@ function deckProblemListGet(value) {
 		if (!pathOwn.slice(1).split('/').every(segment => SEGMENT_RE.test(segment))) problemList.push(`the segments of a path are lower case, - between their words: ${pathOwn}`);
 		if (!isMapping(scene.diagram)) problemList.push(`${pathOwn}: a page has a diagram`);
 	}
-	const info = slideDeckInfoGet(value);
+	const info = slideProjectInfoGet(value);
 	const pageList = slidePageListGet(value);
 	for (const page of pageList) {
 		problemList.push(...pageProblemListGet(value, page, info.pageSize));
@@ -165,19 +166,19 @@ function deckProblemListGet(value) {
 	for (const section of Array.isArray(value.slide?.sectionList) ? value.slide.sectionList : []) {
 		if (!pageList.some(page => page.sectionPath === slidePathNormalize(section?.path))) problemList.push(`the section ${section?.path} holds no page`);
 	}
-	problemList.push(...slideDeckProblemListGet(value).map(problem => `${problem.pagePath}: ${problem.message}`));
+	problemList.push(...slideProjectProblemListGet(value).map(problem => `${problem.pagePath}: ${problem.message}`));
 	return problemList;
 }
 
-// what of a page template does not hold: checked as the one page of a deck of its shape
+// what of a page template does not hold: checked as the one page of a project of its shape
 function templateProblemListGet(template) {
 	const read = slideTemplateRead(template);
 	if (read.code !== 0) return [read.message];
 	const problemList = [];
 	if (typeof template.label !== 'string' || !template.label.trim()) problemList.push('a page template has a label');
 	const value = { version: 1, title: 'template', slide: { aspect: template.aspect, pageWidth: template.pageWidth }, sceneList: [] };
-	value.sceneList = templateScenesBuild({ data: template }, slideDeckInfoGet(value), '', [], { objectsPage: true });
-	return [...problemList, ...deckProblemListGet(value)];
+	value.sceneList = templateScenesBuild({ data: template }, slideProjectInfoGet(value), '', [], { objectsPage: true });
+	return [...problemList, ...projectProblemListGet(value)];
 }
 
 // ---------------------------------------------------------------- the files
@@ -206,14 +207,14 @@ function exampleListRead(yaml) {
 				problemList.push(`${where}: ${error.message}`);
 				continue;
 			}
-			const found = kind === 'deck' ? deckProblemListGet(value) : templateProblemListGet(value);
+			const found = kind === 'project' ? projectProblemListGet(value) : templateProblemListGet(value);
 			problemList.push(...found.map(message => `${where}: ${message}`));
 			if (found.length) continue;
-			const pageList = kind === 'deck' ? slidePageListGet(value) : [];
+			const pageList = kind === 'project' ? slidePageListGet(value) : [];
 			exampleList.push({
 				kind, key, file, text, value,
-				name: String(kind === 'deck' ? value.title : value.label),
-				summary: kind === 'deck' ? `${pageList.length} pages, the last numbered ${slideNumberTextGet(value, pageList.at(-1).path) || '(not counted)'}` : `${value.pageList?.length ?? 1} pages${value.objects ? ' and objects' : ''}`,
+				name: String(kind === 'project' ? value.title : value.label),
+				summary: kind === 'project' ? `${pageList.length} pages, the last numbered ${slideNumberTextGet(value, pageList.at(-1).path) || '(not counted)'}` : `${value.pageList?.length ?? 1} pages${value.objects ? ' and objects' : ''}`,
 			});
 		}
 	}
@@ -240,7 +241,10 @@ async function objectRead(api, yaml) {
 	if (!object) throw new Error(`the page has no object of the type ${TYPE_LIBRARY}: object-create.mjs makes it`);
 	const recordList = (object.listList ?? []).filter(list => list.groupPath === PARTITION || String(list.groupPath).startsWith(`${PARTITION}/`)).flatMap(list => list.assetList ?? []);
 	const headList = await itemHeadListGet(recordList.map(record => record.itemId));
-	return { id: object.id, dir: object.dir, assetList: recordList.map((record, index) => ({ key: record.key, kind: record.kind, itemId: record.itemId, name: record.name ?? '', text: headList[index]?.text ?? null, hash: headList[index]?.hash })) };
+	return { id: object.id, dir: object.dir, assetList: recordList.map((record, index) => ({
+		key: record.key, kind: record.kind === SLIDE_KIND_PROJECT ? 'project' : record.kind,
+		itemId: record.itemId, name: record.name ?? '', text: headList[index]?.text ?? null, hash: headList[index]?.hash,
+	})) };
 }
 
 // the folders the store keeps of the removed items of the partition (item.yaml: isDeleted) that the object
@@ -288,8 +292,9 @@ async function main() {
 			const asset = object.assetList.find(one => one.kind === example.kind && one.key === example.key);
 			if (!asset) {
 				// a key of another kind of the object would be given another key: said, never written under it
+				const kind = example.kind === 'project' ? SLIDE_KIND_PROJECT : example.kind;
 				const created = await api.request('object-frontend/asset/create', {
-					id: object.id, key: example.key, kind: example.kind, name: example.name, pathList: [`/${PARTITION}/${example.kind}/${example.key}`], lang: 'yaml', text: example.text, partition: PARTITION,
+					id: object.id, key: example.key, kind, name: example.name, pathList: [`/${PARTITION}/${kind}/${example.key}`], lang: 'yaml', text: example.text, partition: PARTITION,
 					note: `the example ${example.kind} ${example.key} of the app (example-write.mjs)`,
 				});
 				if (created.key !== example.key) throw new Error(`the key ${example.key} is taken in the object: the ${example.kind} was made as ${created.key}; rename the file`);

@@ -4,8 +4,8 @@ import { observer } from 'mobx-react-lite';
 import { LayoutGrid } from 'lucide-react';
 import { SwitchCanvas, SwitchPathBar } from '../slide-external.js';
 import { Alert, Button, PanelSplit } from '../slide-kit.js';
-import { buildTargets } from '../deck/slide-build.js';
-import { slideDeckInfoGet, slideLinkResolve, slidePageListGet, slidePlaceRead, slideSectionListGet, slideStatePathOf } from '../deck/slide-deck.js';
+import { buildTargets } from '../project/slide-build.js';
+import { slideProjectInfoGet, slideLinkResolve, slidePageListGet, slidePlaceRead, slideSectionListGet, slideStatePathOf } from '../project/slide-project.js';
 import { slideSwitchRegistry } from '../kind/slide-registry.js';
 import { t } from '../i18n/slide-i18n.js';
 import { SlideTree } from '../portal/SlideTree.jsx';
@@ -13,7 +13,7 @@ import { SlideEditorUiStore } from '../portal/SlideUiStore.js';
 import { SlideOverview } from './SlideOverview.jsx';
 import { useSlideSceneStore } from './slide-scene-store.js';
 
-// where the reader of a deck is, and what opens another page of it. It stands in the place of the editor for
+// where the reader of a project is, and what opens another page of it. It stands in the place of the editor for
 // the resource tree (SlideTree.jsx), which then only opens
 class SlideReadStore {
 	isEditable = false;
@@ -51,11 +51,11 @@ class SlideReadStore {
 	pageGo(index) { if (this.pageList[index]) this.go(this.pageList[index].path); }
 }
 
-// A deck read, not played and not changed (doc/slide-play.md#reading): its resource tree, as the editor has it,
+// A project read, not played and not changed (doc/slide-play.md#reading): its resource tree, as the editor has it,
 // beside the viewport of scenes of the switch layer with its path bar; every page at once over the page, asked
-// by the button of the line over both. A link of a page that the deck answers itself (page:next, state:…) goes
+// by the button of the line over both. A link of a page that the project answers itself (page:next, state:…) goes
 // there; an animation is of the play.
-//   note                 why the deck is not changed here: the words of the line
+//   note                 why the project is not changed here: the words of the line
 //   isTreeShown          false on a phone, where the tree would leave no room: every page at once is the way
 //   onPathChange(path)   where the reader is now
 export const SlideViewer = observer(function SlideViewer({ value, signature, config, pathInitial = '', note = '', isTreeShown = true, onBuild, onPathChange }) {
@@ -76,7 +76,7 @@ export const SlideViewer = observer(function SlideViewer({ value, signature, con
 		};
 		return () => { store.hostLinkOpen = null; };
 	}, [store, read, value]);
-	if (!store || !read) return <p className="slide-viewer-message" role="alert">{message || t('This deck cannot be shown.')}</p>;
+	if (!store || !read) return <p className="slide-viewer-message" role="alert">{message || t('This project cannot be shown.')}</p>;
 	const place = (
 		<div className="slide-viewer-place">
 			<figure className={`doc-switch doc-switch-${store.scope.replace(/^\.doc-switch-/, '')} slide-viewer`}>
@@ -84,7 +84,7 @@ export const SlideViewer = observer(function SlideViewer({ value, signature, con
 				{store.message ? <p className="doc-switch-message" role="status">{store.message}</p> : null}
 				<div className="doc-switch-stage"><SwitchCanvas store={store} config={config} registry={slideSwitchRegistry} /></div>
 			</figure>
-			{read.isOverview ? <SlideOverview className="is-read" store={store} pageList={read.pageList} pageAt={read.pageAt} onChoose={read.pageGo} config={config} ratio={slideDeckInfoGet(value).ratio} /> : null}
+			{read.isOverview ? <SlideOverview className="is-read" store={store} pageList={read.pageList} pageAt={read.pageAt} onChoose={read.pageGo} config={config} ratio={slideProjectInfoGet(value).ratio} /> : null}
 		</div>
 	);
 	return (

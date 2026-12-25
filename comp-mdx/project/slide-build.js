@@ -1,13 +1,13 @@
 // A build target is an ordered list of references. A path is an address in the
 // editor, never the identity of a page. A deleted entry keeps its last label.
-import { slidePageListGet, slidePathNormalize, slidePathParent, slideStateListGet } from './slide-deck.js';
+import { slidePageListGet, slidePathNormalize, slidePathParent, slideStateListGet } from './slide-project.js';
 
 export const buildTargets = value => Array.isArray(value?.slide?.buildTargetList) ? value.slide.buildTargetList : [];
 export const buildId = () => globalThis.crypto.randomUUID();
 export const inFolder = (path, folder) => !folder || path === folder || path.startsWith(folder + '/');
 
 // Assign IDs only when a page first joins a target, in the same history step.
-// A deck without targets needs no migration. IDs survive a move or a rename.
+// A project without targets needs no migration. IDs survive a move or a rename.
 export function buildEntriesAdd(document, value, entries, paths) {
 	const byPath = new Map(value.sceneList.map((scene, i) => [slidePathNormalize(scene.path), i]));
 	const used = new Set(entries.map(entry => entry.pageId));

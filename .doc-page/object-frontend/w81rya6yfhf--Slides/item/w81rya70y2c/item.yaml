@@ -15,11 +15,14 @@ versionList:
     versionIdPrevList: []
     time: 20261220_04121944+09
     note: the entry of the frontend object Slides
-    size: 146
-    hash: 98adb23a921cde7357d68f0946aa78565aaf8d4c
+    size: 107
+    hash: 3aa3e5c63e52c60c47648a0b479b64a08e1c77e3
     isLocked: false
     dependencyList: []
 eventList:
   - eventType: create
     time: 20261220_04121944+09
+    versionId: w81rya71sm7
+  - eventType: updateInPlace
+    time: 20261226_02161056+09
     versionId: w81rya71sm7

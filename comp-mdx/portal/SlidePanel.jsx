@@ -1,20 +1,20 @@
 import { CitationFields } from './CitationFields.jsx';
-import { linkSelection } from '../deck/slide-link.js';
+import { linkSelection } from '../project/slide-link.js';
 import { useDeferredValue, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Frame, Play, Plus, Trash2, Wrench } from 'lucide-react';
 import { DiagramEditCardContent } from '../slide-external.js';
 import { Alert, Button, FormControlLabel, IconButton, MenuItem, NumberField, SelectField, Stack, Switch, Tab, Tabs, TextField, Tooltip, Typography } from '../slide-kit.js';
-import { SLIDE_ANIMATION_START_LIST, SLIDE_ASPECT_LIST } from '../deck/slide-deck.js';
-import { SLIDE_NUMBER_FORMAT_LIST, slideNumberTextGet } from '../deck/slide-number.js';
+import { SLIDE_ANIMATION_START_LIST, SLIDE_ASPECT_LIST } from '../project/slide-project.js';
+import { SLIDE_NUMBER_FORMAT_LIST, slideNumberTextGet } from '../project/slide-number.js';
 import { t } from '../i18n/slide-i18n.js';
 
 // The edit panel of the editor (doc/slide-portal.md#the-edit-panel), at the right of the canvas:
 //   Selection   the properties of what is selected on the canvas: the edit card of the card diagram
 //               framework, docked here (what a card says is still typed on the card)
 //   Page        what the page on the canvas is as a slide: its name, whether it is counted, a number of its
-//               own, its states, its animations, its notes, what of it does not fit the deck
-//   Deck        the deck: its title, the shape of its pages, how its pages are numbered
+//               own, its states, its animations, its notes, what of it does not fit the project
+//   Project        the project: its title, the shape of its pages, how its pages are numbered
 //   …           the tabs the features of the framework bring (Structure, of the drawing tools)
 export const SLIDE_PANEL_TAB_OWN = 'slide-panel';
 
@@ -23,20 +23,20 @@ const fieldProps = { size: 'small', fullWidth: true, slotProps: { inputLabel: { 
 export const SlidePanel = observer(function SlidePanel({ editor, ui }) {
 	const panel = editor.session.panel;
 	const featureTabList = panel.tabListSorted.filter(tab => tab.id !== SLIDE_PANEL_TAB_OWN);
-	const tabId = ['selection', 'page', 'deck', ...featureTabList.map(tab => `feature:${tab.id}`)].includes(ui.panelTab) ? ui.panelTab : 'selection';
+	const tabId = ['selection', 'page', 'project', ...featureTabList.map(tab => `feature:${tab.id}`)].includes(ui.panelTab) ? ui.panelTab : 'selection';
 	const featureTab = featureTabList.find(tab => `feature:${tab.id}` === tabId);
 	return (
 		<aside className="slide-panel" aria-label={t('Edit panel')}>
 			<Tabs value={tabId} onChange={(_event, value) => ui.panelTabSet(value)} variant="scrollable" scrollButtons={false} className="slide-panel-tabs">
 				<Tab value="selection" label={t('Selection')} />
 				<Tab value="page" label={t('Page')} />
-				<Tab value="deck" label={t('Deck')} />
+				<Tab value="project" label={t('Project')} />
 				{featureTabList.map(tab => <Tab key={tab.id} value={`feature:${tab.id}`} label={tab.label} />)}
 			</Tabs>
 			<div className="slide-panel-body" data-tab={tabId}>
 				{tabId === 'selection' ? <PanelSelection panel={panel} /> : null}
 				{tabId === 'page' ? <PanelPage editor={editor} /> : null}
-				{tabId === 'deck' ? <PanelDeck editor={editor} /> : null}
+				{tabId === 'project' ? <PanelProject editor={editor} /> : null}
 				{featureTab ? <div className="slide-panel-feature doc-vis-panel-body is-card-floating">{featureTab.Head ? <div className="slide-panel-feature-head"><featureTab.Head panel={panel} /></div> : null}<featureTab.Body panel={panel} /></div> : null}
 			</div>
 			{tabId === 'selection' ? <PanelOutput panel={panel} /> : null}
@@ -112,7 +112,7 @@ const PanelPage = observer(function PanelPage({ editor }) {
 			<div className="slide-panel-fact"><span>{t('Path')}</span><span>{page.path}</span></div>
 			<div className="slide-panel-fact"><span>{t('Page number')}</span><span>{slideNumberTextGet(editor.value, page.path) || t('none')}</span></div>
 			<FormControlLabel control={<Switch size="small" checked={page.isCounted} disabled={isLocked} onChange={event => editor.pageSlideSet(page.path, 'number.isCounted', event.target.checked ? '' : false)} />} label={t('Counted in the page numbers')} />
-			<TextField {...fieldProps} label={t('A number of its own (shown as it is)')} placeholder={t('by the deck')} value={page.text} disabled={isLocked} onChange={event => editor.pageSlideSet(page.path, 'number.text', event.target.value, { groupKey: `number-text:${page.path}` })} />
+			<TextField {...fieldProps} label={t('A number of its own (shown as it is)')} placeholder={t('by the project')} value={page.text} disabled={isLocked} onChange={event => editor.pageSlideSet(page.path, 'number.text', event.target.value, { groupKey: `number-text:${page.path}` })} />
 
 			<PanelHead title={t('States')} hint={t('A state is a box of the page: the page seen closer. Its path is the page\'s, then its id.')} action={isLocked ? null : <Tooltip title={t('New state: a box to place over a part of the page')}><IconButton size="small" aria-label={t('New state')} onClick={() => editor.stateAdd(page.path)}><Plus size={15} /></IconButton></Tooltip>} />
 			{stateList.length === 0 ? <Alert severity="warning" action={isLocked ? null : <Button size="small" onClick={() => editor.boxAdd(page.path)}>{t('Give it a box')}</Button>}>{t('This page has no box.')}</Alert> : null}
@@ -178,24 +178,24 @@ const PanelAnimation = observer(function PanelAnimation({ editor, page, animatio
 	);
 });
 
-const PanelDeck = observer(function PanelDeck({ editor }) {
+const PanelProject = observer(function PanelProject({ editor }) {
 	const info = editor.info;
 	const isLocked = !editor.isEditable;
 	const numbering = info.numbering;
 	const formatList = SLIDE_NUMBER_FORMAT_LIST.some(one => one.format === (numbering.format ?? '{page}')) ? SLIDE_NUMBER_FORMAT_LIST : [...SLIDE_NUMBER_FORMAT_LIST, { format: numbering.format, label: numbering.format }];
 	return (
 		<Stack spacing={1.5} className="slide-panel-form">
-			<TextField {...fieldProps} label={t('Title of the deck')} value={info.title} disabled={isLocked} onChange={event => editor.deckSet('title', event.target.value || 'Untitled deck', { groupKey: 'deck-title' })} />
+			<TextField {...fieldProps} label={t('Project title')} value={info.title} disabled={isLocked} onChange={event => editor.projectSet('title', event.target.value || 'Untitled project', { groupKey: 'project-title' })} />
 			<SelectField label={t('Shape of every page')} value={info.aspect} disabled={isLocked} onChange={value => editor.aspectSet(value)}
 				optionList={(SLIDE_ASPECT_LIST.some(one => one.id === info.aspect) ? SLIDE_ASPECT_LIST : [...SLIDE_ASPECT_LIST, { id: info.aspect, label: info.aspect }]).map(one => ({ value: one.id, label: t(one.label) }))} />
 			<div className="slide-panel-fact"><span>{t('Pages')}</span><span>{editor.pageList.length}</span></div>
 			<div className="slide-panel-fact"><span>{t('Size of a page')}</span><span>{info.pageSize.width} × {info.pageSize.height}</span></div>
 
 			<PanelHead title={t('Page numbers')} hint={t('How a page number card writes the number of its page, unless it says its own format.')} />
-			<SelectField label={t('Format')} value={numbering.format ?? '{page}'} disabled={isLocked} onChange={value => editor.deckSet('slide.numbering.format', value)} optionList={formatList.map(one => ({ value: one.format, label: `${one.label}    ${one.format}` }))} />
-			<TextField {...fieldProps} label={t('Format, typed')} value={numbering.format ?? '{page}'} disabled={isLocked} helperText={t('{page} {pageCount} {section} {pageInSection} {sectionLabel} {pageLabel} {title}; {page:02} {page:roman} {page:alpha}')} onChange={event => editor.deckSet('slide.numbering.format', event.target.value, { groupKey: 'numbering-format' })} />
-			<NumberField size="small" label={t('The first counted page is number')} value={Number.isInteger(numbering.start) ? numbering.start : 1} min={0} max={9999} step={1} disabled={isLocked} onChange={value => editor.deckSet('slide.numbering.start', value === '' ? 1 : value)} />
-			{editor.problemList.length ? <Alert severity="warning">{t('{count} things of this deck do not fit it: see the page each is on.', { count: editor.problemList.length })}</Alert> : null}
+			<SelectField label={t('Format')} value={numbering.format ?? '{page}'} disabled={isLocked} onChange={value => editor.projectSet('slide.numbering.format', value)} optionList={formatList.map(one => ({ value: one.format, label: `${one.label}    ${one.format}` }))} />
+			<TextField {...fieldProps} label={t('Format, typed')} value={numbering.format ?? '{page}'} disabled={isLocked} helperText={t('{page} {pageCount} {section} {pageInSection} {sectionLabel} {pageLabel} {title}; {page:02} {page:roman} {page:alpha}')} onChange={event => editor.projectSet('slide.numbering.format', event.target.value, { groupKey: 'numbering-format' })} />
+			<NumberField size="small" label={t('The first counted page is number')} value={Number.isInteger(numbering.start) ? numbering.start : 1} min={0} max={9999} step={1} disabled={isLocked} onChange={value => editor.projectSet('slide.numbering.start', value === '' ? 1 : value)} />
+			{editor.problemList.length ? <Alert severity="warning">{t('{count} things of this project do not fit it: see the page each is on.', { count: editor.problemList.length })}</Alert> : null}
 		</Stack>
 	);
 });

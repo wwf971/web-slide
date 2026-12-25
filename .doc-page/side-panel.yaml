@@ -7,7 +7,7 @@ sidePanelById:
         doc: ~slide/doc/README.md
         defaultOpen: true
         children:
-          - doc: ~slide/doc/slide-deck.md
+          - doc: ~slide/doc/slide-project.md
           - doc: ~slide/doc/slide-kind.md
           - doc: ~slide/doc/slide-portal.md
           - doc: ~slide/doc/slide-play.md

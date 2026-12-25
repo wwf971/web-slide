@@ -7,7 +7,7 @@ import { SLIDE_ZH } from './slide-i18n-zh.js';
 // dictionary keyed by the English text. A text a dictionary lacks is shown in English, and listed by
 // window.slideTextMissing() so it can be added.
 //
-// What a deck says (its titles, its pages) is the person's and is never translated.
+// What a project says (its titles, its pages) is the person's and is never translated.
 export const SLIDE_LANGUAGE_LIST = [
 	{ code: 'en', label: 'English', short: 'EN' },
 	{ code: 'ja', label: '日本語', short: '日本語' },

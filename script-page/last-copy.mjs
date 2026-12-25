@@ -1,8 +1,8 @@
-// Regenerate example/deck/last-copy.yaml with node script-page/last-copy.mjs.
+// Regenerate example/project/last-copy.yaml with node script-page/last-copy.mjs.
 // Coordinates are in page pixels. A tile follows its shared edges at half the
 // gutter, measured perpendicular to the edge, even on the diagonal folds.
-import { SLIDE_ICON_INK as ink, slideIconBuild, slidePolygonBuild, slideShapeBuild } from '../comp-mdx/deck/slide-icon.js';
-import { templateBuild, templateObjectsGet } from '../comp-mdx/deck/slide-template.js';
+import { SLIDE_ICON_INK as ink, slideIconBuild, slidePolygonBuild, slideShapeBuild } from '../comp-mdx/project/slide-icon.js';
+import { templateBuild, templateObjectsGet } from '../comp-mdx/project/slide-template.js';
 import { writeFileSync } from 'node:fs';
 
 // 72% opacity on white paper. Keep the rose mark opaque across the gutter.
@@ -65,7 +65,7 @@ page('/cover', 'The last copy', 'Two readers ask for the same book. This fiction
 group('cover-type', 'Cover text', [
 	words('edition', 'LIBRARY   /   DESIGN NOTES                                    01    /    04', 58, 54, 590, 17, 'bold'),
 	words('title', 'The last\ncopy', 48, 150, 548, 109, 'bold'),
-	words('deck', 'Two readers tap “Hold” at once.\nWho gets the book?', 58, 507, 550, 31),
+	words('subtitle', 'Two readers tap “Hold” at once.\nWho gets the book?', 58, 507, 550, 31),
 ]);
 // One large paper plane. The mint fold ends short of the outer wing.
 group('flight', 'Paper in flight', [
@@ -144,7 +144,7 @@ for (const scene of sceneList) {
 	lines.push('  - path: '+scene.path, '    label: '+scene.label, '    isTitleHidden: true', '    slide: '+JSON.stringify(scene.slide), '    diagram:', '      nodes:');
 	for (const node of scene.diagram.nodes) lines.push('        - '+JSON.stringify(node));
 }
-writeFileSync(new URL('../example/deck/last-copy.yaml', import.meta.url), lines.join('\n')+'\n');
+writeFileSync(new URL('../example/project/last-copy.yaml', import.meta.url), lines.join('\n')+'\n');
 
 // The same shapes are available to insert individually or with a page sequence.
 const value = { slide: { aspect: '16:9', pageWidth: 1280 }, sceneList };

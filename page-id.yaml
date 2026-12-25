@@ -1,7 +1,7 @@
 # The id of the object Account of the page of the product Slide (script-page/product-page.mjs:
 # productPage), written by the first page made and used by every page made after: the session of a
 # person signed in, the storage point and the service backend of the page all name the auth provider
-# by it. The object of the package keeps the id it has in the package (every account's decks are filed
+# by it. The object of the package keeps the id it has in the package (every account's projects are filed
 # at the storage service under it), so only this one is kept here. Kept in git: an id is no secret.
 # What is of one deployment is in product.0.yaml, which git ignores.
 

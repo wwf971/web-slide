@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseDocument } from 'yaml';
 import { buildDraftApply, buildEntriesAdd, buildEntryMove, buildResolve } from './slide-build.js';
-import { slideDeckInfoGet, slideLinkResolve, slidePageListGet, slideSectionListGet, slideTemplateOfPage } from './slide-deck.js';
+import { slideProjectInfoGet, slideLinkResolve, slidePageListGet, slideSectionListGet, slideTemplateOfPage } from './slide-project.js';
 import { templateBuild, templateScenesBuild } from './slide-template.js';
 
 function fixture() {
@@ -26,9 +26,9 @@ function fixture() {
 }
 
 test('targets share page IDs but have independent order, root, totals and links', () => {
-	const deck = fixture();
-	const old = structuredClone(deck);
-	const { output, warnings } = buildResolve(deck, 'short');
+	const project = fixture();
+	const old = structuredClone(project);
+	const { output, warnings } = buildResolve(project, 'short');
 	assert.equal(output.root, '/c');
 	assert.equal(output.slide.buildTargetList, undefined);
 	assert.deepEqual(slidePageListGet(output).map(p => [p.label, p.number]), [['C', 1], ['B', 2]]);
@@ -39,43 +39,43 @@ test('targets share page IDs but have independent order, root, totals and links'
 	assert.deepEqual(nodes[1].data.items.map(i => i.link), [undefined, '/b', 'page:next', 'https://example.org']);
 	assert.deepEqual(connections, [{}, {}]);
 	assert.deepEqual(warnings.map(w => w.destination), ['/a', '/missing']);
-	assert.deepEqual(deck, old);
-	const [short, full] = deck.slide.buildTargetList;
+	assert.deepEqual(project, old);
+	const [short, full] = project.slide.buildTargetList;
 	assert.equal(short.entries[0].pageId, full.entries[2].pageId);
 	short.entries = buildEntryMove(short.entries, 0, 1);
-	assert.equal(buildResolve(deck, 'short').output.root, '/b');
-	assert.equal(buildResolve(deck, 'full').output.root, '/a');
+	assert.equal(buildResolve(project, 'short').output.root, '/b');
+	assert.equal(buildResolve(project, 'full').output.root, '/a');
 });
 
 test('renames and moves keep target membership, deletion leaves a restorable entry even after path reuse', () => {
-	const deck = fixture();
-	const page = deck.sceneList[1];
+	const project = fixture();
+	const page = project.sceneList[1];
 	page.path = '/one/b';
 	page.label = 'Renamed';
-	assert.equal(buildResolve(deck, 'short').rows[1].page.label, 'Renamed');
-	deck.sceneList[1] = { path: '/one/b', diagram: { nodes: [] } };
+	assert.equal(buildResolve(project, 'short').rows[1].page.label, 'Renamed');
+	project.sceneList[1] = { path: '/one/b', diagram: { nodes: [] } };
 	for (const id of ['short', 'full']) {
-		const build = buildResolve(deck, id);
+		const build = buildResolve(project, id);
 		assert.equal(build.deleted, 1);
 		assert.equal(build.rows[1].page, undefined);
 		assert.equal(build.rows[1].entry.label, 'B');
 		assert.equal(build.output.sceneList.some(p => p.path === '/one/b'), false);
 	}
-	deck.sceneList[1] = page;
-	assert.equal(buildResolve(deck, 'short').deleted, 0);
+	project.sceneList[1] = page;
+	assert.equal(buildResolve(project, 'short').deleted, 0);
 });
 
 test('empty folders have parents, and copying a page never copies its target identity', () => {
-	const deck = fixture();
-	const folders = slideSectionListGet(deck).map(f => f.path);
+	const project = fixture();
+	const folders = slideSectionListGet(project).map(f => f.path);
 	for (const path of ['/one', '/one/two', '/one/two/empty']) assert(folders.includes(path));
-	const template = templateBuild(deck, { label: 'Copy', paths: ['/a'] });
+	const template = templateBuild(project, { label: 'Copy', paths: ['/a'] });
 	assert.equal(template.pageList[0].slide?.pageId, undefined);
-	assert.equal(slideTemplateOfPage(deck, '/a').scene.slide?.pageId, undefined);
+	assert.equal(slideTemplateOfPage(project, '/a').scene.slide?.pageId, undefined);
 	template.pageList[0].slide = { pageId: 'legacy', note: 'keep' };
-	const [copy] = templateScenesBuild({ data: template }, slideDeckInfoGet(deck), '', ['/a'], { isCopy: true });
+	const [copy] = templateScenesBuild({ data: template }, slideProjectInfoGet(project), '', ['/a'], { isCopy: true });
 	assert.deepEqual(copy.slide, { note: 'keep' });
-	assert(deck.sceneList[0].slide.pageId);
+	assert(project.sceneList[0].slide.pageId);
 });
 
 test('preview a changed target without modifying the document, then commit its IDs once', () => {

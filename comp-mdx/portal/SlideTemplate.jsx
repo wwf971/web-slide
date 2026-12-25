@@ -2,8 +2,8 @@ import { useId, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Folder, FilePlus2 } from 'lucide-react';
 import { Alert, Button, ButtonBase, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, ListItemText, Menu, MenuItem, Stack, TextField, Tooltip, Typography } from '../slide-kit.js';
-import { slideDeckInfoGet } from '../deck/slide-deck.js';
-import { templateFolder, templatePages } from '../deck/slide-template.js';
+import { slideProjectInfoGet } from '../project/slide-project.js';
+import { templateFolder, templatePages } from '../project/slide-template.js';
 import { t } from '../i18n/slide-i18n.js';
 import { SlideStill, slideGalleryEntryOfTemplate, useSlideGallery } from '../view/SlideStill.jsx';
 
@@ -104,15 +104,15 @@ export const SlideTemplateDialog = observer(function SlideTemplateDialog({ libra
 	if (template.data.objects) parts.push({ ...template.data, scene: undefined, pageList: [] });
 	const gallery = useSlideGallery(parts.map((part, index) => slideGalleryEntryOfTemplate('part-' + index, part)));
 	const width = Math.min(728, window.innerWidth - 128);
-	const height = Math.round(width / slideDeckInfoGet({ slide: { aspect: template.data.aspect } }).ratio);
-	const use = deckId => {
+	const height = Math.round(width / slideProjectInfoGet({ slide: { aspect: template.data.aspect } }).ratio);
+	const use = projectId => {
 		menuElementSet(null);
 		const data = { ...template.data, pageList: pages.filter((_, i) => indices.includes(i)), objects: withObjects ? template.data.objects : undefined };
 		delete data.scene;
-		onUse({ id: template.id, name, data }, deckId);
+		onUse({ id: template.id, name, data }, projectId);
 	};
 	const empty = !withObjects && !indices.length;
-	const addWhy = lockedWhy || (!library.deckOwnList.length ? t('You have no deck yet.') : '');
+	const addWhy = lockedWhy || (!library.projectOwnList.length ? t('No projects yet.') : '');
 	const setPart = (index, checked) => {
 		if (index === pages.length) objectsSet(checked);
 		else indicesSet(checked ? [...indices, index] : indices.filter(i => i !== index));
@@ -143,13 +143,13 @@ export const SlideTemplateDialog = observer(function SlideTemplateDialog({ libra
 			{editing ? <Button variant="contained" disabled={!name.trim()} onClick={() => { if (library.templateEdit(template.id, name, folder)) onClose(); }}>{t('Save')}</Button> : <>
 				{template.isOwn && !lockedWhy && <Button onClick={() => edit(true)}>{t('Rename or move')}</Button>}
 				{editor ? <Button variant="contained" disabled={empty} onClick={() => use('')}>{t('Insert')}</Button> : <>
-					<Tooltip title={addWhy}><span><Button variant="outlined" disabled={empty || Boolean(addWhy)} onClick={event => menuElementSet(event.currentTarget)}>{t('Add to a deck…')}</Button></span></Tooltip>
-					<Tooltip title={lockedWhy}><span><Button variant="contained" startIcon={<FilePlus2 size={14} />} disabled={empty || Boolean(lockedWhy)} onClick={() => use('')}>{t('New deck')}</Button></span></Tooltip>
+					<Tooltip title={addWhy}><span><Button variant="outlined" disabled={empty || Boolean(addWhy)} onClick={event => menuElementSet(event.currentTarget)}>{t('Add to a project…')}</Button></span></Tooltip>
+					<Tooltip title={lockedWhy}><span><Button variant="contained" startIcon={<FilePlus2 size={14} />} disabled={empty || Boolean(lockedWhy)} onClick={() => use('')}>{t('New project')}</Button></span></Tooltip>
 				</>}
 			</>}
 		</DialogActions>
 		<Menu open={Boolean(menuElement)} anchorEl={menuElement} onClose={() => menuElementSet(null)}>
-			{library.deckOwnList.map(deck => <MenuItem key={deck.id} dense onClick={() => use(deck.id)}><ListItemText primary={library.deckSummaryGet(deck.id).title} /></MenuItem>)}
+			{library.projectOwnList.map(project => <MenuItem key={project.id} dense onClick={() => use(project.id)}><ListItemText primary={library.projectSummaryGet(project.id).title} /></MenuItem>)}
 		</Menu>
 	</Dialog>;
 });
